@@ -1822,7 +1822,7 @@
       <div>
         <div class="section-head">
           <h2>Giáo án toàn bộ 7 chứng chỉ</h2>
-          <p class="section-sub">50 domain · 206 bài học &amp; bài lab thực hành · ghi chú tự động lưu.</p>
+          <p class="section-sub">54 domain · 220 bài học &amp; bài lab thực hành · ghi chú tự động lưu.</p>
         </div>
         <div class="pill-row" id="syllPills" role="group" aria-label="Lọc giáo án theo chứng chỉ"></div>
       </div>
@@ -1985,12 +1985,13 @@
           meta: "Online · Lab CLI · Đề xuất trước hạn 28/02",
           color: "#d9a404",
           estHours: 22.0,
-          lessonLabel: "bài thực hành",
-          blueprintNote: "Kỳ thi thực hành 100% trên terminal SSH / clickhouse-client (2 giờ, 10–12 bài lab, không trắc nghiệm, được mở tài liệu ClickHouse Docs chính thức).",
+          lessonLabel: "bài học & lab",
+          blueprintNote: "Khóa học chính thức: Real-time Analytics with ClickHouse (10 module · ~9h). Thi thực hành 100% trên clickhouse-client (2 giờ, 10–12 bài lab, điểm đạt 70%, chứng chỉ không hết hạn). Được mở clickhouse.com (Docs/Blog) ở tab riêng; cấm công cụ AI.",
           links: [
-            { label: "ClickHouse Certification", url: "https://clickhouse.com/certification" },
-            { label: "ClickHouse Academy (Free)", url: "https://clickhouse.com/learn" },
-            { label: "Official Docs", url: "https://clickhouse.com/docs" }
+            { label: "Real-time Analytics with ClickHouse", url: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse" },
+            { label: "Exam Guide & Objectives", url: "https://clickhouse.com/learn/certification" },
+            { label: "Official Docs (Open-book)", url: "https://clickhouse.com/docs" },
+            { label: "Query Optimization (Tùy chọn)", url: "https://learn.clickhouse.com/query-optimization-with-clickhouse" }
           ]
         },
         {
@@ -2045,13 +2046,20 @@
         dpM4: "https://learn.microsoft.com/en-us/training/paths/explore-real-time-analytics-microsoft-fabric/",
         cfLearn: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7/learn",
         cfQuiz: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7",
-        chCert: "https://clickhouse.com/certification",
-        chLearn: "https://clickhouse.com/learn",
+        chCert: "https://clickhouse.com/learn/certification",
+        chCourse: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse",
+        chOptWorkshop: "https://learn.clickhouse.com/query-optimization-with-clickhouse",
         chDocs: "https://clickhouse.com/docs",
-        chMergeTree: "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree",
-        chFormats: "https://clickhouse.com/docs/en/interfaces/formats",
-        chExplain: "https://clickhouse.com/docs/en/sql-reference/statements/explain",
-        chReplacing: "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree",
+        chM1: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550411",
+        chM2: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550420",
+        chM3: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550431",
+        chM4: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550440",
+        chM5: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550446",
+        chM6: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550454",
+        chM7: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550461",
+        chM8: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550469",
+        chM9: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550484",
+        chM10: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse/550491",
         cpLearn: "https://www.certsafari.com/anthropic/claude-certified-developer-professional/learn",
         cpQuiz: "https://www.certsafari.com/anthropic/claude-certified-developer-professional",
         afLearn: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn",
@@ -2446,73 +2454,119 @@
         ],
         ch: [
           {
-            title: "M1 · Architecture & CLI (clickhouse-client)",
-            link: URLS.chLearn,
-            linkText: "Mở ClickHouse Academy",
-            lab: "Chạy clickhouse-client kết nối cluster, thực thi file SQL, xuất FORMAT JSONEachRow/CSV và truy vấn system.parts, system.query_log.",
+            title: "M1 · Introduction to ClickHouse",
+            link: URLS.chM1,
+            linkText: "Mở Module 1",
+            lab: "Chạy Lab 1.1–1.3; ưu tiên làm kỹ Lab 1.3 (clickhouse-client) vì toàn bộ bài thi thật chạy qua CLI.",
             lessons: [
-              ["1.1", "1.1 · Columnar storage & ClickHouse architecture"],
-              ["1.2", "1.2 · clickhouse-client workflows & output formats"],
-              ["1.3", "1.3 · System tables (parts, query_log, mutations, tables)"]
+              ["1.1", "1.1 · What is ClickHouse?, Use Cases & Running ClickHouse"],
+              ["1.2", "1.2 · ClickHouse Is Fast & Querying Data (demos)"],
+              ["1.3", "1.3 · Lab 1.1–1.2: Start ClickHouse Service, Define & Populate Table"],
+              ["1.4", "1.4 · Lab 1.3: Using the ClickHouse Command-line Client (clickhouse-client)"]
             ]
           },
           {
-            title: "M2 · Modeling Data & MergeTree",
-            link: URLS.chMergeTree,
-            linkText: "Mở MergeTree Docs",
-            lab: "Thiết kế bảng MergeTree, SummingMergeTree và AggregatingMergeTree; chọn LowCardinality, DateTime64, ORDER BY và PARTITION BY tối ưu.",
+            title: "M2 · ClickHouse Architecture",
+            link: URLS.chM2,
+            linkText: "Mở Module 2",
+            lab: "Làm Lab 2.1; chọn thứ tự cột ORDER BY / PRIMARY KEY phù hợp với điều kiện lọc của truy vấn.",
             lessons: [
-              ["2.1", "2.1 · Optimal data types (LowCardinality, DateTime64, Array/Map)"],
-              ["2.2", "2.2 · MergeTree engine, primary key & sorting key (ORDER BY)"],
-              ["2.3", "2.3 · Partitioning strategies (PARTITION BY) & TTL"],
-              ["2.4", "2.4 · SummingMergeTree & AggregatingMergeTree"]
+              ["2.1", "2.1 · Handling Data, Data Storage & Column Database"],
+              ["2.2", "2.2 · Data Parts, Primary Key & A Note on Primary Keys"],
+              ["2.3", "2.3 · Inserts & Data Parts, Merges Over Time, Batch/Async Inserts"],
+              ["2.4", "2.4 · Lab 2.1: Understanding Primary Keys in ClickHouse"]
             ]
           },
           {
-            title: "M3 · Inserting Data & Dictionaries",
-            link: URLS.chFormats,
-            linkText: "Mở Formats Docs",
-            lab: "Nạp dữ liệu CSV/Parquet/JSONEachRow từ file cục bộ & s3()/url(), biến đổi nhẹ khi INSERT SELECT, và tạo Dictionary tra cứu nhanh.",
+            title: "M3 · Inserting Data (+ Associate Quiz)",
+            link: URLS.chM3,
+            linkText: "Mở Module 3",
+            lab: "Làm Lab 3.1–3.2 (nạp file local, S3, CSV/TSV/Parquet, biến đổi cột khi INSERT SELECT) và hoàn thành Associate Quiz.",
             lessons: [
-              ["3.1", "3.1 · Bulk inserts & batch sizing best practices"],
-              ["3.2", "3.2 · Table functions: file(), s3(), url() & formats"],
-              ["3.3", "3.3 · Inline transforms with INSERT INTO ... SELECT"],
-              ["3.4", "3.4 · Dictionaries: defining, reloading & dictGet()"]
+              ["3.1", "3.1 · Options for Inserting Data, ClickPipes & Syncing from S3"],
+              ["3.2", "3.2 · Lab 3.1: Insert the Product Reviews Dataset"],
+              ["3.3", "3.3 · Lab 3.2: Insert an Imperfect CSV File (inline transforms)"],
+              ["3.4", "3.4 · Quiz: Become a ClickHouse Database Associate"]
             ]
           },
           {
-            title: "M4 · Analyzing Data with ClickHouse SQL",
-            link: URLS.chDocs,
-            linkText: "Mở ClickHouse Docs",
-            lab: "Viết truy vấn phân tích cột dùng arrayMap/arrayJoin, aggregate combinators (-If/-State/-Merge), WITH FILL, window functions và ASOF JOIN.",
+            title: "M4 · Modeling Data",
+            link: URLS.chM4,
+            linkText: "Mở Module 4",
+            lab: "Làm Lab 4.1; tối ưu kiểu dữ liệu, thiết kế bảng đáp ứng tiêu chí lưu trữ và partitioning hợp lý.",
             lessons: [
-              ["4.1", "4.1 · Columnar SQL & aggregate combinators (-If, -State, -Merge)"],
-              ["4.2", "4.2 · Array, string & date/time functions (arrayJoin, arrayMap)"],
-              ["4.3", "4.3 · Window functions, ORDER BY ... WITH FILL & LIMIT BY"],
-              ["4.4", "4.4 · JOIN strategies, dictGet & ASOF JOIN"]
+              ["4.1", "4.1 · Data Types & Interesting Data Types (LowCardinality, DateTime, Array/Map)"],
+              ["4.2", "4.2 · Default Column Values & Partitioning"],
+              ["4.3", "4.3 · Lab 4.1: Using Appropriate Data Types"]
             ]
           },
           {
-            title: "M5 · Optimizing Query Performance",
-            link: URLS.chExplain,
-            linkText: "Mở EXPLAIN Docs",
-            lab: "Đọc EXPLAIN plan/indexes trên truy vấn chậm; tăng tốc bằng Materialized View, Projection và Data Skipping Index (minmax/set/bloom_filter).",
+            title: "M5 · Analyzing Data",
+            link: URLS.chM5,
+            linkText: "Mở Module 5",
+            lab: "Làm kỹ Lab 5.1; luyện viết hàm xử lý chuỗi, chuyển đổi timestamp theo bucket thời gian, aggregate và quantile.",
             lessons: [
-              ["5.1", "5.1 · EXPLAIN ast / syntax / plan / indexes"],
-              ["5.2", "5.2 · Incremental Materialized Views (pre-aggregation)"],
-              ["5.3", "5.3 · Projections (add, materialize & verify in EXPLAIN)"],
-              ["5.4", "5.4 · Data Skipping Indexes (minmax, set, bloom_filter)"]
+              ["5.1", "5.1 · Writing Queries & Regular Functions (String, Date/Time intervals)"],
+              ["5.2", "5.2 · Aggregate Functions (min/max/sum/avg/uniq/quantile), GROUP BY & UDFs"],
+              ["5.3", "5.3 · Lab 5.1: Writing Queries (+ Lab 5.2 Dashboard, Lab 5.3 AI Agent)"]
             ]
           },
           {
-            title: "M6 · Deduplication & Mutations",
-            link: URLS.chReplacing,
-            linkText: "Mở ReplacingMergeTree Docs",
-            lab: "Xử lý bản ghi trùng bằng ReplacingMergeTree(ver) + FINAL vs argMax; thực hiện UPDATE/DELETE, theo dõi system.mutations và DROP PARTITION.",
+            title: "M6 · Joining Data",
+            link: URLS.chM6,
+            linkText: "Mở Module 6",
+            lab: "Làm Lab 6.1; định nghĩa và truy vấn Dictionary (một mục tiêu trực tiếp trong Exam Objectives).",
             lessons: [
-              ["6.1", "6.1 · ReplacingMergeTree, version column & background merges"],
-              ["6.2", "6.2 · Query-time deduplication: FINAL vs argMax / GROUP BY"],
-              ["6.3", "6.3 · Lightweight deletes, ALTER UPDATE/DELETE mutations & DROP PARTITION"]
+              ["6.1", "6.1 · Joins, Hash Joins & Sort-merge Joins"],
+              ["6.2", "6.2 · Direct Joins, Dictionaries & Join Table Engine"],
+              ["6.3", "6.3 · Lab 6.1: Using a Dictionary in a Join"]
+            ]
+          },
+          {
+            title: "M7 · Deleting and Updating Data (+ Professional Quiz)",
+            link: URLS.chM7,
+            linkText: "Mở Module 7",
+            lab: "Làm trọn Lab 7.1–7.2 (upsert với ReplacingMergeTree, frequent updates với CollapsingMergeTree, lightweight delete) và Professional Quiz.",
+            lessons: [
+              ["7.1", "7.1 · Updates and Deletes (Lightweight DELETE & Mutations)"],
+              ["7.2", "7.2 · ReplacingMergeTree & Lab 7.1: ReplacingMergeTree (upsert strategy)"],
+              ["7.3", "7.3 · CollapsingMergeTree & Lab 7.2: CollapsingMergeTree (frequent updates)"],
+              ["7.4", "7.4 · Quiz: Become a ClickHouse Database Professional"]
+            ]
+          },
+          {
+            title: "M8 · Query Acceleration Techniques",
+            link: URLS.chM8,
+            linkText: "Mở Module 8",
+            lab: "Module trọng tâm nhất đề thi — làm đầy đủ cả 6 bài Lab 8.1–8.6 (MV không tổng hợp, MV với Summing/AggregatingMergeTree, Projection, minmax/set Skipping Index).",
+            lessons: [
+              ["8.1", "8.1 · Views, Refreshable MVs & Incremental MVs"],
+              ["8.2", "8.2 · Lab 8.1–8.2: Incremental & Refreshable Materialized Views"],
+              ["8.3", "8.3 · Aggregations in Incremental MVs & Lab 8.3: SummingMergeTree"],
+              ["8.4", "8.4 · Lab 8.4: Using AggregatingMergeTree"],
+              ["8.5", "8.5 · Projections, Part Offsets, Projections with Aggregations & Lab 8.5"],
+              ["8.6", "8.6 · Skipping Indexes (minmax, set) & Lab 8.6: Defining Skipping Indexes"]
+            ]
+          },
+          {
+            title: "M9 · Sharding and Replication",
+            link: URLS.chM9,
+            linkText: "Mở Module 9",
+            lab: "Làm Lab 9.1–9.2 để thành thạo truy vấn system tables (parts, query_log, mutations) và đọc file song song.",
+            lessons: [
+              ["9.1", "9.1 · Overview, Clusters, Distributed Table & SharedMergeTree"],
+              ["9.2", "9.2 · Lab 9.1: Querying the system Tables"],
+              ["9.3", "9.3 · Lab 9.2: Parallel Processing of Files"]
+            ]
+          },
+          {
+            title: "M10 · Managing Data",
+            link: URLS.chM10,
+            linkText: "Mở Module 10",
+            lab: "Làm Lab 10.1–10.2 cấu hình nén cột (codec) và vòng đời dữ liệu TTL.",
+            lessons: [
+              ["10.1", "10.1 · Compression & Lab 10.1: Configuring Compression"],
+              ["10.2", "10.2 · TTL, Lab 10.2: Configuring TTL & The End"]
             ]
           }
         ],
@@ -2878,44 +2932,44 @@
         },
         { date: "2027-01-27", examDay: "cf", tasks: [] },
 
-        // January–February 2027 — ClickHouse Certified Developer Sprint (22h)
+        // January–February 2027 — ClickHouse Certified Developer Sprint (22h · Real-time Analytics with ClickHouse)
         {
           date: "2027-01-28",
-          note: "Bắt đầu sprint 6 ngày (22h) cho ClickHouse Certified Developer. Thi 100% thực hành trên terminal clickhouse-client.",
+          note: "Bắt đầu sprint 6 ngày (22h) bám sát khóa chính thức Real-time Analytics with ClickHouse (10 module · ~9h). Thi 100% thực hành trên clickhouse-client.",
           tasks: [
-            { id: "2027-01-28_ch_0", exam: "ch", hours: 3.0, text: "1.1 Columnar storage & ClickHouse architecture; 1.2 clickhouse-client workflows & output formats; 1.3 System tables (parts, query_log, mutations, tables)", url: URLS.chLearn, tip: CH_LAB_TIP }
+            { id: "2027-01-28_ch_0", exam: "ch", hours: 3.0, text: "M1 & M2 — 1.1 Intro/Use Cases; 1.2 Demos; 1.3 Lab 1.1–1.2; 1.4 Lab 1.3 clickhouse-client; 2.1 Column DB; 2.2 Data Parts & Primary Key; 2.3 Merges/Async Inserts; 2.4 Lab 2.1", url: URLS.chM1, tip: CH_LAB_TIP }
           ]
         },
         {
           date: "2027-01-29",
           tasks: [
-            { id: "2027-01-29_ch_0", exam: "ch", hours: 3.0, text: "2.1 Optimal data types (LowCardinality, DateTime64, Array/Map); 2.2 MergeTree engine, primary key & sorting key (ORDER BY); 2.3 Partitioning strategies (PARTITION BY) & TTL; 2.4 SummingMergeTree & AggregatingMergeTree", url: URLS.chMergeTree, tip: CH_LAB_TIP }
+            { id: "2027-01-29_ch_0", exam: "ch", hours: 3.0, text: "M3 & M4 — 3.1 Insert options/S3; 3.2 Lab 3.1 Product Reviews; 3.3 Lab 3.2 Imperfect CSV; 3.4 Associate Quiz; 4.1 Data Types; 4.2 Defaults & Partitioning; 4.3 Lab 4.1 Data Types", url: URLS.chM3, tip: CH_LAB_TIP }
           ]
         },
         {
           date: "2027-01-30",
           tasks: [
-            { id: "2027-01-30_ch_0", exam: "ch", hours: 2.5, text: "3.1 Bulk inserts & batch sizing; 3.2 Table functions: file(), s3(), url() & formats; 3.3 Inline transforms with INSERT INTO ... SELECT; 3.4 Dictionaries: defining, reloading & dictGet()", url: URLS.chFormats, tip: CH_LAB_TIP },
-            { id: "2027-01-30_ch_1", exam: "ch", hours: 2.5, text: "4.1 Columnar SQL & aggregate combinators (-If, -State, -Merge); 4.2 Array, string & date/time functions; 4.3 Window functions, WITH FILL & LIMIT BY; 4.4 JOIN strategies, dictGet & ASOF JOIN", url: URLS.chDocs, tip: CH_LAB_TIP }
+            { id: "2027-01-30_ch_0", exam: "ch", hours: 2.5, text: "M5 & M6 — 5.1 Queries & Regular Functions; 5.2 Aggregate Functions, GROUP BY & UDFs; 5.3 Lab 5.1–5.3; 6.1 Hash/Sort-merge Joins; 6.2 Direct Joins & Dictionaries; 6.3 Lab 6.1 Dictionary Join", url: URLS.chM5, tip: CH_LAB_TIP },
+            { id: "2027-01-30_ch_1", exam: "ch", hours: 2.5, text: "M7 — 7.1 Lightweight Deletes & Mutations; 7.2 ReplacingMergeTree & Lab 7.1; 7.3 CollapsingMergeTree & Lab 7.2; 7.4 Professional Quiz", url: URLS.chM7, tip: CH_LAB_TIP }
           ]
         },
         {
           date: "2027-01-31",
           tasks: [
-            { id: "2027-01-31_ch_0", exam: "ch", hours: 3.0, text: "5.1 EXPLAIN ast / syntax / plan / indexes; 5.2 Incremental Materialized Views; 5.3 Projections (add, materialize & verify); 5.4 Data Skipping Indexes (minmax, set, bloom_filter)", url: URLS.chExplain, tip: CH_LAB_TIP },
-            { id: "2027-01-31_ch_1", exam: "ch", hours: 2.0, text: "6.1 ReplacingMergeTree, version column & background merges; 6.2 Query-time deduplication: FINAL vs argMax / GROUP BY; 6.3 Lightweight deletes, ALTER UPDATE/DELETE mutations & DROP PARTITION", url: URLS.chReplacing, tip: CH_LAB_TIP }
+            { id: "2027-01-31_ch_0", exam: "ch", hours: 3.5, text: "M8 (Trọng tâm đề thi) — 8.1 Views/Incremental/Refreshable MVs; 8.2 Lab 8.1–8.2; 8.3 Aggregations & Lab 8.3 SummingMergeTree; 8.4 Lab 8.4 AggregatingMergeTree; 8.5 Projections & Lab 8.5; 8.6 Skipping Indexes & Lab 8.6", url: URLS.chM8, tip: CH_LAB_TIP },
+            { id: "2027-01-31_ch_1", exam: "ch", hours: 1.5, text: "M9 & M10 — 9.1 Clusters/Distributed/SharedMergeTree; 9.2 Lab 9.1 system Tables; 9.3 Lab 9.2 Parallel Files; 10.1 Compression & Lab 10.1; 10.2 TTL & Lab 10.2", url: URLS.chM9, tip: CH_LAB_TIP }
           ]
         },
         {
           date: "2027-02-01",
           tasks: [
-            { id: "2027-02-01_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #1 có bấm giờ (2h, tự dựng 10–12 bài lab end-to-end) + rà lỗi & tối ưu lại bằng EXPLAIN (1h)", url: URLS.chCert, tip: "Chỉ mở ClickHouse Docs chính thức khi bí cú pháp, mô phỏng đúng áp lực phòng thi 2 giờ." }
+            { id: "2027-02-01_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #1 có bấm giờ (2h, tự dựng 10–12 bài lab theo 5 nhóm Exam Objectives trên clickhouse-client) + rà lỗi (1h)", url: URLS.chCert, tip: "Chỉ mở clickhouse.com (Docs/Blog) ở tab riêng khi bí cú pháp, không dùng AI — mô phỏng đúng phòng thi 2 giờ (điểm đạt 70%)." }
           ]
         },
         {
           date: "2027-02-02",
           tasks: [
-            { id: "2027-02-02_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #2 ngắn (1.5h) + Bookmark Docs trọng tâm & kiểm tra môi trường thi online (1.5h)", url: URLS.chDocs, tip: "Bookmark sẵn MergeTree, Formats, Array/Aggregate functions, EXPLAIN, Projections, Dictionaries; kiểm tra mạng, webcam và trình duyệt thi online." }
+            { id: "2027-02-02_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #2 ngắn (1.5h) + Bookmark clickhouse.com/docs trọng tâm & kiểm tra môi trường thi online (1.5h)", url: URLS.chDocs, tip: "Bookmark sẵn MergeTree, Formats, Dictionary, Replacing/CollapsingMergeTree, MVs, Projections, Skipping Indexes; kiểm tra mạng, webcam và trình duyệt thi AI-proctored." }
           ]
         },
         { date: "2027-02-03", examDay: "ch", tasks: [] },

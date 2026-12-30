@@ -12,7 +12,7 @@ Trang web lộ trình ôn thi chứng chỉ độc lập (V6 Standalone) — mi�
 | `17/01/2027` | Microsoft DP-700 (`DP`) | Online | 31.5h (21 mục) |
 | `20/01/2027` | Databricks Data Engineer Professional (`DE`) | Tại trung tâm (dời từ 13/01) | 39.0h (45 bài) |
 | `27/01/2027` | Claude Developer Foundations (`CF`) | Online | 22.0h (24 bài) |
-| `03/02/2027` | ClickHouse Certified Developer (`CH`) | Online · Lab CLI (đề xuất trước hạn 28/02) | 22.0h (22 bài lab) |
+| `03/02/2027` | ClickHouse Certified Developer (`CH`) | Online · Lab CLI (đề xuất trước hạn 28/02) | 22.0h (10 module · 36 bài học & lab) |
 | `20/02/2027` | Claude Developer Professional (`CP`) | Online | 31.0h (25 bài) |
 | `26/02/2027` | Claude Architect Foundations (`AF`) | Online · Bonus | 17.0h (30 bài) |
 
