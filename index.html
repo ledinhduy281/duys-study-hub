@@ -14,24 +14,37 @@
       }
     } catch (e) {}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --text: #17243a;
-      --muted: #65748b;
-      --line: #e0e6ef;
-      --accent: #147b70;
-      --link: #147b70;
-      --tag: #edf1f7;
-      --rest: #f0f1f5;
-      --finished: #d9f2e8;
-      --note: #fff7e5;
-      --note-text: #755715;
-      --active-text: #ffffff;
-      --today: #e7a84c;
-      --danger: #b42318;
+      --bg: #F8F8F6;
+      --surface: #FFFFFF;
+      --surface-2: #F2F1ED;
+      --border: #E8E7E3;
+      --border-strong: #D6D4CE;
+      --text: #18181B;
+      --muted: #63636E;
+      --accent: #0F766E;
+      --accent-hover: #115E59;
+      --accent-soft: #E6F4F1;
+      --accent-text: #FFFFFF;
+      --done-bg: #E6F5EE;
+      --done-text: #115E49;
+      --today: #D97706;
+      --today-soft: #FEF3C7;
+      --today-text: #92400E;
+      --danger: #B42318;
+      --danger-soft: #FEE4E2;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04), 0 1px 3px rgba(24, 24, 27, 0.02);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.06), 0 2px 6px rgba(24, 24, 27, 0.03);
+      --topbar-bg: rgba(248, 248, 246, 0.82);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
     }
 
     :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -44,299 +57,838 @@
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #101722;
-      --card: #182334;
-      --text: #edf3fb;
-      --muted: #aebdd2;
-      --line: #35445a;
-      --accent: #69d4be;
-      --link: #83dfce;
-      --tag: #293c52;
-      --rest: #263246;
-      --finished: #174a43;
-      --note: #473816;
-      --note-text: #ffe2a5;
-      --active-text: #102820;
-      --danger: #fda29b;
+      --bg: #111317;
+      --surface: #181B22;
+      --surface-2: #20242E;
+      --border: #272B35;
+      --border-strong: #373D4C;
+      --text: #F2F4F8;
+      --muted: #9AA3B2;
+      --accent: #2DD4BF;
+      --accent-hover: #5EEAD4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-text: #0B1917;
+      --done-bg: rgba(16, 185, 129, 0.15);
+      --done-text: #6EE7B7;
+      --today: #F59E0B;
+      --today-soft: rgba(245, 158, 11, 0.14);
+      --today-text: #FCD34D;
+      --danger: #FDA29B;
+      --danger-soft: rgba(240, 68, 56, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+      --topbar-bg: rgba(17, 19, 23, 0.82);
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --bg: #101722;
-        --card: #182334;
-        --text: #edf3fb;
-        --muted: #aebdd2;
-        --line: #35445a;
-        --accent: #69d4be;
-        --link: #83dfce;
-        --tag: #293c52;
-        --rest: #263246;
-        --finished: #174a43;
-        --note: #473816;
-        --note-text: #ffe2a5;
-        --active-text: #102820;
-        --danger: #fda29b;
+        --bg: #111317;
+        --surface: #181B22;
+        --surface-2: #20242E;
+        --border: #272B35;
+        --border-strong: #373D4C;
+        --text: #F2F4F8;
+        --muted: #9AA3B2;
+        --accent: #2DD4BF;
+        --accent-hover: #5EEAD4;
+        --accent-soft: rgba(45, 212, 191, 0.12);
+        --accent-text: #0B1917;
+        --done-bg: rgba(16, 185, 129, 0.15);
+        --done-text: #6EE7B7;
+        --today: #F59E0B;
+        --today-soft: rgba(245, 158, 11, 0.14);
+        --today-text: #FCD34D;
+        --danger: #FDA29B;
+        --danger-soft: rgba(240, 68, 56, 0.16);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+        --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+        --topbar-bg: rgba(17, 19, 23, 0.82);
       }
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    main {
-      max-width: 1180px;
-      margin: auto;
-      padding: 32px 22px 60px;
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
     }
 
-    h1 {
-      font-size: clamp(26px, 4vw, 42px);
-      letter-spacing: -1.4px;
-      margin: 8px 0;
-      line-height: 1.15;
-    }
+    .icon-sm { width: 14px; height: 14px; }
+    .icon-lg { width: 18px; height: 18px; }
 
-    h2 {
-      font-size: 20px;
-      margin: 0 0 12px;
-      letter-spacing: -0.3px;
+    /* Theme icon visibility without JS lag */
+    #theme .icon-sun { display: none; }
+    #theme .icon-moon { display: inline-block; }
+    :root[data-theme="dark"] #theme .icon-sun { display: inline-block; }
+    :root[data-theme="dark"] #theme .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) #theme .icon-sun { display: inline-block; }
+      :root:not([data-theme]) #theme .icon-moon { display: none; }
     }
-
-    p { margin: 6px 0 12px; }
 
     a {
-      color: var(--link);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.16s ease;
     }
 
-    a:hover { text-decoration-thickness: 2px; }
-
-    .hero {
-      background: #14263b;
-      color: #ffffff;
-      padding: 30px;
-      border-radius: 20px;
-      margin-bottom: 18px;
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .hero p { color: #c8d5e4; }
-    .hero .bar { background: rgba(255, 255, 255, 0.16); margin-top: 16px; }
-    .hero .bar span { background: #69d4be; }
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--text);
+    }
 
-    .hero-top {
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      justify-self: start;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: end;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .view-panel[hidden] {
+      display: none;
+    }
+
+    .view-panel {
       display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Calm Minimal Hero (no heavy dark block) */
+    .hero-minimal {
+      padding: 8px 0 4px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-minimal h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(28px, 4.2vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+
+    .hero-progress {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-track.slim { height: 5px; }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--bar-color, var(--accent));
+      transition: width 0.28s ease;
+    }
+
+    .hero-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .hero-theme {
-      color: #ffffff;
-      background: #213954;
-      border: 1px solid #42607f;
-      border-radius: 8px;
-      padding: 7px 12px;
+    .kpi-label {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    .hero-theme:hover { border-color: #8fd9c9; }
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #8fd9c9;
+    .kpi-value {
+      font-size: 28px;
       font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
 
-    .panel > .eyebrow { color: var(--link); }
+    .kpi-value .denom {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Generic Surface Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Today Focus Card */
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .focus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .panel, .stat {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+    .focus-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .stat strong {
-      font-size: 30px;
-      display: block;
-      margin-top: 4px;
+    .focus-title-group h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-variant-numeric: tabular-nums;
     }
 
-    .muted, small { color: var(--muted); }
-
-    .bar {
-      height: 8px;
-      background: var(--line);
-      border-radius: 10px;
-      overflow: hidden;
+    .date-chip.is-amber {
+      background: var(--today-soft);
+      color: var(--today-text);
     }
 
-    .bar span {
-      display: block;
-      height: 100%;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
       background: var(--accent);
-      transition: width 0.2s ease;
+      border-color: var(--accent);
+      color: var(--accent-text);
     }
 
-    .examgrid {
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 30%, var(--border));
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Exam Cards */
+    .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 14px;
     }
 
-    .exam {
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--color);
-      border-radius: 10px;
-      padding: 12px;
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background: var(--card);
+      gap: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .exam-head {
+    .exam-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
       gap: 8px;
     }
 
-    .exam .date {
-      font-size: 22px;
-      font-weight: 750;
+    .exam-date-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exam-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--color);
+      flex-shrink: 0;
+    }
+
+    .exam-date {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
 
     .countdown {
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
+      font-weight: 600;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: var(--tag);
+      background: var(--surface-2);
       color: var(--muted);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .countdown.soon {
-      background: var(--note);
-      color: var(--note-text);
+      background: var(--today-soft);
+      color: var(--today-text);
     }
 
     .countdown.passed {
-      background: var(--finished);
-      color: var(--text);
+      background: var(--done-bg);
+      color: var(--done-text);
     }
 
-    .exam h3 {
-      font-size: 15px;
+    .exam-title {
       margin: 0;
-      min-height: 44px;
+      font-size: 15px;
+      font-weight: 600;
       line-height: 1.35;
+      min-height: 41px;
     }
 
     .exam-meta {
-      font-size: 12px;
-      color: var(--muted);
       margin: 0;
-      min-height: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
     }
 
-    .exam-footer {
+    .exam-progress-block {
       margin-top: auto;
+      padding-top: 4px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .exam select { width: 100%; }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin: 10px 0;
+    .exam-progress-text {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .controls label {
+    .select-clean {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .select-clean:hover {
+      border-color: var(--border-strong);
+    }
+
+    .exam-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
       color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      transition: color 0.16s ease;
     }
 
-    .controls select { max-width: 100%; }
+    .link-btn:hover {
+      color: var(--accent);
+    }
 
-    button, select, input[type="number"] {
-      font: inherit;
-      border: 1px solid var(--line);
-      background: var(--card);
+    /* Collapsible Strategy Disclosure */
+    details.info-disclosure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.info-disclosure > summary {
+      padding: 16px 0;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
-      border-radius: 8px;
-      padding: 7px 10px;
     }
 
-    button { cursor: pointer; }
-    button:hover { border-color: var(--accent); }
-    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .disclosure-body {
+      padding: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
-    button.active {
-      background: var(--accent);
-      color: var(--active-text);
+    .disclosure-body strong {
+      color: var(--text);
+    }
+
+    .disclosure-body ul {
+      margin: 8px 0 10px;
+      padding-left: 18px;
+    }
+
+    .disclosure-body li {
+      margin: 4px 0;
+    }
+
+    /* Task Row Styling (shared between Today Focus & Daily Plan) */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-row {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .task-row.is-done {
+      background: var(--done-bg);
+      border-color: color-mix(in srgb, var(--done-text) 18%, transparent);
+    }
+
+    .task-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .check-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+      margin: 2px 0 0;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .check-input:hover {
       border-color: var(--accent);
     }
 
-    button.btn-danger:hover {
-      border-color: var(--danger);
-      color: var(--danger);
+    .check-input:checked {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    input[type="checkbox"] {
-      accent-color: var(--accent);
-      width: 17px;
-      height: 17px;
+    .check-input:checked::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent-text);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .task-row.is-done .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: 1px;
+      background: color-mix(in srgb, var(--tag-color, var(--accent)) 13%, transparent);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tag-color, var(--accent));
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    input[type="number"] { width: 72px; }
+    .task-hours {
+      margin-left: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
 
-    .months {
+    .task-extra {
+      margin: 6px 0 0 29px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .task-extra a {
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* Visual Calendar */
+    .months-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 18px;
     }
 
-    .month h3 {
-      font-size: 15px;
-      margin: 0 0 8px;
+    .month-card h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .calendar {
+    .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
@@ -345,161 +897,325 @@
     .dow {
       text-align: center;
       font-size: 11px;
-      color: var(--muted);
       font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
     }
 
-    .cell {
-      min-height: 54px;
+    .cal-cell {
+      min-height: 52px;
       padding: 5px 4px;
-      text-align: left;
-      font-size: 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
+      text-align: left;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 2px;
-      overflow: hidden;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
-    button.cell { font: inherit; font-size: 12px; }
-
-    .cell.muted {
-      color: var(--muted);
-      background: transparent;
-      border-style: dashed;
+    button.cal-cell {
+      background: var(--surface);
+      font-size: 12px;
     }
 
-    .cell small {
+    button.cal-cell:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cal-cell strong {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-cell small {
       display: block;
-      line-height: 1.15;
       font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: -0.1px;
-      overflow-wrap: break-word;
+      color: var(--muted);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
 
-    .cell.examday {
+    .cal-cell.is-muted {
+      background: transparent;
+      border-style: dashed;
+      color: var(--muted);
+      opacity: 0.65;
+    }
+
+    .cal-cell.is-rest {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .cal-cell.is-exam {
       border: 2px solid var(--exam-color, var(--accent));
+      background: color-mix(in srgb, var(--exam-color, var(--accent)) 8%, var(--surface));
+    }
+
+    .cal-cell.is-exam small {
+      color: var(--text);
       font-weight: 700;
     }
 
-    .cell.restday {
-      background: var(--rest);
-      color: var(--muted);
+    .cal-cell.is-finished {
+      background: var(--done-bg);
+      border-color: color-mix(in srgb, var(--done-text) 28%, transparent);
     }
 
-    .cell.finished {
-      background: var(--finished);
+    .cal-cell.is-finished small {
+      color: var(--done-text);
     }
 
-    .cell.today {
+    .cal-cell.is-today {
       outline: 2px solid var(--today);
       outline-offset: -1px;
     }
 
-    .cell.deadline {
-      border: 2px dashed #d9a404;
+    .cal-cell.is-deadline {
+      opacity: 1;
+      border: 2px dashed #D9A404;
       color: var(--text);
     }
 
-    .day {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 12px;
-      border-top: 1px solid var(--line);
-      padding: 14px 4px;
-      scroll-margin-top: 16px;
-      border-radius: 8px;
-      transition: background-color 0.35s ease;
-    }
-
-    .day > * { min-width: 0; }
-    .day .date { font-weight: 700; font-variant-numeric: tabular-nums; }
-    .day .day-hours { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
-    .day.is-today { background: color-mix(in srgb, var(--today) 9%, transparent); padding-inline: 10px; }
-    .day.pulse { animation: dayPulse 1.4s ease; }
-
-    @keyframes dayPulse {
-      0% { background: color-mix(in srgb, var(--accent) 24%, transparent); }
-      100% { background: transparent; }
-    }
-
-    .task {
+    .cal-legend {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .pill-btn[aria-pressed="true"] .pill-dot {
+      background: currentColor;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--dot-color, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .filter-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin: 4px 0;
+    }
+
+    .filter-meta-row .select-clean {
+      width: auto;
+      min-width: 150px;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
       cursor: pointer;
     }
 
-    .task span {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
+    .inline-check .check-input {
+      margin: 0;
     }
 
-    .task.done span {
-      text-decoration: line-through;
-      color: var(--muted);
+    /* Daily Plan List */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 750;
-      border-radius: 4px;
-      padding: 2px 6px;
-      margin-right: 5px;
-      background: var(--tag);
-      color: var(--text);
-      vertical-align: baseline;
-      border-left: 3px solid var(--tag-color, var(--accent));
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 16px;
+      scroll-margin-top: 84px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .studyextra {
+    .day-card > * { min-width: 0; }
+
+    .day-card.is-today {
+      border-color: color-mix(in srgb, var(--today) 55%, var(--border));
+      background: color-mix(in srgb, var(--today-soft) 35%, var(--surface));
+    }
+
+    .day-card.is-rest {
+      background: var(--surface-2);
+      border-color: transparent;
+      box-shadow: none;
+      padding: 12px 18px;
+    }
+
+    .day-card.pulse {
+      animation: dayPulse 1.3s ease;
+    }
+
+    @keyframes dayPulse {
+      0% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+
+    .day-side {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .day-date {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .day-dow {
       font-size: 12px;
       color: var(--muted);
-      margin: 0 0 10px 27px;
+      font-weight: 500;
+    }
+
+    .day-hours-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-note {
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
       line-height: 1.45;
     }
 
-    .rest { color: var(--muted); padding: 4px 0; }
+    .day-rest-text {
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .exam-banner {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--exam-color, var(--accent));
-      background: var(--tag);
-      font-weight: 650;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--exam-color, var(--accent)) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--exam-color, var(--accent)) 28%, var(--border));
+      font-weight: 600;
+      font-size: 14px;
       margin-bottom: 6px;
     }
 
-    .note {
-      padding: 12px 14px;
-      background: var(--note);
-      border-radius: 8px;
-      color: var(--note-text);
-      font-size: 13px;
-      margin-top: 8px;
+    /* Curriculum Courses */
+    .courses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .course {
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--color, var(--accent));
-      border-radius: 12px;
-      padding: 16px;
-      margin: 14px 0;
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .coursehead {
+    .course-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -507,9 +1223,25 @@
       flex-wrap: wrap;
     }
 
-    .coursehead > div { min-width: 0; flex: 1; }
-    .course h3 { margin: 0 0 4px; font-size: 17px; }
-    .course .bar { margin: 10px 0; }
+    .course-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+
+    .course-title-row h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .course-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .course-actions {
       display: flex;
       align-items: center;
@@ -517,80 +1249,61 @@
       flex-wrap: wrap;
     }
 
+    .count-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .course-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      margin: 8px 0;
+      gap: 8px;
+      margin: 12px 0 8px;
     }
 
-    .course textarea {
-      display: block;
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: var(--card);
-      margin: 5px 0 10px;
-      resize: vertical;
-    }
-
-    .domain-meta {
-      display: flex;
-      justify-content: space-between;
+    .link-pill {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .course-blueprint {
+      margin: 10px 0 6px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--muted);
       font-size: 13px;
+      line-height: 1.5;
     }
 
-    .lesson-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 4px 14px;
-      margin: 8px 0 12px;
+    /* Native accessible details/summary accordion */
+    .course-domains details {
+      border-top: 1px solid var(--border);
+      padding: 11px 0;
     }
 
-    .lesson-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 14px;
-      padding: 3px 0;
-      cursor: pointer;
-    }
-
-    .lesson-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .lab-box {
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--tag);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin: 8px 0;
-    }
-
-    .note-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Native accessible details/summary accordion per modern-web-guidance */
-    details {
-      border-top: 1px solid var(--line);
-      padding: 10px 0;
+    .course-domains details:first-child {
+      margin-top: 10px;
     }
 
     summary {
@@ -599,30 +1312,35 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      font-weight: 650;
+      font-weight: 600;
+      font-size: 14px;
       padding: 2px 0;
+      user-select: none;
     }
 
     summary::-webkit-details-marker { display: none; }
 
     summary::before {
       content: "";
-      inline-size: 1em;
-      block-size: 1em;
+      inline-size: 15px;
+      block-size: 15px;
       flex-shrink: 0;
-      background-color: currentColor;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      background-color: var(--muted);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
       rotate: -90deg;
     }
 
-    details[open] > summary::before { rotate: 0deg; }
+    details[open] > summary::before {
+      rotate: 0deg;
+      background-color: var(--accent);
+    }
 
     @media (prefers-reduced-motion: no-preference) {
-      summary::before { transition: rotate 0.2s ease; }
+      summary::before { transition: rotate 0.2s ease, background-color 0.2s ease; }
       details::details-content {
         transition: block-size, content-visibility, display;
-        transition-duration: 0.28s;
+        transition-duration: 0.24s;
         transition-timing-function: ease-in-out;
         transition-behavior: allow-discrete;
       }
@@ -650,192 +1368,520 @@
       display: none;
     }
 
-    .rationale-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-      color: var(--text);
+    .domain-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 8px 23px;
+      font-size: 12.5px;
     }
 
-    .rationale-list li { margin: 4px 0; }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 4px 14px;
+      margin: 8px 0 12px 23px;
+    }
 
-    .foot {
-      font-size: 12px;
+    .lesson-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .lesson-item:hover {
+      background: var(--surface-2);
+    }
+
+    .lesson-item.is-done span {
+      text-decoration: line-through;
       color: var(--muted);
-      text-align: center;
-      margin-top: 20px;
+    }
+
+    .lesson-item .check-input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .lab-box {
+      margin: 8px 0 10px 23px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .lab-box strong { color: var(--text); }
+
+    .note-wrap {
+      margin: 8px 0 4px 23px;
+    }
+
+    .note-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      outline: none;
+    }
+
+    /* Native Settings <dialog> */
+    dialog.settings-modal {
+      width: min(500px, calc(100vw - 24px));
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    dialog.settings-modal::backdrop {
+      background: rgba(15, 17, 23, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .field input[type="number"] {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sync-status {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
     .empty-state {
-      padding: 20px 12px;
+      padding: 28px 16px;
+      text-align: center;
       color: var(--muted);
       font-size: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    footer.foot {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
       text-align: center;
-      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    @media (max-width: 760px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .months { grid-template-columns: 1fr; }
-      .day { grid-template-columns: 82px 1fr; }
-      main { padding: 16px 12px 48px; }
-      .hero { padding: 20px; }
-      .lesson-list { grid-template-columns: 1fr; }
+    /* Responsive */
+    @media (max-width: 860px) {
+      .months-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 400px) {
-      .panel, .stat { padding: 12px; }
-      .cell { padding: 4px 2px; min-height: 50px; }
-      .day { grid-template-columns: 58px 1fr; gap: 8px; }
-      .stat strong { font-size: 24px; }
+    @media (max-width: 720px) {
+      .topbar-inner {
+        grid-template-columns: 1fr auto;
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .tabs {
+        grid-column: 1 / -1;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+      main { padding: 20px 16px 56px; }
+      .day-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+      .day-side {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .day-hours-badge {
+        margin-top: 0;
+        margin-left: auto;
+      }
+      .lesson-grid,
+      .domain-meta,
+      .lab-box,
+      .note-wrap {
+        margin-left: 0;
+      }
+      .lesson-grid { grid-template-columns: 1fr; }
+      footer.foot { padding: 0 16px 32px; }
+    }
+
+    @media (max-width: 420px) {
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 24px; }
+      .card, .focus-card, .course-card, .exam-card { padding: 15px; }
+      .hours-grid, .modal-actions { grid-template-columns: 1fr; }
+      .cal-cell { min-height: 46px; padding: 4px 3px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bar span, .day { transition: none; }
-      .day.pulse { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill, .day-card, .exam-card, .tab-btn, .pill-btn { transition: none; }
+      .day-card.pulse { animation: none; }
     }
 
     @media print {
       :root, :root[data-theme], :root:not([data-theme]) {
         color-scheme: light;
-        --bg: #ffffff;
-        --card: #ffffff;
-        --text: #17243a;
-        --muted: #526076;
-        --line: #e0e6ef;
-        --accent: #147b70;
-        --link: #147b70;
-        --tag: #edf1f7;
-        --rest: #f0f1f5;
-        --finished: #d9f2e8;
-        --note: #fff7e5;
-        --note-text: #755715;
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-2: #F4F4F5;
+        --border: #E4E4E7;
+        --border-strong: #D4D4D8;
+        --text: #18181B;
+        --muted: #52525B;
+        --accent: #0F766E;
+        --accent-soft: #E6F4F1;
+        --done-bg: #E6F5EE;
+        --done-text: #115E49;
+        --shadow-sm: none;
+        --shadow-md: none;
       }
-      button, .controls, #importFile { display: none !important; }
-      body { background: #ffffff; }
-      .panel, .stat, .day, .course { break-inside: avoid; }
+      .topbar, dialog, button, .filter-bar, .exam-actions, #importFile, details.info-disclosure {
+        display: none !important;
+      }
+      body { background: #FFFFFF; }
+      main { padding: 0; max-width: 100%; }
+      .view-panel[hidden] { display: flex !important; }
+      .view-panel { gap: 18px; margin-bottom: 24px; }
+      .card, .kpi-card, .exam-card, .day-card, .course-card { break-inside: avoid; box-shadow: none; }
     }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Duy's Study Hub</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+          <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Tổng quan</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-tab="schedule">
+          <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Lịch học</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-controls="panel-curriculum" aria-selected="false" data-tab="curriculum">
+          <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Giáo án</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="openSettings" aria-label="Thiết lập và sao lưu" title="Thiết lập &amp; sao lưu">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme" aria-label="Chuyển giao diện sáng / tối" aria-pressed="false" title="Sáng / Tối">
+          <svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <header class="hero">
-      <div class="hero-top">
-        <span class="eyebrow">Duy's Study Hub · Data &amp; AI Engineering</span>
-        <button type="button" class="hero-theme" id="theme" aria-pressed="false">Chế độ tối</button>
+    <!-- VIEW 1: TỔNG QUAN -->
+    <section class="view-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="hero-minimal">
+        <span class="eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>29/12/2026 → 26/02/2027 · Mục tiêu 10 chứng chỉ</span>
+        </span>
+        <h1>7 exams. One finish line.</h1>
+        <p class="hero-subtitle">Lộ trình Data &amp; AI cá nhân · Databricks, Microsoft Fabric, Claude &amp; ClickHouse. Tự động lưu cục bộ trong trình duyệt.</p>
+        <div class="hero-progress">
+          <div class="progress-track" role="progressbar" aria-label="Tiến độ học tổng thể" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heroBarWrap">
+            <span class="progress-fill" id="heroBar" style="width: 0%"></span>
+          </div>
+          <span class="hero-pct" id="heroPctLabel">0% hoàn thành</span>
+        </div>
       </div>
-      <h1>7 exams. One finish line.</h1>
-      <p>V6 Standalone · CertSafari + Microsoft Learn + ClickHouse Academy · giáo án theo bài học</p>
-      <p>29/12/2026 → 26/02/2027 · 6 kỳ thi sắp tới (gồm ClickHouse mới) + DA 28/12 · Mục tiêu 10 chứng chỉ công nghệ.</p>
-      <div class="bar" role="progressbar" aria-label="Tiến độ học tổng thể" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heroBarWrap">
-        <span id="heroBar" style="width: 0%"></span>
-      </div>
-    </header>
 
-    <section class="grid" aria-label="Tổng quan tiến độ">
-      <div class="stat">
-        <span class="muted">Chứng chỉ đã có</span>
-        <strong id="statCerts">3/10</strong>
-      </div>
-      <div class="stat">
-        <span class="muted">Nhiệm vụ hoàn thành</span>
-        <strong id="statTasks">0/0</strong>
-      </div>
-      <div class="stat">
-        <span class="muted">Giờ học hoàn thành</span>
-        <strong id="statHours">0/0</strong>
-      </div>
-      <div class="stat">
-        <span class="muted">Tiến độ học</span>
-        <strong id="statPct">0%</strong>
-      </div>
+      <section class="kpi-grid" aria-label="Tổng quan tiến độ">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Chứng chỉ đã có</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="statCerts">3<span class="denom">/10</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Nhiệm vụ</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="statTasks">0<span class="denom">/59</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Giờ học</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="statHours">0<span class="denom">/146.5h</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Tiến độ</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="statPct">0%</div>
+        </div>
+      </section>
+
+      <section class="focus-card" id="todayFocus" aria-labelledby="todayFocusHeading"></section>
+
+      <section aria-labelledby="examsHeading">
+        <div class="section-head">
+          <h2 id="examsHeading">Lịch thi &amp; kết quả</h2>
+          <p class="section-sub">Chọn “Đạt” khi có kết quả chính thức để tự cộng vào tổng chứng chỉ (mốc nền: 3).</p>
+        </div>
+        <div class="exam-grid" id="exams"></div>
+      </section>
+
+      <details class="info-disclosure">
+        <summary>Chiến lược ôn tập &amp; lý do chọn ngày 03/02 cho ClickHouse</summary>
+        <div class="disclosure-body">
+          <p><strong>Cập nhật lịch thi:</strong> DE Pro đã dời từ 13/01 sang <strong>20/01 (Tại trung tâm)</strong>. Kỳ thi mới <strong>ClickHouse Certified Developer (Online · 2h lab CLI)</strong> được xếp vào <strong>Thứ Tư 03/02/2027</strong> — sớm 25 ngày trước hạn 28/02/2027:</p>
+          <ul>
+            <li>Có trọn <strong>6 ngày liên tục / 22h</strong> (28/01–02/02, gồm cuối tuần 30–31/01) ngay sau Claude F để luyện tay trên <code>clickhouse-client</code> không bị ngắt mạch.</li>
+            <li>Thi xong ngay trước kỳ nghỉ Tết Nguyên đán (04–10/02) nên không lo quên cú pháp SQL/CLI qua Tết và cả tuần nghỉ hoàn toàn nhẹ đầu.</li>
+            <li>Dành nguyên <strong>9 ngày liên tục / 31h</strong> sau Tết (11–19/02) cho Claude Developer Professional (20/02) và giữ nguyên 17h cho CCAR-F (26/02).</li>
+          </ul>
+          <p style="margin-bottom: 0;"><strong>Nhịp học tổng thể:</strong> 29/12–13/01 học song song toàn bộ 45 bài DE Pro và 21 mục DP-700. 14–16/01 dồn 100% cho DP-700 (thi 17/01), 18–19/01 nước rút mock DE Pro (thi 20/01). 21–26/01 học Claude F (thi 27/01). 28/01–02/02 tập trung ClickHouse (thi 03/02). 11–19/02 học Claude Dev Pro (thi 20/02), 21–25/02 học CCAR-F (thi 26/02). Nghỉ kế hoạch: 01–04/01 và 04–10/02.</p>
+        </div>
+      </details>
     </section>
 
-    <section class="panel" aria-labelledby="examsHeading">
-      <h2 id="examsHeading">Lịch thi &amp; kết quả</h2>
-      <div class="examgrid" id="exams"></div>
-      <div class="note">
-        <strong>Cập nhật lịch thi:</strong> DE Pro đã dời từ 13/01 sang <strong>20/01 (Tại trung tâm)</strong>. Kỳ thi mới <strong>ClickHouse Certified Developer (Online · 2h lab CLI)</strong> được xếp vào <strong>Thứ Tư 03/02/2027</strong> — sớm 25 ngày trước hạn 28/02/2027:
-        <ul class="rationale-list">
-          <li>Có trọn <strong>6 ngày liên tục / 22h</strong> (28/01–02/02, gồm cuối tuần 30–31/01) ngay sau Claude F để luyện tay trên <code>clickhouse-client</code> không bị ngắt mạch.</li>
-          <li>Thi xong ngay trước kỳ nghỉ Tết Nguyên đán (04–10/02) nên không lo quên cú pháp SQL/CLI qua Tết và cả tuần Tết hoàn toàn nhẹ đầu.</li>
-          <li>Dành nguyên <strong>9 ngày liên tục / 31h</strong> sau Tết (11–19/02) cho Claude Developer Professional (20/02) và giữ nguyên 17h cho CCAR-F (26/02).</li>
-        </ul>
+    <!-- VIEW 2: LỊCH HỌC -->
+    <section class="view-panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+      <div class="card">
+        <div class="section-head">
+          <h2>Lịch trực quan</h2>
+          <p class="section-sub">Bấm vào ngày bất kỳ để cuộn thẳng tới kế hoạch chi tiết.</p>
+        </div>
+        <div class="months-grid" id="months"></div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="legend-swatch" style="border: 2px solid var(--accent)"></span>Ngày thi</span>
+          <span class="legend-item"><span class="legend-swatch" style="border: 2px dashed #D9A404"></span>Hạn cuối CH (28/02)</span>
+          <span class="legend-item"><span class="legend-swatch" style="outline: 2px solid var(--today); outline-offset: -1px"></span>Hôm nay</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-2); border-color: transparent"></span>Nghỉ</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--done-bg)"></span>Hoàn thành ngày</span>
+          <span><strong>DA</strong> Data Analyst · <strong>DP</strong> DP-700 · <strong>DE</strong> DE Pro · <strong>CF</strong> Claude F · <strong>CH</strong> ClickHouse · <strong>CP</strong> Dev Pro · <strong>AF</strong> CCAR-F</span>
+        </div>
       </div>
-      <p class="muted" style="font-size: 13px; margin: 10px 0 0;">Chọn “Đạt” khi có kết quả chính thức để tự động cộng vào tổng số chứng chỉ đã có (mốc nền: 3 chứng chỉ).</p>
+
+      <section aria-labelledby="dailyHeading">
+        <div class="section-head">
+          <h2 id="dailyHeading">Kế hoạch theo ngày</h2>
+          <p class="section-sub" id="dailySummary">60 ngày · 59 nhiệm vụ</p>
+        </div>
+        <div class="filter-bar">
+          <div class="pill-row" id="schedulePills" role="group" aria-label="Lọc lịch theo chứng chỉ"></div>
+          <div class="filter-meta-row">
+            <select id="month" class="select-clean" aria-label="Lọc theo tháng">
+              <option value="all">Tất cả tháng</option>
+              <option value="2026-12">Tháng 12/2026</option>
+              <option value="2027-01">Tháng 1/2027</option>
+              <option value="2027-02">Tháng 2/2027</option>
+            </select>
+            <label class="inline-check"><input type="checkbox" class="check-input" id="pending"> Chỉ nhiệm vụ chưa xong</label>
+            <button type="button" class="btn" id="today">
+              <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Đến hôm nay</span>
+            </button>
+          </div>
+        </div>
+        <div class="days-list" id="days"></div>
+      </section>
     </section>
 
-    <section class="panel" aria-labelledby="settingsHeading">
-      <h2 id="settingsHeading">Thiết lập học tập</h2>
-      <div class="controls">
-        <label>Giờ học ngày thường <input id="wd" type="number" min="0.5" max="8" step="0.5" value="3"></label>
-        <label>Giờ học cuối tuần <input id="we" type="number" min="0.5" max="12" step="0.5" value="5"></label>
-        <button type="button" id="export">Xuất tiến độ JSON</button>
-        <button type="button" id="import">Nhập tiến độ</button>
-        <input type="file" id="importFile" accept="application/json,.json" hidden>
-        <button type="button" id="printBtn">In / PDF</button>
-        <button type="button" id="reset" class="btn-danger">Xóa tiến độ</button>
+    <!-- VIEW 3: GIÁO ÁN -->
+    <section class="view-panel" id="panel-curriculum" role="tabpanel" aria-labelledby="tab-curriculum" hidden>
+      <div>
+        <div class="section-head">
+          <h2>Giáo án toàn bộ 7 chứng chỉ</h2>
+          <p class="section-sub">50 domain · 206 bài học &amp; bài lab thực hành · ghi chú tự động lưu.</p>
+        </div>
+        <div class="pill-row" id="syllPills" role="group" aria-label="Lọc giáo án theo chứng chỉ"></div>
       </div>
-      <p class="muted" id="syncStatus" role="status" style="font-size: 13px;">Tiến độ tự động lưu cục bộ trong trình duyệt này (không cần tài khoản ChatGPT). Xuất JSON để sao lưu hoặc chuyển thiết bị.</p>
-      <div class="note">
-        29/12–13/01 học song song toàn bộ 45 bài DE Pro và 21 mục DP-700. 14–16/01 dồn 100% cho DP-700 (thi 17/01), sau đó 18–19/01 nước rút mock DE Pro (thi 20/01). 21–26/01 học trọn Claude F (thi 27/01). 28/01–02/02 tập trung 22h lab thực hành ClickHouse (thi online 03/02 — trước nghỉ Tết 04–10/02 và trước hạn 28/02). 11–19/02 dồn 31h liên tục cho Claude Dev Pro (thi 20/02), rồi 21–25/02 học CCAR-F (thi 26/02). Nghỉ 01–04/01 và 04–10/02.
-      </div>
+      <div class="courses-list" id="syllContent"></div>
     </section>
-
-    <section class="panel" aria-labelledby="calendarHeading">
-      <h2 id="calendarHeading">Lịch trực quan</h2>
-      <div class="months" id="months"></div>
-      <p class="muted" style="font-size: 12px; margin: 12px 0 0;">Viền màu: kỳ thi · viền vàng nét đứt: hạn cuối ClickHouse (28/02) · viền cam: hôm nay · nền xám: nghỉ · nền xanh nhạt: hoàn thành toàn bộ nhiệm vụ ngày. Ký hiệu: <strong>DA</strong> Data Analyst · <strong>DP</strong> DP-700 · <strong>DE</strong> DE Pro · <strong>CF</strong> Claude F · <strong>CH</strong> ClickHouse · <strong>CP</strong> Dev Pro · <strong>AF</strong> CCAR-F. Bấm ngày để mở kế hoạch chi tiết.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="dailyHeading">
-      <h2 id="dailyHeading">Kế hoạch theo ngày</h2>
-      <div class="controls">
-        <select id="filter" aria-label="Lọc theo chứng chỉ">
-          <option value="all">Tất cả chứng chỉ</option>
-          <option value="de">Databricks DE Pro</option>
-          <option value="dp">Microsoft DP-700</option>
-          <option value="cf">Claude Developer Foundations</option>
-          <option value="ch">ClickHouse Certified Developer</option>
-          <option value="cp">Claude Developer Professional</option>
-          <option value="af">Claude Architect Foundations (CCAR-F)</option>
-        </select>
-        <select id="month" aria-label="Lọc theo tháng">
-          <option value="all">Tất cả tháng</option>
-          <option value="2026-12">Tháng 12/2026</option>
-          <option value="2027-01">Tháng 1/2027</option>
-          <option value="2027-02">Tháng 2/2027</option>
-        </select>
-        <label><input type="checkbox" id="pending"> Chỉ nhiệm vụ chưa xong</label>
-        <button type="button" id="today">Đến ngày hiện tại</button>
-      </div>
-      <div id="days"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="syllHeading">
-      <span class="eyebrow">Source-aligned curriculum · V6</span>
-      <h2 id="syllHeading" style="margin-top: 4px;">Giáo án toàn bộ 7 chứng chỉ</h2>
-      <div class="controls">
-        <label>Hiển thị chứng chỉ
-          <select id="syllFilter">
-            <option value="all">Tất cả (7 chứng chỉ)</option>
-            <option value="dp">Microsoft DP-700</option>
-            <option value="de">Databricks DE Pro</option>
-            <option value="cf">Claude Developer Foundations</option>
-            <option value="ch">ClickHouse Certified Developer</option>
-            <option value="cp">Claude Developer Professional</option>
-            <option value="af">Claude Architect Foundations (CCAR-F)</option>
-            <option value="da">Databricks Data Analyst Associate (đã thi)</option>
-          </select>
-        </label>
-      </div>
-      <div id="syllContent"></div>
-    </section>
-
-    <footer class="foot">
-      Roadmap cá nhân · Duy's Study Hub (V6 Standalone · không phụ thuộc ChatGPT). Cập nhật lịch học ngày 29/12/2026.
-    </footer>
   </main>
+
+  <footer class="foot">
+    Duy's Study Hub · Data &amp; AI Engineering (V6 Standalone). Dữ liệu lưu cục bộ trên trình duyệt · cập nhật 29/12/2026.
+  </footer>
+
+  <!-- NATIVE SETTINGS DIALOG -->
+  <dialog class="settings-modal" id="settingsDialog" aria-labelledby="settingsModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Thiết lập &amp; sao lưu</h2>
+        <button type="button" class="icon-btn" id="closeSettings" aria-label="Đóng thiết lập">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-section-title">Nhịp học mỗi ngày</span>
+        <div class="hours-grid">
+          <label class="field">Giờ học ngày thường
+            <input id="wd" type="number" min="0.5" max="8" step="0.5" value="3">
+          </label>
+          <label class="field">Giờ học cuối tuần
+            <input id="we" type="number" min="0.5" max="12" step="0.5" value="5">
+          </label>
+        </div>
+        <p class="sync-status">Đổi số giờ sẽ tự động tính lại thời lượng từng nhiệm vụ theo tỷ lệ tương ứng.</p>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-section-title">Dữ liệu &amp; xuất bản</span>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="export">
+            <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Xuất tiến độ JSON</span>
+          </button>
+          <button type="button" class="btn" id="import">
+            <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Nhập tiến độ</span>
+          </button>
+          <button type="button" class="btn" id="printBtn">
+            <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>In / PDF toàn bộ</span>
+          </button>
+          <button type="button" class="btn btn-danger" id="reset">
+            <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Xóa tiến độ</span>
+          </button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <p class="sync-status" id="syncStatus" role="status">Tiến độ tự động lưu cục bộ trong trình duyệt này. Xuất JSON để sao lưu hoặc chuyển thiết bị.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     (() => {
@@ -854,6 +1900,8 @@
       const STUDY_TIP = "Đọc bài theo mã → ghi 3 ý nhớ → làm quiz 5–10 câu / kiểm tra kiến thức; thực hành nếu còn thời gian.";
       const MOCK_TIP = "Luyện đề không tra tài liệu; ghi nguyên nhân sai và đọc lại nguồn.";
       const CH_LAB_TIP = "Gõ trực tiếp mọi câu lệnh trong clickhouse-client (không copy-paste); tra nhanh Docs chính thức để quen vị trí cú pháp khi thi.";
+
+      const EXTERNAL_ICON = `<svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>`;
 
       const EXAMS = [
         {
@@ -1951,6 +2999,13 @@
 
       const DAY_MAP = Object.fromEntries(DAILY_PLAN.map(d => [d.date, d]));
       const ALL_TASKS = DAILY_PLAN.flatMap(d => d.tasks.map(t => ({ ...t, date: d.date })));
+      const TASK_MAP = Object.fromEntries(ALL_TASKS.map(t => [t.id, t]));
+
+      // UI View / Filter State
+      let activeTab = "overview";
+      let scheduleExamFilter = "all";
+      let syllExamFilter = "all";
+      const openDomains = new Set();
 
       // Date helpers (local timezone safe — never parse YYYY-MM-DD as UTC)
       function parseLocalDate(iso) {
@@ -2084,10 +3139,10 @@
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, "0");
             const mm = String(now.getMinutes()).padStart(2, "0");
-            setStatus(`Đã lưu cục bộ lúc ${hh}:${mm} (trong trình duyệt này). Xuất JSON để sao lưu hoặc chuyển thiết bị.`);
+            setStatus(`Đã lưu cục bộ lúc ${hh}:${mm}. Xuất JSON để sao lưu hoặc chuyển thiết bị.`);
           }
         } catch (e) {
-          setStatus("Không thể ghi vào localStorage (có thể trình duyệt đang chặn lưu trữ). Hãy xuất JSON để sao lưu.", true);
+          setStatus("Không thể ghi vào localStorage. Hãy xuất JSON để sao lưu.", true);
         }
       }
 
@@ -2126,21 +3181,18 @@
           delete document.documentElement.dataset.theme;
         }
         const isDark = getRenderedTheme() === "dark";
-        themeBtn.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
         themeBtn.setAttribute("aria-pressed", String(isDark));
+        themeBtn.setAttribute("aria-label", isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối");
+        themeBtn.title = isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
       }
 
       themeBtn.addEventListener("click", () => {
         const target = getRenderedTheme() === "dark" ? "light" : "dark";
         const system = darkMedia.matches ? "dark" : "light";
         try {
-          if (target === system) {
-            localStorage.removeItem(THEME_KEY);
-          } else {
-            localStorage.setItem(THEME_KEY, target);
-          }
+          if (target === system) localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, target);
         } catch (e) {
-          // Still reflect visually even if storage is unavailable
           metaColorScheme.content = target;
           document.documentElement.dataset.theme = target;
         }
@@ -2155,6 +3207,137 @@
           syncAllUI();
         }
       });
+
+      // Tab Navigation
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn[data-tab]"));
+      const panels = {
+        overview: document.getElementById("panel-overview"),
+        schedule: document.getElementById("panel-schedule"),
+        curriculum: document.getElementById("panel-curriculum")
+      };
+
+      function switchTab(tabId, { scrollTop = false } = {}) {
+        if (!panels[tabId]) return;
+        activeTab = tabId;
+        for (const btn of tabButtons) {
+          const isActive = btn.dataset.tab === tabId;
+          btn.setAttribute("aria-selected", String(isActive));
+          btn.tabIndex = isActive ? 0 : -1;
+        }
+        for (const [id, panel] of Object.entries(panels)) {
+          panel.hidden = id !== tabId;
+        }
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      for (const btn of tabButtons) {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        btn.addEventListener("keydown", e => {
+          const idx = tabButtons.indexOf(btn);
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = tabButtons[(idx + 1) % tabButtons.length];
+            next.focus();
+            switchTab(next.dataset.tab);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+            prev.focus();
+            switchTab(prev.dataset.tab);
+          }
+        });
+      }
+
+      // Settings <dialog>
+      const settingsDialog = document.getElementById("settingsDialog");
+      const openSettingsBtn = document.getElementById("openSettings");
+      const closeSettingsBtn = document.getElementById("closeSettings");
+
+      openSettingsBtn.addEventListener("click", () => {
+        if (typeof settingsDialog.showModal === "function") settingsDialog.showModal();
+        else settingsDialog.setAttribute("open", "");
+      });
+
+      closeSettingsBtn.addEventListener("click", () => {
+        settingsDialog.close();
+      });
+
+      settingsDialog.addEventListener("click", e => {
+        if (e.target === settingsDialog) settingsDialog.close();
+      });
+
+      // Shared Task Row Markup
+      function renderTaskRow(task, dateISO) {
+        const ex = EXAM_MAP[task.exam];
+        const checked = Boolean(state.done[task.id]);
+        const scaledH = getScaledHours(task, dateISO);
+        return `
+          <div class="task-row${checked ? " is-done" : ""}" data-task-row="${task.id}">
+            <label class="task-label">
+              <input type="checkbox" class="check-input" data-task="${task.id}" ${checked ? "checked" : ""}>
+              <span class="task-body">
+                <span class="tag-pill" style="--tag-color: ${ex.color}"><span class="tag-dot"></span>${escapeHtml(ex.tag)}</span>
+                <span class="task-text">${escapeHtml(task.text)}</span>
+                <span class="task-hours" data-task-hours="${task.id}">· ${formatHours(scaledH)}h</span>
+              </span>
+            </label>
+            <div class="task-extra">
+              <a href="${task.url}" target="_blank" rel="noopener noreferrer">Mở bài học ${EXTERNAL_ICON}</a> · ${escapeHtml(task.tip)}
+            </div>
+          </div>
+        `;
+      }
+
+      // Render Today's Focus Card (Overview)
+      function getFocusDay() {
+        const today = getLocalTodayISO();
+        if (DAY_MAP[today]) return { day: DAY_MAP[today], isActualToday: true };
+        if (today < PLAN_START) return { day: DAY_MAP[PLAN_START], isActualToday: false };
+        return { day: DAY_MAP[PLAN_END], isActualToday: false };
+      }
+
+      function renderTodayFocus() {
+        const container = document.getElementById("todayFocus");
+        const { day, isActualToday } = getFocusDay();
+        const dow = DOW_LABELS[parseLocalDate(day.date).getDay()];
+        const headingLabel = isActualToday ? "Hôm nay học gì?" : "Ngày học kế tiếp";
+        const chipCls = isActualToday ? "date-chip is-amber" : "date-chip";
+
+        let bodyHtml = "";
+        if (day.examDay) {
+          const ex = EXAM_MAP[day.examDay];
+          bodyHtml = `
+            <div class="exam-banner" style="--exam-color: ${ex.color}">
+              <span class="tag-pill" style="--tag-color: ${ex.color}"><span class="tag-dot"></span>${escapeHtml(ex.tag)}</span>
+              <span>Ngày thi: ${escapeHtml(ex.name)}</span>
+            </div>
+            <p class="section-sub">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</p>
+          `;
+        } else if (day.rest) {
+          bodyHtml = `<p class="day-rest-text">Hôm nay là ngày nghỉ theo kế hoạch: <strong>${escapeHtml(day.rest)}</strong>.</p>`;
+        } else {
+          const totalH = day.tasks.reduce((s, t) => s + getScaledHours(t, day.date), 0);
+          bodyHtml = `
+            ${day.note ? `<p class="day-note">${escapeHtml(day.note)}</p>` : ""}
+            <div class="task-list">${day.tasks.map(t => renderTaskRow(t, day.date)).join("")}</div>
+            <p class="section-sub" style="margin-top: 10px;">Tổng thời lượng dự kiến: <strong data-focus-hours="${day.date}">${formatHours(totalH)}h</strong></p>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="focus-head">
+            <div class="focus-title-group">
+              <h2 id="todayFocusHeading">${headingLabel}</h2>
+              <span class="${chipCls}">${formatDM(day.date)} · ${dow}</span>
+            </div>
+            <button type="button" class="btn btn-ghost" data-jump-schedule="${day.date}">
+              <span>Xem toàn bộ lịch</span>
+              <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          ${bodyHtml}
+        `;
+      }
 
       // Render Exam Cards
       function getCountdownInfo(examDate) {
@@ -2171,29 +3354,77 @@
         container.innerHTML = EXAMS.map(exam => {
           const cd = getCountdownInfo(exam.date);
           const resultVal = state.results[exam.id] || "";
+          const scheduleLink = exam.past
+            ? ""
+            : `<button type="button" class="link-btn" data-open-exam-schedule="${exam.id}">Lịch ôn</button>`;
           return `
-            <article class="exam" data-exam-card="${exam.id}" style="--color: ${exam.color}">
-              <div class="exam-head">
-                <div class="date">${exam.displayDate}</div>
+            <article class="exam-card" data-exam-card="${exam.id}" style="--color: ${exam.color}">
+              <div class="exam-top">
+                <div class="exam-date-wrap">
+                  <span class="exam-dot" aria-hidden="true"></span>
+                  <span class="exam-date">${exam.displayDate}</span>
+                </div>
                 <span class="countdown ${cd.cls}">${cd.text}</span>
               </div>
-              <h3>${escapeHtml(exam.name)}</h3>
+              <h3 class="exam-title">${escapeHtml(exam.name)}</h3>
               <p class="exam-meta">${escapeHtml(exam.meta || "")}</p>
-              <div class="exam-footer">
-                <div class="bar"><span data-exam-bar="${exam.id}" style="width: 0%"></span></div>
-                <small data-exam-pct="${exam.id}">0% nhiệm vụ hoàn thành</small>
-                <select aria-label="Kết quả ${escapeHtml(exam.name)}" data-result="${exam.id}">
+              <div class="exam-progress-block">
+                <div class="progress-track slim">
+                  <span class="progress-fill" data-exam-bar="${exam.id}" style="width: 0%; --bar-color: ${exam.color}"></span>
+                </div>
+                <span class="exam-progress-text" data-exam-pct="${exam.id}">0% nhiệm vụ hoàn thành</span>
+                <select class="select-clean" aria-label="Kết quả ${escapeHtml(exam.name)}" data-result="${exam.id}">
                   <option value="" ${resultVal === "" ? "selected" : ""}>Chưa thi</option>
                   <option value="pass" ${resultVal === "pass" ? "selected" : ""}>Đạt</option>
                   <option value="fail" ${resultVal === "fail" ? "selected" : ""}>Chưa đạt</option>
                 </select>
+                <div class="exam-actions">
+                  ${scheduleLink}
+                  <button type="button" class="link-btn" data-open-exam-syll="${exam.id}">Giáo án</button>
+                </div>
               </div>
             </article>
           `;
         }).join("");
       }
 
-      // Render Calendar
+      // Render Filter Pills
+      function renderFilterPills() {
+        const schedOptions = [
+          { id: "all", label: "Tất cả", color: null },
+          { id: "dp", label: "DP-700", color: EXAM_MAP.dp.color },
+          { id: "de", label: "DE Pro", color: EXAM_MAP.de.color },
+          { id: "cf", label: "Claude F", color: EXAM_MAP.cf.color },
+          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color },
+          { id: "cp", label: "Dev Pro", color: EXAM_MAP.cp.color },
+          { id: "af", label: "CCAR-F", color: EXAM_MAP.af.color }
+        ];
+        document.getElementById("schedulePills").innerHTML = schedOptions.map(opt => `
+          <button type="button" class="pill-btn" data-sched-filter="${opt.id}" aria-pressed="${scheduleExamFilter === opt.id}">
+            ${opt.color ? `<span class="pill-dot" style="--dot-color: ${opt.color}" aria-hidden="true"></span>` : ""}
+            <span>${opt.label}</span>
+          </button>
+        `).join("");
+
+        const syllOptions = [
+          { id: "all", label: "Tất cả (7)", color: null },
+          { id: "dp", label: "DP-700", color: EXAM_MAP.dp.color },
+          { id: "de", label: "DE Pro", color: EXAM_MAP.de.color },
+          { id: "cf", label: "Claude F", color: EXAM_MAP.cf.color },
+          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color },
+          { id: "cp", label: "Dev Pro", color: EXAM_MAP.cp.color },
+          { id: "af", label: "CCAR-F", color: EXAM_MAP.af.color },
+          { id: "da", label: "DA (đã thi)", color: EXAM_MAP.da.color }
+        ];
+        document.getElementById("syllPills").innerHTML = syllOptions.map(opt => `
+          <button type="button" class="pill-btn" data-syll-filter="${opt.id}" aria-pressed="${syllExamFilter === opt.id}">
+            ${opt.color ? `<span class="pill-dot" style="--dot-color: ${opt.color}" aria-hidden="true"></span>` : ""}
+            <span>${opt.label}</span>
+          </button>
+        `).join("");
+      }
+
+      // Render Visual Calendar
       const CALENDAR_MONTHS = [
         { year: 2026, month: 11, label: "Tháng 12/2026" },
         { year: 2027, month: 0, label: "Tháng 1/2027" },
@@ -2221,7 +3452,7 @@
         container.innerHTML = CALENDAR_MONTHS.map(mInfo => {
           const first = new Date(mInfo.year, mInfo.month, 1);
           const daysInMonth = new Date(mInfo.year, mInfo.month + 1, 0).getDate();
-          const leadingBlanks = (first.getDay() + 6) % 7; // Monday first
+          const leadingBlanks = (first.getDay() + 6) % 7;
 
           let cells = "";
           for (let i = 0; i < leadingBlanks; i++) {
@@ -2234,20 +3465,20 @@
             const isToday = iso === today;
 
             if (iso === "2026-12-28") {
-              cells += `<div class="cell muted examday${isToday ? " today" : ""}" style="--exam-color: ${EXAM_MAP.da.color}" title="28/12 — Đã thi Databricks Data Analyst Associate"><strong>${d}</strong><small>Thi DA</small></div>`;
+              cells += `<div class="cal-cell is-exam${isToday ? " is-today" : ""}" style="--exam-color: ${EXAM_MAP.da.color}; opacity: 0.72;" title="28/12 — Đã thi Databricks Data Analyst Associate"><strong>${d}</strong><small>Thi DA</small></div>`;
             } else if (iso === CH_DEADLINE) {
-              cells += `<div class="cell muted deadline${isToday ? " today" : ""}" title="28/02/2027 — Hạn chót thi ClickHouse Certified Developer"><strong>${d}</strong><small>Hạn CH</small></div>`;
+              cells += `<div class="cal-cell is-deadline${isToday ? " is-today" : ""}" title="28/02/2027 — Hạn chót thi ClickHouse Certified Developer"><strong>${d}</strong><small>Hạn CH</small></div>`;
             } else if (!dayObj) {
-              cells += `<div class="cell muted${isToday ? " today" : ""}"><span>${d}</span></div>`;
+              cells += `<div class="cal-cell is-muted${isToday ? " is-today" : ""}"><strong>${d}</strong></div>`;
             } else {
-              const classes = ["cell"];
+              const classes = ["cal-cell"];
               let styleAttr = "";
               if (dayObj.examDay) {
-                classes.push("examday");
+                classes.push("is-exam");
                 styleAttr = ` style="--exam-color: ${EXAM_MAP[dayObj.examDay].color}"`;
               }
-              if (dayObj.rest) classes.push("restday");
-              if (isToday) classes.push("today");
+              if (dayObj.rest) classes.push("is-rest");
+              if (isToday) classes.push("is-today");
               const label = getDayLabel(dayObj);
               const fullTitle = dayObj.examDay
                 ? `Thi ${EXAM_MAP[dayObj.examDay].name}`
@@ -2257,9 +3488,9 @@
           }
 
           return `
-            <div class="month">
+            <div class="month-card">
               <h3>${mInfo.label}</h3>
-              <div class="calendar">${headerDow}${cells}</div>
+              <div class="calendar-grid">${headerDow}${cells}</div>
             </div>
           `;
         }).join("");
@@ -2268,11 +3499,12 @@
       // Render Daily Plan
       function renderDailyPlan() {
         const container = document.getElementById("days");
-        const examFilter = document.getElementById("filter").value;
         const monthFilter = document.getElementById("month").value;
         const pendingOnly = document.getElementById("pending").checked;
         const today = getLocalTodayISO();
 
+        let visibleDays = 0;
+        let visibleTaskCount = 0;
         const htmlParts = [];
 
         for (const dayObj of DAILY_PLAN) {
@@ -2282,18 +3514,22 @@
           const isToday = dayObj.date === today;
 
           if (dayObj.examDay) {
-            if (examFilter !== "all" && examFilter !== dayObj.examDay) continue;
+            if (scheduleExamFilter !== "all" && scheduleExamFilter !== dayObj.examDay) continue;
             if (pendingOnly) continue;
+            visibleDays += 1;
             const ex = EXAM_MAP[dayObj.examDay];
             htmlParts.push(`
-              <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
-                <div class="date">${formatDM(dayObj.date)}<small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small></div>
+              <div class="day-card${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+                <div class="day-side">
+                  <span class="day-date">${formatDM(dayObj.date)}</span>
+                  <span class="day-dow">${dow}${isToday ? " · Hôm nay" : ""}</span>
+                </div>
                 <div>
                   <div class="exam-banner" style="--exam-color: ${ex.color}">
-                    <span class="tag" style="--tag-color: ${ex.color}">${escapeHtml(ex.tag)}</span>
+                    <span class="tag-pill" style="--tag-color: ${ex.color}"><span class="tag-dot"></span>${escapeHtml(ex.tag)}</span>
                     <span>Ngày thi: ${escapeHtml(ex.name)}</span>
                   </div>
-                  <div class="muted" style="font-size: 13px;">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</div>
+                  <p class="section-sub">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</p>
                 </div>
               </div>
             `);
@@ -2301,84 +3537,68 @@
           }
 
           if (dayObj.rest) {
-            if (examFilter !== "all" || pendingOnly) continue;
+            if (scheduleExamFilter !== "all" || pendingOnly) continue;
+            visibleDays += 1;
             htmlParts.push(`
-              <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
-                <div class="date">${formatDM(dayObj.date)}<small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small></div>
-                <div class="rest">Nghỉ · ${escapeHtml(dayObj.rest)}</div>
+              <div class="day-card is-rest${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+                <div class="day-side">
+                  <span class="day-date">${formatDM(dayObj.date)}</span>
+                  <span class="day-dow">${dow}${isToday ? " · Hôm nay" : ""}</span>
+                </div>
+                <div class="day-rest-text">Nghỉ · ${escapeHtml(dayObj.rest)}</div>
               </div>
             `);
             continue;
           }
 
           const visibleTasks = dayObj.tasks.filter(t => {
-            if (examFilter !== "all" && t.exam !== examFilter) return false;
+            if (scheduleExamFilter !== "all" && t.exam !== scheduleExamFilter) return false;
             if (pendingOnly && state.done[t.id]) return false;
             return true;
           });
 
           if (visibleTasks.length === 0) continue;
 
+          visibleDays += 1;
+          visibleTaskCount += visibleTasks.length;
           const dayTotalHours = visibleTasks.reduce((sum, t) => sum + getScaledHours(t, dayObj.date), 0);
-          const tasksHtml = visibleTasks.map(t => {
-            const ex = EXAM_MAP[t.exam];
-            const checked = Boolean(state.done[t.id]);
-            const scaledH = getScaledHours(t, dayObj.date);
-            return `
-              <label class="task${checked ? " done" : ""}">
-                <input type="checkbox" data-task="${t.id}" ${checked ? "checked" : ""}>
-                <span>
-                  <b class="tag" style="--tag-color: ${ex.color}">${escapeHtml(ex.tag)}</b>
-                  ${escapeHtml(t.text)}
-                  <small data-task-hours="${t.id}">· ${formatHours(scaledH)}h</small>
-                </span>
-              </label>
-              <div class="studyextra">
-                <a href="${t.url}" target="_blank" rel="noopener noreferrer">Mở bài học</a> · ${escapeHtml(t.tip)}
-              </div>
-            `;
-          }).join("");
-
-          const noteHtml = dayObj.note ? `<div class="note" style="margin: 0 0 8px;">${escapeHtml(dayObj.note)}</div>` : "";
 
           htmlParts.push(`
-            <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
-              <div class="date">
-                ${formatDM(dayObj.date)}
-                <small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small>
-                <span class="day-hours" data-day-hours="${dayObj.date}">${formatHours(dayTotalHours)}h</span>
+            <div class="day-card${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+              <div class="day-side">
+                <span class="day-date">${formatDM(dayObj.date)}</span>
+                <span class="day-dow">${dow}${isToday ? " · Hôm nay" : ""}</span>
+                <span class="day-hours-badge" data-day-hours="${dayObj.date}">${formatHours(dayTotalHours)}h</span>
               </div>
               <div>
-                ${noteHtml}
-                ${tasksHtml}
+                ${dayObj.note ? `<p class="day-note">${escapeHtml(dayObj.note)}</p>` : ""}
+                <div class="task-list">${visibleTasks.map(t => renderTaskRow(t, dayObj.date)).join("")}</div>
               </div>
             </div>
           `);
         }
 
+        document.getElementById("dailySummary").textContent = `${visibleDays} ngày · ${visibleTaskCount} nhiệm vụ`;
         container.innerHTML = htmlParts.length
           ? htmlParts.join("")
           : `<div class="empty-state">Không có nhiệm vụ nào khớp bộ lọc hiện tại.</div>`;
       }
 
-      // Render Curriculum (preserving open <details> state per course)
-      const openDomains = new Set();
-
+      // Render Curriculum
       function renderCurriculum() {
         const container = document.getElementById("syllContent");
-        const filterVal = document.getElementById("syllFilter").value;
         const order = ["dp", "de", "cf", "ch", "cp", "af", "da"];
-        const visibleIds = filterVal === "all" ? order : order.filter(id => id === filterVal);
+        const visibleIds = syllExamFilter === "all" ? order : order.filter(id => id === syllExamFilter);
 
         container.innerHTML = visibleIds.map(id => {
           const exam = EXAM_MAP[id];
           const domains = CURRICULUM[id] || [];
           const totalLessons = domains.reduce((s, d) => s + d.lessons.length, 0);
           const linksHtml = exam.links
-            .map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+            .map(l => `<a class="link-pill" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ${EXTERNAL_ICON}</a>`)
             .join("");
           const blueprintHtml = exam.blueprintNote
-            ? `<div class="note" style="margin: 8px 0;">${escapeHtml(exam.blueprintNote)}</div>`
+            ? `<div class="course-blueprint">${escapeHtml(exam.blueprintNote)}</div>`
             : "";
 
           const domainsHtml = domains.map((dom, idx) => {
@@ -2388,8 +3608,8 @@
               const fullKey = `${id}:${lid}`;
               const checked = Boolean(state.lessonDone[fullKey]);
               return `
-                <label class="lesson-item${checked ? " done" : ""}">
-                  <input type="checkbox" data-lesson="${fullKey}" ${checked ? "checked" : ""}>
+                <label class="lesson-item${checked ? " is-done" : ""}">
+                  <input type="checkbox" class="check-input" data-lesson="${fullKey}" ${checked ? "checked" : ""}>
                   <span>${escapeHtml(label)}</span>
                 </label>
               `;
@@ -2402,32 +3622,39 @@
                   <span class="summary-count" data-domain-count="${key}">0/${dom.lessons.length}</span>
                 </summary>
                 <div class="domain-meta">
-                  <a href="${dom.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(dom.linkText)}</a>
+                  <a href="${dom.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(dom.linkText)} ${EXTERNAL_ICON}</a>
                 </div>
-                <div class="lesson-list">${lessonsHtml}</div>
+                <div class="lesson-grid">${lessonsHtml}</div>
                 <div class="lab-box"><strong>Lab / bài tập:</strong> ${escapeHtml(dom.lab)}</div>
-                <label class="note-label" for="note-${id}-${idx}">Ghi chú cá nhân</label>
-                <textarea id="note-${id}-${idx}" data-note="${key}" rows="2" maxlength="12000" placeholder="Điều cần nhớ, nguyên nhân sai..."></textarea>
+                <div class="note-wrap">
+                  <label class="note-label" for="note-${id}-${idx}">Ghi chú cá nhân</label>
+                  <textarea class="note-textarea" id="note-${id}-${idx}" data-note="${key}" rows="2" maxlength="12000" placeholder="Điều cần nhớ, lỗi thường gặp..."></textarea>
+                </div>
               </details>
             `;
           }).join("");
 
           return `
-            <article class="course" id="course-${id}" style="--color: ${exam.color}">
-              <div class="coursehead">
+            <article class="course-card" id="course-${id}">
+              <div class="course-head">
                 <div>
-                  <h3>${escapeHtml(exam.name)}</h3>
-                  <small>${totalLessons} ${escapeHtml(exam.lessonLabel)} · ${formatStatHours(exam.estHours)} giờ dự kiến · thi ${exam.displayFullDate}${exam.past ? " (đã thi)" : ""}</small>
+                  <div class="course-title-row">
+                    <span class="exam-dot" style="--color: ${exam.color}; background: ${exam.color}" aria-hidden="true"></span>
+                    <h3>${escapeHtml(exam.name)}</h3>
+                  </div>
+                  <div class="course-meta">${totalLessons} ${escapeHtml(exam.lessonLabel)} · ${formatStatHours(exam.estHours)} giờ dự kiến · thi ${exam.displayFullDate}${exam.past ? " (đã thi)" : ""}</div>
                 </div>
                 <div class="course-actions">
-                  <span class="tag" style="--tag-color: ${exam.color}" data-course-count="${id}">0/${totalLessons}</span>
-                  <button type="button" data-toggle-all="${id}" aria-expanded="false">
+                  <span class="count-badge" data-course-count="${id}">0/${totalLessons}</span>
+                  <button type="button" class="btn" data-toggle-all="${id}" aria-expanded="false">
                     <span class="label-expand">Mở rộng tất cả</span>
                     <span class="label-collapse">Thu gọn tất cả</span>
                   </button>
                 </div>
               </div>
-              <div class="bar"><span data-course-bar="${id}" style="width: 0%"></span></div>
+              <div class="progress-track slim" style="margin-top: 12px;">
+                <span class="progress-fill" data-course-bar="${id}" style="width: 0%; --bar-color: ${exam.color}"></span>
+              </div>
               <div class="course-links">${linksHtml}</div>
               ${blueprintHtml}
               <div class="course-domains" data-course-domains="${id}">${domainsHtml}</div>
@@ -2435,13 +3662,10 @@
           `;
         }).join("");
 
-        // Safely populate textarea values without innerHTML interpolation
         for (const textarea of container.querySelectorAll("textarea[data-note]")) {
-          const key = textarea.dataset.note;
-          textarea.value = state.notes[key] || "";
+          textarea.value = state.notes[textarea.dataset.note] || "";
         }
 
-        // Sync expand/collapse-all button aria-expanded
         for (const id of visibleIds) {
           syncCourseToggleAll(id);
         }
@@ -2458,10 +3682,10 @@
         btn.setAttribute("aria-expanded", String(allOpen));
       }
 
-      // Dynamic updates (KPIs, exam bars, calendar .finished, task hours, curriculum bars)
+      // Dynamic Updates
       function updateMetrics() {
         const passedCount = EXAMS.filter(e => state.results[e.id] === "pass").length;
-        document.getElementById("statCerts").textContent = `${BASELINE_CERTS + passedCount}/${TARGET_CERTS}`;
+        document.getElementById("statCerts").innerHTML = `${BASELINE_CERTS + passedCount}<span class="denom">/${TARGET_CERTS}</span>`;
 
         const totalTasks = ALL_TASKS.length;
         let doneTasks = 0;
@@ -2488,15 +3712,14 @@
 
         const pct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
 
-        document.getElementById("statTasks").textContent = `${doneTasks}/${totalTasks}`;
-        document.getElementById("statHours").textContent = `${formatStatHours(doneHours)}/${formatStatHours(totalHours)}`;
+        document.getElementById("statTasks").innerHTML = `${doneTasks}<span class="denom">/${totalTasks}</span>`;
+        document.getElementById("statHours").innerHTML = `${formatStatHours(doneHours)}<span class="denom">/${formatStatHours(totalHours)}h</span>`;
         document.getElementById("statPct").textContent = `${pct}%`;
 
-        const heroBar = document.getElementById("heroBar");
-        heroBar.style.width = `${pct}%`;
+        document.getElementById("heroBar").style.width = `${pct}%`;
         document.getElementById("heroBarWrap").setAttribute("aria-valuenow", String(pct));
+        document.getElementById("heroPctLabel").textContent = `${pct}% hoàn thành`;
 
-        // Update exam cards
         for (const ex of EXAMS) {
           const barEl = document.querySelector(`[data-exam-bar="${ex.id}"]`);
           const pctEl = document.querySelector(`[data-exam-pct="${ex.id}"]`);
@@ -2515,38 +3738,46 @@
             barEl.style.width = `${lPct}%`;
             pctEl.textContent = lDone > 0
               ? `${lPct}% giáo án (${lDone}/${lTotal} bài)`
-              : "Đã thi 28/12 · Chọn kết quả bên dưới";
+              : "Chọn kết quả chính thức bên dưới";
           } else {
             const st = examStats[ex.id];
             const ePct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
             barEl.style.width = `${ePct}%`;
-            pctEl.textContent = `${ePct}% nhiệm vụ hoàn thành (${formatStatHours(st.doneHours)}/${formatStatHours(st.totalHours)}h)`;
+            pctEl.textContent = `${ePct}% · ${formatStatHours(st.doneHours)}/${formatStatHours(st.totalHours)}h`;
           }
         }
 
-        // Update calendar .finished class
+        // Sync calendar .is-finished
         for (const dayObj of DAILY_PLAN) {
-          const cell = document.querySelector(`button.cell[data-date="${dayObj.date}"]`);
+          const cell = document.querySelector(`button.cal-cell[data-date="${dayObj.date}"]`);
           if (!cell) continue;
           const isFinished = dayObj.tasks.length > 0 && dayObj.tasks.every(t => Boolean(state.done[t.id]));
-          cell.classList.toggle("finished", isFinished);
+          cell.classList.toggle("is-finished", isFinished);
         }
 
-        // Update task hours inline without destroying DOM
-        for (const t of ALL_TASKS) {
-          const hEl = document.querySelector(`[data-task-hours="${t.id}"]`);
-          if (hEl) hEl.textContent = `· ${formatHours(getScaledHours(t))}h`;
+        // Sync task hours across both Today Focus and Daily Plan
+        for (const hEl of document.querySelectorAll("[data-task-hours]")) {
+          const task = TASK_MAP[hEl.dataset.taskHours];
+          if (task) hEl.textContent = `· ${formatHours(getScaledHours(task))}h`;
         }
-        // Update visible day hour sums
-        for (const dayEl of document.querySelectorAll("[data-day-hours]")) {
-          const date = dayEl.dataset.dayHours;
-          const visibleInputs = dayEl.closest(".day")?.querySelectorAll("input[data-task]") || [];
+
+        for (const focusEl of document.querySelectorAll("[data-focus-hours]")) {
+          const dayObj = DAY_MAP[focusEl.dataset.focusHours];
+          if (dayObj) {
+            const sum = dayObj.tasks.reduce((s, t) => s + getScaledHours(t, dayObj.date), 0);
+            focusEl.textContent = `${formatHours(sum)}h`;
+          }
+        }
+
+        for (const dayBadge of document.querySelectorAll("[data-day-hours]")) {
+          const card = dayBadge.closest(".day-card");
+          const visibleInputs = card ? card.querySelectorAll("input[data-task]") : [];
           let sum = 0;
           for (const inp of visibleInputs) {
-            const task = ALL_TASKS.find(x => x.id === inp.dataset.task);
+            const task = TASK_MAP[inp.dataset.task];
             if (task) sum += getScaledHours(task);
           }
-          dayEl.textContent = `${formatHours(sum)}h`;
+          dayBadge.textContent = `${formatHours(sum)}h`;
         }
       }
 
@@ -2574,6 +3805,8 @@
       function syncAllUI() {
         document.getElementById("wd").value = state.wd;
         document.getElementById("we").value = state.we;
+        renderFilterPills();
+        renderTodayFocus();
         renderExams();
         renderCalendar();
         renderDailyPlan();
@@ -2582,64 +3815,116 @@
       }
 
       function jumpToDate(iso) {
-        const dayObj = DAY_MAP[iso];
-        if (!dayObj) return;
-
+        if (!DAY_MAP[iso]) return;
+        switchTab("schedule");
         let targetEl = document.getElementById(`day-${iso}`);
         if (!targetEl) {
-          document.getElementById("filter").value = "all";
+          scheduleExamFilter = "all";
           document.getElementById("month").value = "all";
           document.getElementById("pending").checked = false;
+          renderFilterPills();
           renderDailyPlan();
           updateMetrics();
           targetEl = document.getElementById(`day-${iso}`);
         }
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          targetEl.classList.remove("pulse");
-          void targetEl.offsetWidth;
-          targetEl.classList.add("pulse");
+          requestAnimationFrame(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetEl.classList.remove("pulse");
+            void targetEl.offsetWidth;
+            targetEl.classList.add("pulse");
+          });
         }
       }
 
-      // Event delegation
-      document.getElementById("exams").addEventListener("change", e => {
-        const sel = e.target.closest("select[data-result]");
-        if (!sel) return;
-        const id = sel.dataset.result;
-        if (sel.value === "pass" || sel.value === "fail") {
-          state.results[id] = sel.value;
-        } else {
-          delete state.results[id];
-        }
-        saveState();
-        updateMetrics();
-      });
-
-      document.getElementById("months").addEventListener("click", e => {
-        const btn = e.target.closest("button.cell[data-date]");
-        if (!btn) return;
-        jumpToDate(btn.dataset.date);
-      });
-
-      document.getElementById("days").addEventListener("change", e => {
-        const cb = e.target.closest("input[data-task]");
-        if (!cb) return;
+      // Sync task checkbox across BOTH Today Focus and Daily Plan
+      function handleTaskToggle(cb) {
         const id = cb.dataset.task;
         if (cb.checked) state.done[id] = true;
         else delete state.done[id];
-        cb.closest(".task")?.classList.toggle("done", cb.checked);
+
+        for (const other of document.querySelectorAll(`input[data-task="${id}"]`)) {
+          other.checked = cb.checked;
+        }
+        for (const row of document.querySelectorAll(`[data-task-row="${id}"]`)) {
+          row.classList.toggle("is-done", cb.checked);
+        }
+
         saveState();
         updateMetrics();
+
         if (document.getElementById("pending").checked && cb.checked) {
           renderDailyPlan();
           updateMetrics();
         }
+      }
+
+      document.getElementById("todayFocus").addEventListener("change", e => {
+        const cb = e.target.closest("input[data-task]");
+        if (cb) handleTaskToggle(cb);
       });
 
-      document.getElementById("filter").addEventListener("change", () => {
+      document.getElementById("todayFocus").addEventListener("click", e => {
+        const btn = e.target.closest("[data-jump-schedule]");
+        if (btn) jumpToDate(btn.dataset.jumpSchedule);
+      });
+
+      document.getElementById("days").addEventListener("change", e => {
+        const cb = e.target.closest("input[data-task]");
+        if (cb) handleTaskToggle(cb);
+      });
+
+      document.getElementById("exams").addEventListener("change", e => {
+        const sel = e.target.closest("select[data-result]");
+        if (!sel) return;
+        const id = sel.dataset.result;
+        if (sel.value === "pass" || sel.value === "fail") state.results[id] = sel.value;
+        else delete state.results[id];
+        saveState();
+        updateMetrics();
+      });
+
+      document.getElementById("exams").addEventListener("click", e => {
+        const schedBtn = e.target.closest("[data-open-exam-schedule]");
+        if (schedBtn) {
+          scheduleExamFilter = schedBtn.dataset.openExamSchedule;
+          document.getElementById("month").value = "all";
+          document.getElementById("pending").checked = false;
+          renderFilterPills();
+          renderDailyPlan();
+          updateMetrics();
+          switchTab("schedule", { scrollTop: true });
+          return;
+        }
+        const syllBtn = e.target.closest("[data-open-exam-syll]");
+        if (syllBtn) {
+          syllExamFilter = syllBtn.dataset.openExamSyll;
+          renderFilterPills();
+          renderCurriculum();
+          switchTab("curriculum", { scrollTop: true });
+        }
+      });
+
+      document.getElementById("schedulePills").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-sched-filter]");
+        if (!btn) return;
+        scheduleExamFilter = btn.dataset.schedFilter;
+        renderFilterPills();
         renderDailyPlan();
         updateMetrics();
+      });
+
+      document.getElementById("syllPills").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-syll-filter]");
+        if (!btn) return;
+        syllExamFilter = btn.dataset.syllFilter;
+        renderFilterPills();
+        renderCurriculum();
+      });
+
+      document.getElementById("months").addEventListener("click", e => {
+        const btn = e.target.closest("button.cal-cell[data-date]");
+        if (btn) jumpToDate(btn.dataset.date);
       });
 
       document.getElementById("month").addEventListener("change", () => {
@@ -2654,13 +3939,9 @@
 
       document.getElementById("today").addEventListener("click", () => {
         const today = getLocalTodayISO();
-        if (DAY_MAP[today]) {
-          jumpToDate(today);
-        } else if (today < PLAN_START) {
-          jumpToDate(PLAN_START);
-        } else {
-          jumpToDate(PLAN_END);
-        }
+        if (DAY_MAP[today]) jumpToDate(today);
+        else if (today < PLAN_START) jumpToDate(PLAN_START);
+        else jumpToDate(PLAN_END);
       });
 
       document.getElementById("wd").addEventListener("input", e => {
@@ -2681,8 +3962,6 @@
         }
       });
 
-      document.getElementById("syllFilter").addEventListener("change", renderCurriculum);
-
       const syllContent = document.getElementById("syllContent");
 
       syllContent.addEventListener("toggle", e => {
@@ -2690,8 +3969,7 @@
         if (!(det instanceof HTMLDetailsElement) || !det.dataset.domainKey) return;
         if (det.open) openDomains.add(det.dataset.domainKey);
         else openDomains.delete(det.dataset.domainKey);
-        const courseId = det.dataset.domainKey.split(":")[0];
-        syncCourseToggleAll(courseId);
+        syncCourseToggleAll(det.dataset.domainKey.split(":")[0]);
       }, { capture: true });
 
       syllContent.addEventListener("click", e => {
@@ -2715,7 +3993,7 @@
         const key = cb.dataset.lesson;
         if (cb.checked) state.lessonDone[key] = true;
         else delete state.lessonDone[key];
-        cb.closest(".lesson-item")?.classList.toggle("done", cb.checked);
+        cb.closest(".lesson-item")?.classList.toggle("is-done", cb.checked);
         saveState();
         updateCurriculumProgress();
         updateMetrics();
@@ -2771,7 +4049,7 @@
             throw new Error("Cấu trúc JSON không hợp lệ.");
           }
           const incoming = sanitizeState(parsed);
-          const merged = {
+          state = {
             wd: incoming.wd,
             we: incoming.we,
             done: { ...state.done, ...incoming.done },
@@ -2781,7 +4059,6 @@
             version: 6,
             updatedAt: new Date().toISOString()
           };
-          state = merged;
           syncAllUI();
           const fromVersion = parsed.version ? `v${parsed.version}` : "JSON";
           saveState(`Đã nhập tiến độ từ ${fromVersion} (${file.name}) thành công.`);
@@ -2790,7 +4067,10 @@
         }
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.getElementById("printBtn").addEventListener("click", () => {
+        settingsDialog.close();
+        setTimeout(() => window.print(), 80);
+      });
 
       document.getElementById("reset").addEventListener("click", () => {
         const ok = window.confirm("Bạn có chắc muốn xóa toàn bộ tiến độ học, kết quả thi và ghi chú trong trình duyệt này? (Nên Xuất JSON trước khi xóa.)");
@@ -2803,6 +4083,7 @@
 
       // Boot
       applyThemeUI();
+      switchTab("overview");
       syncAllUI();
     })();
   </script>
