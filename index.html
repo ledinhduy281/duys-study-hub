@@ -880,8 +880,8 @@
     /* Visual Calendar */
     .months-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .month-card h3 {
@@ -1702,7 +1702,7 @@
       <div class="hero-minimal">
         <span class="eyebrow-pill">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>29/12/2026 → 26/02/2027 · Mục tiêu 10 chứng chỉ</span>
+          <span>29/12/2026 → 14/03/2027 · Mục tiêu 10 chứng chỉ</span>
         </span>
         <h1>7 exams. One finish line.</h1>
         <p class="hero-subtitle">Lộ trình Data &amp; AI cá nhân · Databricks, Microsoft Fabric, Claude &amp; ClickHouse. Tự động lưu cục bộ trong trình duyệt.</p>
@@ -1731,7 +1731,7 @@
               <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
           </div>
-          <div class="kpi-value" id="statTasks">0<span class="denom">/66</span></div>
+          <div class="kpi-value" id="statTasks">0<span class="denom">/82</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top">
@@ -1740,7 +1740,7 @@
               <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
           </div>
-          <div class="kpi-value" id="statHours">0<span class="denom">/162.5h</span></div>
+          <div class="kpi-value" id="statHours">0<span class="denom">/213.5h</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top">
@@ -1764,15 +1764,15 @@
       </section>
 
       <details class="info-disclosure">
-        <summary>Chiến lược ôn tập &amp; lý do chọn ngày 03/02 cho ClickHouse</summary>
+        <summary>Chiến lược ôn tập &amp; lộ trình 29/12/2026 → 14/03/2027</summary>
         <div class="disclosure-body">
-          <p><strong>Cập nhật lịch thi:</strong> DE Pro đã dời từ 13/01 sang <strong>20/01 (Tại trung tâm)</strong>. Kỳ thi mới <strong>ClickHouse Certified Developer (Online · 2h lab CLI)</strong> được xếp vào <strong>Thứ Tư 03/02/2027</strong> — sớm 25 ngày trước hạn 28/02/2027:</p>
+          <p><strong>Cập nhật lịch thi:</strong> DE Pro thi tại trung tâm ngày <strong>20/01</strong> (dời từ 13/01, không nghỉ 01–04/01). Kỳ thi <strong>ClickHouse Certified Developer</strong> trên HackerRank có hạn link đến <strong>10:32 sáng 30/12/2027 (giờ VN)</strong> nên được dời sang <strong>Chủ Nhật 14/03/2027</strong> để giữ trọn mạch cụm Claude và giảm tải tháng 1–2:</p>
           <ul>
-            <li>Có trọn <strong>6 ngày liên tục / 22h</strong> (28/01–02/02, gồm cuối tuần 30–31/01) ngay sau Claude F để luyện tay trên <code>clickhouse-client</code> không bị ngắt mạch.</li>
-            <li>Thi xong ngay trước kỳ nghỉ Tết Nguyên đán (04–10/02) nên không lo quên cú pháp SQL/CLI qua Tết và cả tuần nghỉ hoàn toàn nhẹ đầu.</li>
-            <li>Dành nguyên <strong>9 ngày liên tục / 31h</strong> sau Tết (11–19/02) cho Claude Developer Professional (20/02) và giữ nguyên 17h cho CCAR-F (26/02).</li>
+            <li><strong>Cụm Databricks &amp; Fabric (29/12–20/01):</strong> Học liên tục không nghỉ 01–04/01 — <strong>DP-700</strong> (31.5h, thi 17/01) và <strong>DE Pro</strong> (39.0h, thi 20/01).</li>
+            <li><strong>Cụm Claude liền mạch (21/01–26/02):</strong> <strong>Claude F</strong> (22h, thi 27/01) → <strong>Claude Dev Pro</strong> (56h: 25h trước Tết + 31h sau Tết, thi 20/02) → <strong>CCAR-F</strong> (17h, thi 26/02).</li>
+            <li><strong>Chặng cuối ClickHouse (28/02–14/03):</strong> Nghỉ hồi sức 1 ngày (27/02), rồi học trọn <strong>14 ngày / 48h</strong> bám sát khóa <em>Real-time Analytics with ClickHouse</em> + workshop tối ưu + 2 lượt mock 120 phút liên tục không tạm dừng → bấm <code>Start Test</code> ngày <strong>14/03/2027</strong>.</li>
           </ul>
-          <p style="margin-bottom: 0;"><strong>Nhịp học tổng thể:</strong> 29/12–09/01 học liên tục (không nghỉ 01–04/01) hoàn tất toàn bộ 45 bài DE Pro và 21 mục DP-700 sớm hơn 3 ngày; 10–13/01 luyện Mock #1–#2 DE Pro &amp; Practice Assessment #1 DP-700; 14–16/01 nước rút DP-700 (thi 17/01); 18–19/01 tổng duyệt Mock #3 DE Pro (thi 20/01). 21–26/01 học Claude F (thi 27/01). 28/01–02/02 tập trung ClickHouse (thi 03/02). 11–19/02 học Claude Dev Pro (thi 20/02), 21–25/02 học CCAR-F (thi 26/02). Nghỉ kế hoạch: 04–10/02 (Tết Nguyên đán).</p>
+          <p style="margin-bottom: 0;"><strong>Nghỉ kế hoạch:</strong> 04–10/02 (Tết Nguyên đán) và 27/02 (nghỉ hồi sức sau chuỗi 6 kỳ thi).</p>
         </div>
       </details>
     </section>
@@ -1787,18 +1787,17 @@
         <div class="months-grid" id="months"></div>
         <div class="cal-legend">
           <span class="legend-item"><span class="legend-swatch" style="border: 2px solid var(--accent)"></span>Ngày thi</span>
-          <span class="legend-item"><span class="legend-swatch" style="border: 2px dashed #D9A404"></span>Hạn cuối CH (28/02)</span>
           <span class="legend-item"><span class="legend-swatch" style="outline: 2px solid var(--today); outline-offset: -1px"></span>Hôm nay</span>
           <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-2); border-color: transparent"></span>Nghỉ</span>
           <span class="legend-item"><span class="legend-swatch" style="background: var(--done-bg)"></span>Hoàn thành ngày</span>
-          <span><strong>DA</strong> Data Analyst · <strong>DP</strong> DP-700 · <strong>DE</strong> DE Pro · <strong>CF</strong> Claude F · <strong>CH</strong> ClickHouse · <strong>CP</strong> Dev Pro · <strong>AF</strong> CCAR-F</span>
+          <span><strong>DA</strong> Data Analyst · <strong>DP</strong> DP-700 · <strong>DE</strong> DE Pro · <strong>CF</strong> Claude F · <strong>CP</strong> Dev Pro · <strong>AF</strong> CCAR-F · <strong>CH</strong> ClickHouse</span>
         </div>
       </div>
 
       <section aria-labelledby="dailyHeading">
         <div class="section-head">
           <h2 id="dailyHeading">Kế hoạch theo ngày</h2>
-          <p class="section-sub" id="dailySummary">60 ngày · 66 nhiệm vụ</p>
+          <p class="section-sub" id="dailySummary">76 ngày · 82 nhiệm vụ</p>
         </div>
         <div class="filter-bar">
           <div class="pill-row" id="schedulePills" role="group" aria-label="Lọc lịch theo chứng chỉ"></div>
@@ -1808,6 +1807,7 @@
               <option value="2026-12">Tháng 12/2026</option>
               <option value="2027-01">Tháng 1/2027</option>
               <option value="2027-02">Tháng 2/2027</option>
+              <option value="2027-03">Tháng 3/2027</option>
             </select>
             <label class="inline-check"><input type="checkbox" class="check-input" id="pending"> Chỉ nhiệm vụ chưa xong</label>
             <button type="button" class="btn" id="today">
@@ -1895,8 +1895,7 @@
       const BASELINE_CERTS = 3;
       const TARGET_CERTS = 10;
       const PLAN_START = "2026-12-29";
-      const PLAN_END = "2027-02-26";
-      const CH_DEADLINE = "2027-02-28";
+      const PLAN_END = "2027-03-14";
       const DEFAULT_WD = 3;
       const DEFAULT_WE = 5;
       const DOW_LABELS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
@@ -1978,26 +1977,6 @@
           ]
         },
         {
-          id: "ch",
-          name: "ClickHouse Certified Developer",
-          tag: "CLICKHOUSE",
-          shortTag: "CH",
-          date: "2027-02-03",
-          displayDate: "03/02",
-          displayFullDate: "03/02/2027",
-          meta: "Online · Lab CLI · Đề xuất trước hạn 28/02",
-          color: "#d9a404",
-          estHours: 22.0,
-          lessonLabel: "bài học & lab",
-          blueprintNote: "Khóa học chính thức: Real-time Analytics with ClickHouse (10 module · ~9h). Thi thực hành 100% trên clickhouse-client (2 giờ, 10–12 bài lab, điểm đạt 70%, chứng chỉ không hết hạn). Được mở clickhouse.com (Docs/Blog) ở tab riêng; cấm công cụ AI.",
-          links: [
-            { label: "Real-time Analytics with ClickHouse", url: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse" },
-            { label: "Exam Guide & Objectives", url: "https://clickhouse.com/learn/certification" },
-            { label: "Official Docs (Open-book)", url: "https://clickhouse.com/docs" },
-            { label: "Query Optimization (Tùy chọn)", url: "https://learn.clickhouse.com/query-optimization-with-clickhouse" }
-          ]
-        },
-        {
           id: "cp",
           name: "Claude Developer Professional",
           tag: "DEV P",
@@ -2007,7 +1986,7 @@
           displayFullDate: "20/02/2027",
           meta: "Online",
           color: "#c58b6d",
-          estHours: 31.0,
+          estHours: 56.0,
           lessonLabel: "lesson",
           links: [
             { label: "CertSafari Lessons", url: "https://www.certsafari.com/anthropic/claude-certified-developer-professional/learn" },
@@ -2029,6 +2008,26 @@
           links: [
             { label: "CertSafari Lessons", url: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn" },
             { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations" }
+          ]
+        },
+        {
+          id: "ch",
+          name: "ClickHouse Certified Developer",
+          tag: "CLICKHOUSE",
+          shortTag: "CH",
+          date: "2027-03-14",
+          displayDate: "14/03",
+          displayFullDate: "14/03/2027",
+          meta: "Online · HackerRank Lab CLI · Hạn link 30/12/2027",
+          color: "#d9a404",
+          estHours: 48.0,
+          lessonLabel: "bài học & lab",
+          blueprintNote: "Khóa học chính thức: Real-time Analytics with ClickHouse (10 module · ~9h). Thi thực hành 100% trên HackerRank / clickhouse-client (120 phút liên tục không tạm dừng, 10–12 bài lab, điểm đạt 70%, chứng chỉ vĩnh viễn). Link thi có hạn đến 10:32 sáng 30/12/2027 (giờ VN). Được mở clickhouse.com ở tab riêng; cấm công cụ AI.",
+          links: [
+            { label: "Real-time Analytics with ClickHouse", url: "https://learn.clickhouse.com/real-time-analytics-with-clickhouse" },
+            { label: "Exam Guide & Objectives", url: "https://clickhouse.com/learn/certification" },
+            { label: "Official Docs (Open-book)", url: "https://clickhouse.com/docs" },
+            { label: "Query Optimization (Tùy chọn)", url: "https://learn.clickhouse.com/query-optimization-with-clickhouse" }
           ]
         }
       ];
@@ -2935,47 +2934,51 @@
         },
         { date: "2027-01-27", examDay: "cf", tasks: [] },
 
-        // January–February 2027 — ClickHouse Certified Developer Sprint (22h · Real-time Analytics with ClickHouse)
+        // January–February 2027 — Claude Developer Professional (Phase 1: 28/01–03/02, 25h)
         {
           date: "2027-01-28",
-          note: "Bắt đầu sprint 6 ngày (22h) bám sát khóa chính thức Real-time Analytics with ClickHouse (10 module · ~9h). Thi 100% thực hành trên clickhouse-client.",
+          note: "Liền mạch ngay sau Claude F: bắt đầu Claude Developer Professional (25 bài + 3 lượt mock, tổng 56h).",
           tasks: [
-            { id: "2027-01-28_ch_0", exam: "ch", hours: 3.0, text: "M1 & M2 — 1.1 Intro/Use Cases; 1.2 Demos; 1.3 Lab 1.1–1.2; 1.4 Lab 1.3 clickhouse-client; 2.1 Column DB; 2.2 Data Parts & Primary Key; 2.3 Merges/Async Inserts; 2.4 Lab 2.1", url: URLS.chM1, tip: CH_LAB_TIP }
+            { id: "2027-01-28_cp_0", exam: "cp", hours: 3.0, text: "1.1 Supervisor / subagent; 1.2 Durable sessions", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-29",
           tasks: [
-            { id: "2027-01-29_ch_0", exam: "ch", hours: 3.0, text: "M3 & M4 — 3.1 Insert options/S3; 3.2 Lab 3.1 Product Reviews; 3.3 Lab 3.2 Imperfect CSV; 3.4 Associate Quiz; 4.1 Data Types; 4.2 Defaults & Partitioning; 4.3 Lab 4.1 Data Types", url: URLS.chM3, tip: CH_LAB_TIP }
+            { id: "2027-01-29_cp_0", exam: "cp", hours: 3.0, text: "1.3 Architecture trade-offs; 1.4 Context policies", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-30",
           tasks: [
-            { id: "2027-01-30_ch_0", exam: "ch", hours: 2.5, text: "M5 & M6 — 5.1 Queries & Regular Functions; 5.2 Aggregate Functions, GROUP BY & UDFs; 5.3 Lab 5.1–5.3; 6.1 Hash/Sort-merge Joins; 6.2 Direct Joins & Dictionaries; 6.3 Lab 6.1 Dictionary Join", url: URLS.chM5, tip: CH_LAB_TIP },
-            { id: "2027-01-30_ch_1", exam: "ch", hours: 2.5, text: "M7 — 7.1 Lightweight Deletes & Mutations; 7.2 ReplacingMergeTree & Lab 7.1; 7.3 CollapsingMergeTree & Lab 7.2; 7.4 Professional Quiz", url: URLS.chM7, tip: CH_LAB_TIP }
+            { id: "2027-01-30_cp_0", exam: "cp", hours: 5.0, text: "2.1 API resilience; 2.2 Throughput / limits; 2.3 Remote MCP", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-31",
           tasks: [
-            { id: "2027-01-31_ch_0", exam: "ch", hours: 3.5, text: "M8 (Trọng tâm đề thi) — 8.1 Views/Incremental/Refreshable MVs; 8.2 Lab 8.1–8.2; 8.3 Aggregations & Lab 8.3 SummingMergeTree; 8.4 Lab 8.4 AggregatingMergeTree; 8.5 Projections & Lab 8.5; 8.6 Skipping Indexes & Lab 8.6", url: URLS.chM8, tip: CH_LAB_TIP },
-            { id: "2027-01-31_ch_1", exam: "ch", hours: 1.5, text: "M9 & M10 — 9.1 Clusters/Distributed/SharedMergeTree; 9.2 Lab 9.1 system Tables; 9.3 Lab 9.2 Parallel Files; 10.1 Compression & Lab 10.1; 10.2 TTL & Lab 10.2", url: URLS.chM9, tip: CH_LAB_TIP }
+            { id: "2027-01-31_cp_0", exam: "cp", hours: 5.0, text: "2.4 Retrieval at scale; 3.1 Telemetry; 3.2 SLI / alerting", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-01",
           tasks: [
-            { id: "2027-02-01_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #1 có bấm giờ (2h, tự dựng 10–12 bài lab theo 5 nhóm Exam Objectives trên clickhouse-client) + rà lỗi (1h)", url: URLS.chCert, tip: "Chỉ mở clickhouse.com (Docs/Blog) ở tab riêng khi bí cú pháp, không dùng AI — mô phỏng đúng phòng thi 2 giờ (điểm đạt 70%)." }
+            { id: "2027-02-01_cp_0", exam: "cp", hours: 3.0, text: "3.3 Trace sampling; 4.1 Complex diagnosis", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-02",
           tasks: [
-            { id: "2027-02-02_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #2 ngắn (1.5h) + Bookmark clickhouse.com/docs trọng tâm & kiểm tra môi trường thi online (1.5h)", url: URLS.chDocs, tip: "Bookmark sẵn MergeTree, Formats, Dictionary, Replacing/CollapsingMergeTree, MVs, Projections, Skipping Indexes; kiểm tra mạng, webcam và trình duyệt thi AI-proctored." }
+            { id: "2027-02-02_cp_0", exam: "cp", hours: 3.0, text: "4.2 Incident mitigation / learning; 5.1 Offline evaluation", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
-        { date: "2027-02-03", examDay: "ch", tasks: [] },
+        {
+          date: "2027-02-03",
+          note: "Chốt nửa đầu Claude Dev Pro (D1–D5.3) trước kỳ nghỉ Tết Nguyên đán 04–10/02.",
+          tasks: [
+            { id: "2027-02-03_cp_0", exam: "cp", hours: 3.0, text: "5.2 Judge calibration; 5.3 Online quality", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
 
         // February 2027 — Tết rest block
         { date: "2027-02-04", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
@@ -2986,60 +2989,60 @@
         { date: "2027-02-09", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
         { date: "2027-02-10", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
 
-        // February 2027 — Claude Developer Professional (9 uninterrupted days, 31h)
+        // February 2027 — Claude Developer Professional (Phase 2: 11/02–19/02, 31h)
         {
           date: "2027-02-11",
-          note: "Sau Tết quay lại trọn vẹn 9 ngày liên tục (31h) cho Claude Developer Professional.",
+          note: "Quay lại sau Tết: hoàn tất D6–D8 rồi dành trọn 5 ngày ôn tập & làm 3 lượt mock cho Claude Dev Pro.",
           tasks: [
-            { id: "2027-02-11_cp_0", exam: "cp", hours: 3.0, text: "1.1 Supervisor / subagent; 1.2 Durable sessions; 1.3 Architecture trade-offs", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-11_cp_0", exam: "cp", hours: 3.0, text: "6.1 Tenant budgets / routing; 6.2 TTFT and parallel tools", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-12",
           tasks: [
-            { id: "2027-02-12_cp_0", exam: "cp", hours: 3.0, text: "1.4 Context policies; 2.1 API resilience; 2.2 Throughput / limits", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-12_cp_0", exam: "cp", hours: 3.0, text: "7.1 Approval / sandbox; 7.2 Threat tests", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-13",
           tasks: [
-            { id: "2027-02-13_cp_0", exam: "cp", hours: 5.0, text: "2.3 Remote MCP; 2.4 Retrieval at scale; 3.1 Telemetry; 3.2 SLI / alerting; 3.3 Trace sampling", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-13_cp_0", exam: "cp", hours: 5.0, text: "7.3 Identity / secrets / audit; 8.1 Worktree isolation; 8.2 AI review gates", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-14",
           tasks: [
-            { id: "2027-02-14_cp_0", exam: "cp", hours: 5.0, text: "4.1 Complex diagnosis; 4.2 Incident mitigation / learning; 5.1 Offline evaluation; 5.2 Judge calibration; 5.3 Online quality", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-14_cp_0", exam: "cp", hours: 5.0, text: "8.3 Unattended triggers; 8.4 Org settings; Review D1–D5 (active recall sau Tết)", url: URLS.cpLearn, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-02-15",
           tasks: [
-            { id: "2027-02-15_cp_0", exam: "cp", hours: 3.0, text: "6.1 Tenant budgets / routing; 6.2 TTFT and parallel tools; 7.1 Approval / sandbox", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-15_cp_0", exam: "cp", hours: 3.0, text: "Mock #1 Claude Dev Pro có bấm giờ; phân tích câu sai theo domain", url: URLS.cpQuiz, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-02-16",
           tasks: [
-            { id: "2027-02-16_cp_0", exam: "cp", hours: 3.0, text: "7.2 Threat tests; 7.3 Identity / secrets / audit; 8.1 Worktree isolation", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-16_cp_0", exam: "cp", hours: 3.0, text: "Vá lỗ hổng theo Mock #1: ôn sâu Agent architecture, Production integration & Observability", url: URLS.cpLearn, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-02-17",
           tasks: [
-            { id: "2027-02-17_cp_0", exam: "cp", hours: 3.0, text: "8.2 AI review gates; 8.3 Unattended triggers; 8.4 Org settings", url: URLS.cpLearn, tip: STUDY_TIP }
+            { id: "2027-02-17_cp_0", exam: "cp", hours: 3.0, text: "Mock #2 Claude Dev Pro có bấm giờ; phân tích câu sai", url: URLS.cpQuiz, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-02-18",
           tasks: [
-            { id: "2027-02-18_cp_0", exam: "cp", hours: 3.0, text: "Mock #1 Claude Dev Pro có bấm giờ & phân tích câu sai", url: URLS.cpQuiz, tip: MOCK_TIP }
+            { id: "2027-02-18_cp_0", exam: "cp", hours: 3.0, text: "Vá lỗ hổng theo Mock #2: Guardrails, Evaluation & Agent fleet", url: URLS.cpLearn, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-02-19",
           tasks: [
-            { id: "2027-02-19_cp_0", exam: "cp", hours: 3.0, text: "Mock #2 / Active recall các domain trọng số cao (D1, D2, D3, D5, D7)", url: URLS.cpQuiz, tip: MOCK_TIP }
+            { id: "2027-02-19_cp_0", exam: "cp", hours: 3.0, text: "Mock #3 / Ôn nhẹ tổng rà các domain trọng số cao trước ngày thi 20/02", url: URLS.cpQuiz, tip: MOCK_TIP }
           ]
         },
         { date: "2027-02-20", examDay: "cp", tasks: [] },
@@ -3077,7 +3080,102 @@
             { id: "2027-02-25_af_1", exam: "af", hours: 0.75, text: "Review active recall, câu sai và 10–15 câu theo điểm yếu trước kỳ thi CCAR-F", url: URLS.afQuiz, tip: MOCK_TIP }
           ]
         },
-        { date: "2027-02-26", examDay: "af", tasks: [] }
+        { date: "2027-02-26", examDay: "af", tasks: [] },
+
+        // Late Feb – March 2027 — ClickHouse Certified Developer (14 relaxed hands-on days, 48h)
+        { date: "2027-02-27", rest: "Nghỉ hồi sức 1 ngày sau chuỗi 6 kỳ thi liên tiếp", tasks: [] },
+        {
+          date: "2027-02-28",
+          note: "Bắt đầu chặng cuối: ClickHouse Certified Developer (thi online trên HackerRank ngày 14/03 — 120 phút liên tục không pause). Bám sát khóa Real-time Analytics with ClickHouse.",
+          tasks: [
+            { id: "2027-02-28_ch_0", exam: "ch", hours: 2.5, text: "M1 — 1.1 Intro/Use Cases; 1.2 Demos; 1.3 Lab 1.1–1.2; 1.4 Lab 1.3 clickhouse-client", url: URLS.chM1, tip: CH_LAB_TIP },
+            { id: "2027-02-28_ch_1", exam: "ch", hours: 2.5, text: "M2 — 2.1 Column DB; 2.2 Data Parts & Primary Key; 2.3 Merges/Async Inserts; 2.4 Lab 2.1 Primary Keys", url: URLS.chM2, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-01",
+          tasks: [
+            { id: "2027-03-01_ch_0", exam: "ch", hours: 3.0, text: "M3 — 3.1 Insert options/ClickPipes/S3; 3.2 Lab 3.1 Product Reviews; 3.3 Lab 3.2 Imperfect CSV; 3.4 Associate Quiz", url: URLS.chM3, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-02",
+          tasks: [
+            { id: "2027-03-02_ch_0", exam: "ch", hours: 3.0, text: "M4 — 4.1 Data Types & Interesting Types; 4.2 Default Values & Partitioning; 4.3 Lab 4.1 Data Types", url: URLS.chM4, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-03",
+          tasks: [
+            { id: "2027-03-03_ch_0", exam: "ch", hours: 3.0, text: "M5 — 5.1 Queries & Regular Functions; 5.2 Aggregate Functions, GROUP BY & UDFs; 5.3 Lab 5.1–5.3", url: URLS.chM5, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-04",
+          tasks: [
+            { id: "2027-03-04_ch_0", exam: "ch", hours: 3.0, text: "M6 — 6.1 Hash/Sort-merge Joins; 6.2 Direct Joins, Dictionaries & Join Engine; 6.3 Lab 6.1 Dictionary Join", url: URLS.chM6, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-05",
+          tasks: [
+            { id: "2027-03-05_ch_0", exam: "ch", hours: 3.0, text: "M7 — 7.1 Lightweight Deletes & Mutations; 7.2 ReplacingMergeTree & Lab 7.1; 7.3 CollapsingMergeTree & Lab 7.2; 7.4 Professional Quiz", url: URLS.chM7, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-06",
+          note: "Module 8 là trọng tâm nặng điểm nhất đề thi — thực hành kỹ cả 6 bài Lab 8.1–8.6.",
+          tasks: [
+            { id: "2027-03-06_ch_0", exam: "ch", hours: 2.5, text: "M8 (Phần 1) — 8.1 Views/Incremental/Refreshable MVs; 8.2 Lab 8.1–8.2; 8.3 Aggregations & Lab 8.3 SummingMergeTree", url: URLS.chM8, tip: CH_LAB_TIP },
+            { id: "2027-03-06_ch_1", exam: "ch", hours: 2.5, text: "M8 (Phần 2) — 8.4 Lab 8.4 AggregatingMergeTree; 8.5 Projections & Lab 8.5; 8.6 Skipping Indexes & Lab 8.6", url: URLS.chM8, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-07",
+          tasks: [
+            { id: "2027-03-07_ch_0", exam: "ch", hours: 2.5, text: "M9 — 9.1 Clusters/Distributed/SharedMergeTree; 9.2 Lab 9.1 system Tables; 9.3 Lab 9.2 Parallel Files", url: URLS.chM9, tip: CH_LAB_TIP },
+            { id: "2027-03-07_ch_1", exam: "ch", hours: 2.5, text: "M10 — 10.1 Compression & Lab 10.1; 10.2 TTL, Lab 10.2 & The End", url: URLS.chM10, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-08",
+          note: "Đã xong toàn bộ 10 module khóa Real-time Analytics with ClickHouse. Tuần cuối tập trung workshop tối ưu & thực chiến clickhouse-client.",
+          tasks: [
+            { id: "2027-03-08_ch_0", exam: "ch", hours: 3.0, text: "Workshop bổ trợ: Query Optimization with ClickHouse (Primary Key, EXPLAIN, MV, Projection, Skipping Index)", url: URLS.chOptWorkshop, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-09",
+          tasks: [
+            { id: "2027-03-09_ch_0", exam: "ch", hours: 3.0, text: "Drill thực hành Exam Objectives Nhóm 1–3: Modeling/Dictionary, Insert CSV/TSV/Parquet/S3 + transform, Regular/Aggregate SQL & GROUP BY", url: URLS.chCert, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-10",
+          tasks: [
+            { id: "2027-03-10_ch_0", exam: "ch", hours: 3.0, text: "Drill thực hành Exam Objectives Nhóm 4–5: Non-agg & Agg MV (Summing/AggregatingMergeTree), Projection, set/minmax Index, Lightweight Delete, Replacing & CollapsingMergeTree", url: URLS.chCert, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-03-11",
+          tasks: [
+            { id: "2027-03-11_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #1 có bấm giờ (2h liên tục, 10–12 bài lab trên clickhouse-client) + rà lỗi (1h)", url: URLS.chCert, tip: "Chỉ mở clickhouse.com (Docs/Blog) ở tab riêng khi bí cú pháp, không dùng AI — mô phỏng đúng phòng thi HackerRank 120 phút." }
+          ]
+        },
+        {
+          date: "2027-03-12",
+          tasks: [
+            { id: "2027-03-12_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #2 có bấm giờ (2h) + vá các lỗi cú pháp hay vấp (1h)", url: URLS.chCert, tip: "Kiểm tra tốc độ gõ lệnh, định dạng kết quả và thao tác kiểm chứng bằng system.parts / system.mutations." }
+          ]
+        },
+        {
+          date: "2027-03-13",
+          note: "Ôn nhẹ trước ngày thi ClickHouse trên HackerRank; kiểm tra máy tính, webcam, mạng và ngủ sớm.",
+          tasks: [
+            { id: "2027-03-13_ch_0", exam: "ch", hours: 3.0, text: "Ôn nhẹ + Bookmark clickhouse.com/docs trọng tâm & kiểm tra môi trường thi online HackerRank", url: URLS.chDocs, tip: "Không bấm thử nút Start Test trong mail mời thi! Chỉ mở khi bạn sẵn sàng làm bài thi 120 phút liên tục." }
+          ]
+        },
+        { date: "2027-03-14", examDay: "ch", tasks: [] }
       ];
 
       const DAY_MAP = Object.fromEntries(DAILY_PLAN.map(d => [d.date, d]));
@@ -3478,9 +3576,9 @@
           { id: "dp", label: "DP-700", color: EXAM_MAP.dp.color },
           { id: "de", label: "DE Pro", color: EXAM_MAP.de.color },
           { id: "cf", label: "Claude F", color: EXAM_MAP.cf.color },
-          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color },
           { id: "cp", label: "Dev Pro", color: EXAM_MAP.cp.color },
-          { id: "af", label: "CCAR-F", color: EXAM_MAP.af.color }
+          { id: "af", label: "CCAR-F", color: EXAM_MAP.af.color },
+          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color }
         ];
         document.getElementById("schedulePills").innerHTML = schedOptions.map(opt => `
           <button type="button" class="pill-btn" data-sched-filter="${opt.id}" aria-pressed="${scheduleExamFilter === opt.id}">
@@ -3494,9 +3592,9 @@
           { id: "dp", label: "DP-700", color: EXAM_MAP.dp.color },
           { id: "de", label: "DE Pro", color: EXAM_MAP.de.color },
           { id: "cf", label: "Claude F", color: EXAM_MAP.cf.color },
-          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color },
           { id: "cp", label: "Dev Pro", color: EXAM_MAP.cp.color },
           { id: "af", label: "CCAR-F", color: EXAM_MAP.af.color },
+          { id: "ch", label: "ClickHouse", color: EXAM_MAP.ch.color },
           { id: "da", label: "DA (đã thi)", color: EXAM_MAP.da.color }
         ];
         document.getElementById("syllPills").innerHTML = syllOptions.map(opt => `
@@ -3511,7 +3609,8 @@
       const CALENDAR_MONTHS = [
         { year: 2026, month: 11, label: "Tháng 12/2026" },
         { year: 2027, month: 0, label: "Tháng 1/2027" },
-        { year: 2027, month: 1, label: "Tháng 2/2027" }
+        { year: 2027, month: 1, label: "Tháng 2/2027" },
+        { year: 2027, month: 2, label: "Tháng 3/2027" }
       ];
 
       function getDayLabel(dayObj) {
@@ -3549,8 +3648,6 @@
 
             if (iso === "2026-12-28") {
               cells += `<div class="cal-cell is-exam${isToday ? " is-today" : ""}" style="--exam-color: ${EXAM_MAP.da.color}; opacity: 0.72;" title="28/12 — Đã thi Databricks Data Analyst Associate"><strong>${d}</strong><small>Thi DA</small></div>`;
-            } else if (iso === CH_DEADLINE) {
-              cells += `<div class="cal-cell is-deadline${isToday ? " is-today" : ""}" title="28/02/2027 — Hạn chót thi ClickHouse Certified Developer"><strong>${d}</strong><small>Hạn CH</small></div>`;
             } else if (!dayObj) {
               cells += `<div class="cal-cell is-muted${isToday ? " is-today" : ""}"><strong>${d}</strong></div>`;
             } else {
@@ -3670,7 +3767,7 @@
       // Render Curriculum
       function renderCurriculum() {
         const container = document.getElementById("syllContent");
-        const order = ["dp", "de", "cf", "ch", "cp", "af", "da"];
+        const order = ["dp", "de", "cf", "cp", "af", "ch", "da"];
         const visibleIds = syllExamFilter === "all" ? order : order.filter(id => id === syllExamFilter);
 
         container.innerHTML = visibleIds.map(id => {
