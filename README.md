@@ -3,6 +3,7 @@
 Trang web lộ trình ôn thi chứng chỉ độc lập (V6 Standalone) — miễn phí, chạy tĩnh trên GitHub Pages, không cần tài khoản ChatGPT.
 
 - **Trang web trực tuyến:** https://ledinhduy281.github.io/duys-study-hub/
+- **Luyện đề DP-700 (55 câu YouTube):** https://ledinhduy281.github.io/duys-study-hub/dp700-quiz.html (được nhúng sẵn trong tab **Đề DP-700**)
 - **Mã nguồn:** https://github.com/ledinhduy281/duys-study-hub
 
 ## Danh sách 7 chứng chỉ

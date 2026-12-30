@@ -1617,6 +1617,44 @@
       footer.foot { padding: 0 16px 32px; }
     }
 
+    /* Quiz Embed View */
+    .quiz-embed-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-embed-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .quiz-frame {
+      width: 100%;
+      min-height: 760px;
+      height: calc(100vh - 200px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .tab-btn {
+        padding: 6px 6px;
+        font-size: 11.5px;
+        gap: 4px;
+      }
+      .tab-btn .icon {
+        display: none;
+      }
+    }
+
     @media (max-width: 420px) {
       .kpi-card { padding: 14px; }
       .kpi-value { font-size: 24px; }
@@ -1648,7 +1686,7 @@
         --shadow-sm: none;
         --shadow-md: none;
       }
-      .topbar, dialog, button, .filter-bar, .exam-actions, #importFile, details.info-disclosure {
+      .topbar, dialog, button, .filter-bar, .exam-actions, #importFile, details.info-disclosure, #panel-quiz {
         display: none !important;
       }
       body { background: #FFFFFF; }
@@ -1681,6 +1719,10 @@
         <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-controls="panel-curriculum" aria-selected="false" data-tab="curriculum">
           <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span>Giáo án</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" data-tab="quiz">
+          <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Đề DP-700</span>
         </button>
       </nav>
 
@@ -1831,6 +1873,21 @@
       </div>
       <div class="courses-list" id="syllContent"></div>
     </section>
+
+    <!-- VIEW 4: ĐỀ DP-700 -->
+    <section class="view-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="quiz-embed-head">
+        <div>
+          <h2>Luyện đề trắc nghiệm DP-700</h2>
+          <p class="section-sub">55 câu trích từ playlist YouTube Rudix (gồm Case Study 1 &amp; giải thích tiếng Việt).</p>
+        </div>
+        <a class="btn" href="dp700-quiz.html" target="_blank" rel="noopener noreferrer">
+          <span>Mở toàn màn hình</span>
+          <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+        </a>
+      </div>
+      <iframe id="quizFrame" class="quiz-frame" src="dp700-quiz.html?embed=1" title="Bộ đề trắc nghiệm DP-700"></iframe>
+    </section>
   </main>
 
   <footer class="foot">
@@ -1939,7 +1996,8 @@
           blueprintNote: "Exam blueprint 19/10/2026: implement/manage, ingest/transform, monitor/optimize — mỗi nhóm 30–35%. Các block bên dưới gom nội dung học và bổ sung mục tiêu exam guide.",
           links: [
             { label: "DP-700T00 course", url: "https://learn.microsoft.com/en-us/training/courses/dp-700t00" },
-            { label: "Practice Assessment", url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" }
+            { label: "Practice Assessment", url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" },
+            { label: "Luyện đề DP-700 (55 câu YouTube)", url: "dp700-quiz.html" }
           ]
         },
         {
@@ -3352,6 +3410,18 @@
         return darkMedia.matches ? "dark" : "light";
       }
 
+      const quizFrame = document.getElementById("quizFrame");
+
+      function syncQuizFrameTheme() {
+        if (!quizFrame || !quizFrame.contentWindow) return;
+        const targetOrigin = window.location.origin === "null" ? "*" : window.location.origin;
+        quizFrame.contentWindow.postMessage({ type: "studyhub-theme", theme: getStoredTheme() }, targetOrigin);
+      }
+
+      if (quizFrame) {
+        quizFrame.addEventListener("load", syncQuizFrameTheme);
+      }
+
       function applyThemeUI() {
         const stored = getStoredTheme();
         if (stored) {
@@ -3365,6 +3435,7 @@
         themeBtn.setAttribute("aria-pressed", String(isDark));
         themeBtn.setAttribute("aria-label", isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối");
         themeBtn.title = isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
+        syncQuizFrameTheme();
       }
 
       themeBtn.addEventListener("click", () => {
@@ -3394,7 +3465,8 @@
       const panels = {
         overview: document.getElementById("panel-overview"),
         schedule: document.getElementById("panel-schedule"),
-        curriculum: document.getElementById("panel-curriculum")
+        curriculum: document.getElementById("panel-curriculum"),
+        quiz: document.getElementById("panel-quiz")
       };
 
       function switchTab(tabId, { scrollTop = false } = {}) {
@@ -3408,6 +3480,7 @@
         for (const [id, panel] of Object.entries(panels)) {
           panel.hidden = id !== tabId;
         }
+        if (tabId === "quiz") syncQuizFrameTheme();
         if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -3562,6 +3635,7 @@
                 <div class="exam-actions">
                   ${scheduleLink}
                   <button type="button" class="link-btn" data-open-exam-syll="${exam.id}">Giáo án</button>
+                  ${exam.id === "dp" ? `<button type="button" class="link-btn" data-open-quiz="dp">Luyện đề</button>` : ""}
                 </div>
               </div>
             </article>
@@ -4082,6 +4156,11 @@
           renderFilterPills();
           renderCurriculum();
           switchTab("curriculum", { scrollTop: true });
+          return;
+        }
+        const quizBtn = e.target.closest("[data-open-quiz]");
+        if (quizBtn) {
+          switchTab("quiz", { scrollTop: true });
         }
       });
 
