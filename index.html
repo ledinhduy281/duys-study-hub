@@ -1,0 +1,2810 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duy's Study Hub · Data &amp; AI Engineering</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("duys-study-hub-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #17243a;
+      --muted: #65748b;
+      --line: #e0e6ef;
+      --accent: #147b70;
+      --link: #147b70;
+      --tag: #edf1f7;
+      --rest: #f0f1f5;
+      --finished: #d9f2e8;
+      --note: #fff7e5;
+      --note-text: #755715;
+      --active-text: #ffffff;
+      --today: #e7a84c;
+      --danger: #b42318;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101722;
+      --card: #182334;
+      --text: #edf3fb;
+      --muted: #aebdd2;
+      --line: #35445a;
+      --accent: #69d4be;
+      --link: #83dfce;
+      --tag: #293c52;
+      --rest: #263246;
+      --finished: #174a43;
+      --note: #473816;
+      --note-text: #ffe2a5;
+      --active-text: #102820;
+      --danger: #fda29b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #101722;
+        --card: #182334;
+        --text: #edf3fb;
+        --muted: #aebdd2;
+        --line: #35445a;
+        --accent: #69d4be;
+        --link: #83dfce;
+        --tag: #293c52;
+        --rest: #263246;
+        --finished: #174a43;
+        --note: #473816;
+        --note-text: #ffe2a5;
+        --active-text: #102820;
+        --danger: #fda29b;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 32px 22px 60px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -1.4px;
+      margin: 8px 0;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      letter-spacing: -0.3px;
+    }
+
+    p { margin: 6px 0 12px; }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    .hero {
+      background: #14263b;
+      color: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero p { color: #c8d5e4; }
+    .hero .bar { background: rgba(255, 255, 255, 0.16); margin-top: 16px; }
+    .hero .bar span { background: #69d4be; }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-theme {
+      color: #ffffff;
+      background: #213954;
+      border: 1px solid #42607f;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-theme:hover { border-color: #8fd9c9; }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8fd9c9;
+      font-weight: 700;
+    }
+
+    .panel > .eyebrow { color: var(--link); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .panel, .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .stat strong {
+      font-size: 30px;
+      display: block;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .muted, small { color: var(--muted); }
+
+    .bar {
+      height: 8px;
+      background: var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .examgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .exam {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--color);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card);
+    }
+
+    .exam-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .exam .date {
+      font-size: 22px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--tag);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .countdown.soon {
+      background: var(--note);
+      color: var(--note-text);
+    }
+
+    .countdown.passed {
+      background: var(--finished);
+      color: var(--text);
+    }
+
+    .exam h3 {
+      font-size: 15px;
+      margin: 0;
+      min-height: 44px;
+      line-height: 1.35;
+    }
+
+    .exam-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      min-height: 18px;
+    }
+
+    .exam-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exam select { width: 100%; }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .controls label {
+      font-size: 13px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .controls select { max-width: 100%; }
+
+    button, select, input[type="number"] {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: var(--active-text);
+      border-color: var(--accent);
+    }
+
+    button.btn-danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    input[type="number"] { width: 72px; }
+
+    .months {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .month h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .dow {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cell {
+      min-height: 54px;
+      padding: 5px 4px;
+      text-align: left;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    button.cell { font: inherit; font-size: 12px; }
+
+    .cell.muted {
+      color: var(--muted);
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .cell small {
+      display: block;
+      line-height: 1.15;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      overflow-wrap: break-word;
+    }
+
+    .cell.examday {
+      border: 2px solid var(--exam-color, var(--accent));
+      font-weight: 700;
+    }
+
+    .cell.restday {
+      background: var(--rest);
+      color: var(--muted);
+    }
+
+    .cell.finished {
+      background: var(--finished);
+    }
+
+    .cell.today {
+      outline: 2px solid var(--today);
+      outline-offset: -1px;
+    }
+
+    .cell.deadline {
+      border: 2px dashed #d9a404;
+      color: var(--text);
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding: 14px 4px;
+      scroll-margin-top: 16px;
+      border-radius: 8px;
+      transition: background-color 0.35s ease;
+    }
+
+    .day > * { min-width: 0; }
+    .day .date { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .day .day-hours { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .day.is-today { background: color-mix(in srgb, var(--today) 9%, transparent); padding-inline: 10px; }
+    .day.pulse { animation: dayPulse 1.4s ease; }
+
+    @keyframes dayPulse {
+      0% { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+      100% { background: transparent; }
+    }
+
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+
+    .task span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .task.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 750;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-right: 5px;
+      background: var(--tag);
+      color: var(--text);
+      vertical-align: baseline;
+      border-left: 3px solid var(--tag-color, var(--accent));
+    }
+
+    .studyextra {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px 27px;
+      line-height: 1.45;
+    }
+
+    .rest { color: var(--muted); padding: 4px 0; }
+
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--exam-color, var(--accent));
+      background: var(--tag);
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .note {
+      padding: 12px 14px;
+      background: var(--note);
+      border-radius: 8px;
+      color: var(--note-text);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .course {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--color, var(--accent));
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .coursehead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .coursehead > div { min-width: 0; flex: 1; }
+    .course h3 { margin: 0 0 4px; font-size: 17px; }
+    .course .bar { margin: 10px 0; }
+    .course-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .course-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .course textarea {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--card);
+      margin: 5px 0 10px;
+      resize: vertical;
+    }
+
+    .domain-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .lesson-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 4px 14px;
+      margin: 8px 0 12px;
+    }
+
+    .lesson-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      padding: 3px 0;
+      cursor: pointer;
+    }
+
+    .lesson-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .lab-box {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--tag);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+
+    .note-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Native accessible details/summary accordion per modern-web-guidance */
+    details {
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 650;
+      padding: 2px 0;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    details[open] > summary::before { rotate: 0deg; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before { transition: rotate 0.2s ease; }
+      details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details:not([open])::details-content { block-size: 0; }
+
+    .summary-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    [data-toggle-all][aria-expanded="true"] .label-expand,
+    [data-toggle-all][aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    .rationale-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .rationale-list li { margin: 4px 0; }
+
+    .foot {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .empty-state {
+      padding: 20px 12px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .months { grid-template-columns: 1fr; }
+      .day { grid-template-columns: 82px 1fr; }
+      main { padding: 16px 12px 48px; }
+      .hero { padding: 20px; }
+      .lesson-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .panel, .stat { padding: 12px; }
+      .cell { padding: 4px 2px; min-height: 50px; }
+      .day { grid-template-columns: 58px 1fr; gap: 8px; }
+      .stat strong { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar span, .day { transition: none; }
+      .day.pulse { animation: none; }
+    }
+
+    @media print {
+      :root, :root[data-theme], :root:not([data-theme]) {
+        color-scheme: light;
+        --bg: #ffffff;
+        --card: #ffffff;
+        --text: #17243a;
+        --muted: #526076;
+        --line: #e0e6ef;
+        --accent: #147b70;
+        --link: #147b70;
+        --tag: #edf1f7;
+        --rest: #f0f1f5;
+        --finished: #d9f2e8;
+        --note: #fff7e5;
+        --note-text: #755715;
+      }
+      button, .controls, #importFile { display: none !important; }
+      body { background: #ffffff; }
+      .panel, .stat, .day, .course { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Duy's Study Hub · Data &amp; AI Engineering</span>
+        <button type="button" class="hero-theme" id="theme" aria-pressed="false">Chế độ tối</button>
+      </div>
+      <h1>7 exams. One finish line.</h1>
+      <p>V6 Standalone · CertSafari + Microsoft Learn + ClickHouse Academy · giáo án theo bài học</p>
+      <p>29/12/2026 → 26/02/2027 · 6 kỳ thi sắp tới (gồm ClickHouse mới) + DA 28/12 · Mục tiêu 10 chứng chỉ công nghệ.</p>
+      <div class="bar" role="progressbar" aria-label="Tiến độ học tổng thể" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heroBarWrap">
+        <span id="heroBar" style="width: 0%"></span>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Tổng quan tiến độ">
+      <div class="stat">
+        <span class="muted">Chứng chỉ đã có</span>
+        <strong id="statCerts">3/10</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Nhiệm vụ hoàn thành</span>
+        <strong id="statTasks">0/0</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Giờ học hoàn thành</span>
+        <strong id="statHours">0/0</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Tiến độ học</span>
+        <strong id="statPct">0%</strong>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="examsHeading">
+      <h2 id="examsHeading">Lịch thi &amp; kết quả</h2>
+      <div class="examgrid" id="exams"></div>
+      <div class="note">
+        <strong>Cập nhật lịch thi:</strong> DE Pro đã dời từ 13/01 sang <strong>20/01 (Tại trung tâm)</strong>. Kỳ thi mới <strong>ClickHouse Certified Developer (Online · 2h lab CLI)</strong> được xếp vào <strong>Thứ Tư 03/02/2027</strong> — sớm 25 ngày trước hạn 28/02/2027:
+        <ul class="rationale-list">
+          <li>Có trọn <strong>6 ngày liên tục / 22h</strong> (28/01–02/02, gồm cuối tuần 30–31/01) ngay sau Claude F để luyện tay trên <code>clickhouse-client</code> không bị ngắt mạch.</li>
+          <li>Thi xong ngay trước kỳ nghỉ Tết Nguyên đán (04–10/02) nên không lo quên cú pháp SQL/CLI qua Tết và cả tuần Tết hoàn toàn nhẹ đầu.</li>
+          <li>Dành nguyên <strong>9 ngày liên tục / 31h</strong> sau Tết (11–19/02) cho Claude Developer Professional (20/02) và giữ nguyên 17h cho CCAR-F (26/02).</li>
+        </ul>
+      </div>
+      <p class="muted" style="font-size: 13px; margin: 10px 0 0;">Chọn “Đạt” khi có kết quả chính thức để tự động cộng vào tổng số chứng chỉ đã có (mốc nền: 3 chứng chỉ).</p>
+    </section>
+
+    <section class="panel" aria-labelledby="settingsHeading">
+      <h2 id="settingsHeading">Thiết lập học tập</h2>
+      <div class="controls">
+        <label>Giờ học ngày thường <input id="wd" type="number" min="0.5" max="8" step="0.5" value="3"></label>
+        <label>Giờ học cuối tuần <input id="we" type="number" min="0.5" max="12" step="0.5" value="5"></label>
+        <button type="button" id="export">Xuất tiến độ JSON</button>
+        <button type="button" id="import">Nhập tiến độ</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button type="button" id="printBtn">In / PDF</button>
+        <button type="button" id="reset" class="btn-danger">Xóa tiến độ</button>
+      </div>
+      <p class="muted" id="syncStatus" role="status" style="font-size: 13px;">Tiến độ tự động lưu cục bộ trong trình duyệt này (không cần tài khoản ChatGPT). Xuất JSON để sao lưu hoặc chuyển thiết bị.</p>
+      <div class="note">
+        29/12–13/01 học song song toàn bộ 45 bài DE Pro và 21 mục DP-700. 14–16/01 dồn 100% cho DP-700 (thi 17/01), sau đó 18–19/01 nước rút mock DE Pro (thi 20/01). 21–26/01 học trọn Claude F (thi 27/01). 28/01–02/02 tập trung 22h lab thực hành ClickHouse (thi online 03/02 — trước nghỉ Tết 04–10/02 và trước hạn 28/02). 11–19/02 dồn 31h liên tục cho Claude Dev Pro (thi 20/02), rồi 21–25/02 học CCAR-F (thi 26/02). Nghỉ 01–04/01 và 04–10/02.
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="calendarHeading">
+      <h2 id="calendarHeading">Lịch trực quan</h2>
+      <div class="months" id="months"></div>
+      <p class="muted" style="font-size: 12px; margin: 12px 0 0;">Viền màu: kỳ thi · viền vàng nét đứt: hạn cuối ClickHouse (28/02) · viền cam: hôm nay · nền xám: nghỉ · nền xanh nhạt: hoàn thành toàn bộ nhiệm vụ ngày. Ký hiệu: <strong>DA</strong> Data Analyst · <strong>DP</strong> DP-700 · <strong>DE</strong> DE Pro · <strong>CF</strong> Claude F · <strong>CH</strong> ClickHouse · <strong>CP</strong> Dev Pro · <strong>AF</strong> CCAR-F. Bấm ngày để mở kế hoạch chi tiết.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="dailyHeading">
+      <h2 id="dailyHeading">Kế hoạch theo ngày</h2>
+      <div class="controls">
+        <select id="filter" aria-label="Lọc theo chứng chỉ">
+          <option value="all">Tất cả chứng chỉ</option>
+          <option value="de">Databricks DE Pro</option>
+          <option value="dp">Microsoft DP-700</option>
+          <option value="cf">Claude Developer Foundations</option>
+          <option value="ch">ClickHouse Certified Developer</option>
+          <option value="cp">Claude Developer Professional</option>
+          <option value="af">Claude Architect Foundations (CCAR-F)</option>
+        </select>
+        <select id="month" aria-label="Lọc theo tháng">
+          <option value="all">Tất cả tháng</option>
+          <option value="2026-12">Tháng 12/2026</option>
+          <option value="2027-01">Tháng 1/2027</option>
+          <option value="2027-02">Tháng 2/2027</option>
+        </select>
+        <label><input type="checkbox" id="pending"> Chỉ nhiệm vụ chưa xong</label>
+        <button type="button" id="today">Đến ngày hiện tại</button>
+      </div>
+      <div id="days"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="syllHeading">
+      <span class="eyebrow">Source-aligned curriculum · V6</span>
+      <h2 id="syllHeading" style="margin-top: 4px;">Giáo án toàn bộ 7 chứng chỉ</h2>
+      <div class="controls">
+        <label>Hiển thị chứng chỉ
+          <select id="syllFilter">
+            <option value="all">Tất cả (7 chứng chỉ)</option>
+            <option value="dp">Microsoft DP-700</option>
+            <option value="de">Databricks DE Pro</option>
+            <option value="cf">Claude Developer Foundations</option>
+            <option value="ch">ClickHouse Certified Developer</option>
+            <option value="cp">Claude Developer Professional</option>
+            <option value="af">Claude Architect Foundations (CCAR-F)</option>
+            <option value="da">Databricks Data Analyst Associate (đã thi)</option>
+          </select>
+        </label>
+      </div>
+      <div id="syllContent"></div>
+    </section>
+
+    <footer class="foot">
+      Roadmap cá nhân · Duy's Study Hub (V6 Standalone · không phụ thuộc ChatGPT). Cập nhật lịch học ngày 29/12/2026.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "duys-study-hub-v6-state";
+      const THEME_KEY = "duys-study-hub-theme";
+      const BASELINE_CERTS = 3;
+      const TARGET_CERTS = 10;
+      const PLAN_START = "2026-12-29";
+      const PLAN_END = "2027-02-26";
+      const CH_DEADLINE = "2027-02-28";
+      const DEFAULT_WD = 3;
+      const DEFAULT_WE = 5;
+      const DOW_LABELS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+      const STUDY_TIP = "Đọc bài theo mã → ghi 3 ý nhớ → làm quiz 5–10 câu / kiểm tra kiến thức; thực hành nếu còn thời gian.";
+      const MOCK_TIP = "Luyện đề không tra tài liệu; ghi nguyên nhân sai và đọc lại nguồn.";
+      const CH_LAB_TIP = "Gõ trực tiếp mọi câu lệnh trong clickhouse-client (không copy-paste); tra nhanh Docs chính thức để quen vị trí cú pháp khi thi.";
+
+      const EXAMS = [
+        {
+          id: "da",
+          name: "Databricks Data Analyst Associate",
+          tag: "DA",
+          shortTag: "DA",
+          date: "2026-12-28",
+          displayDate: "28/12",
+          displayFullDate: "28/12/2026",
+          meta: "Tại trung tâm · Đã thi 28/12",
+          color: "#e66b50",
+          estHours: 23.9,
+          lessonLabel: "lesson",
+          past: true,
+          links: [
+            { label: "CertSafari Lessons", url: "https://www.certsafari.com/databricks/data-analyst-associate/learn" },
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/databricks/data-analyst-associate" }
+          ]
+        },
+        {
+          id: "dp",
+          name: "Microsoft DP-700",
+          tag: "DP-700",
+          shortTag: "DP",
+          date: "2027-01-17",
+          displayDate: "17/01",
+          displayFullDate: "17/01/2027",
+          meta: "Online",
+          color: "#4b8cf5",
+          estHours: 23.0,
+          lessonLabel: "mục học tự soạn",
+          blueprintNote: "Exam blueprint 19/10/2026: implement/manage, ingest/transform, monitor/optimize — mỗi nhóm 30–35%. Các block bên dưới gom nội dung học và bổ sung mục tiêu exam guide.",
+          links: [
+            { label: "DP-700T00 course", url: "https://learn.microsoft.com/en-us/training/courses/dp-700t00" },
+            { label: "Practice Assessment", url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" }
+          ]
+        },
+        {
+          id: "de",
+          name: "Databricks Data Engineer Professional",
+          tag: "DE PRO",
+          shortTag: "DE",
+          date: "2027-01-20",
+          displayDate: "20/01",
+          displayFullDate: "20/01/2027",
+          meta: "Tại trung tâm · Dời từ 13/01",
+          color: "#e66b50",
+          estHours: 31.5,
+          lessonLabel: "lesson",
+          links: [
+            { label: "CertSafari Lessons", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9/learn" },
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9" }
+          ]
+        },
+        {
+          id: "cf",
+          name: "Claude Developer Foundations",
+          tag: "CLAUDE F",
+          shortTag: "CF",
+          date: "2027-01-27",
+          displayDate: "27/01",
+          displayFullDate: "27/01/2027",
+          meta: "Online",
+          color: "#c58b6d",
+          estHours: 22.0,
+          lessonLabel: "lesson",
+          links: [
+            { label: "CertSafari Lessons", url: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7/learn" },
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7" }
+          ]
+        },
+        {
+          id: "ch",
+          name: "ClickHouse Certified Developer",
+          tag: "CLICKHOUSE",
+          shortTag: "CH",
+          date: "2027-02-03",
+          displayDate: "03/02",
+          displayFullDate: "03/02/2027",
+          meta: "Online · Lab CLI · Đề xuất trước hạn 28/02",
+          color: "#d9a404",
+          estHours: 22.0,
+          lessonLabel: "bài thực hành",
+          blueprintNote: "Kỳ thi thực hành 100% trên terminal SSH / clickhouse-client (2 giờ, 10–12 bài lab, không trắc nghiệm, được mở tài liệu ClickHouse Docs chính thức).",
+          links: [
+            { label: "ClickHouse Certification", url: "https://clickhouse.com/certification" },
+            { label: "ClickHouse Academy (Free)", url: "https://clickhouse.com/learn" },
+            { label: "Official Docs", url: "https://clickhouse.com/docs" }
+          ]
+        },
+        {
+          id: "cp",
+          name: "Claude Developer Professional",
+          tag: "DEV P",
+          shortTag: "CP",
+          date: "2027-02-20",
+          displayDate: "20/02",
+          displayFullDate: "20/02/2027",
+          meta: "Online",
+          color: "#c58b6d",
+          estHours: 31.0,
+          lessonLabel: "lesson",
+          links: [
+            { label: "CertSafari Lessons", url: "https://www.certsafari.com/anthropic/claude-certified-developer-professional/learn" },
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/anthropic/claude-certified-developer-professional" }
+          ]
+        },
+        {
+          id: "af",
+          name: "Claude Architect Foundations (CCAR-F)",
+          tag: "ARCH F",
+          shortTag: "AF",
+          date: "2027-02-26",
+          displayDate: "26/02",
+          displayFullDate: "26/02/2027",
+          meta: "Online · Kỳ thi bonus",
+          color: "#9b6950",
+          estHours: 17.0,
+          lessonLabel: "lesson",
+          links: [
+            { label: "CertSafari Lessons", url: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn" },
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations" }
+          ]
+        }
+      ];
+
+      const EXAM_MAP = Object.fromEntries(EXAMS.map(e => [e.id, e]));
+
+      const URLS = {
+        daLearn: "https://www.certsafari.com/databricks/data-analyst-associate/learn",
+        daQuiz: "https://www.certsafari.com/databricks/data-analyst-associate",
+        deLearn: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9/learn",
+        deQuiz: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9",
+        dpCourse: "https://learn.microsoft.com/en-us/training/courses/dp-700t00",
+        dpMock: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+        dpGuide: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+        dpM1: "https://learn.microsoft.com/en-us/training/paths/implement-lakehouse-microsoft-fabric/",
+        dpM2: "https://learn.microsoft.com/en-us/training/paths/ingest-data-with-microsoft-fabric/",
+        dpM3: "https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/",
+        dpM4: "https://learn.microsoft.com/en-us/training/paths/explore-real-time-analytics-microsoft-fabric/",
+        cfLearn: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7/learn",
+        cfQuiz: "https://www.certsafari.com/anthropic/claude-developer-foundations-after-december-7",
+        chCert: "https://clickhouse.com/certification",
+        chLearn: "https://clickhouse.com/learn",
+        chDocs: "https://clickhouse.com/docs",
+        chMergeTree: "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree",
+        chFormats: "https://clickhouse.com/docs/en/interfaces/formats",
+        chExplain: "https://clickhouse.com/docs/en/sql-reference/statements/explain",
+        chReplacing: "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree",
+        cpLearn: "https://www.certsafari.com/anthropic/claude-certified-developer-professional/learn",
+        cpQuiz: "https://www.certsafari.com/anthropic/claude-certified-developer-professional",
+        afLearn: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn",
+        afQuiz: "https://www.certsafari.com/anthropic/claude-certified-architect-foundations"
+      };
+
+      const CURRICULUM = {
+        da: [
+          {
+            title: "D1 · Platform (11%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Vẽ sơ đồ workspace và phân biệt các loại bảng.",
+            lessons: [
+              ["1.1", "1.1 · Lakehouse components"],
+              ["1.2", "1.2 · Catalog Explorer"],
+              ["1.3", "1.3 · Marketplace"]
+            ]
+          },
+          {
+            title: "D2 · Manage data (8%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Làm sạch bảng có giá trị thiếu; truy vết lineage.",
+            lessons: [
+              ["2.1", "2.1 · Certified datasets"],
+              ["2.2", "2.2 · Tags & lineage"],
+              ["2.3", "2.3 · NULL and invalid rows"]
+            ]
+          },
+          {
+            title: "D3 · Import (5%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Chọn cách nhập CSV, S3 và dữ liệu chia sẻ.",
+            lessons: [
+              ["3.1", "3.1 · Ingestion options"],
+              ["3.2", "3.2 · Workspace file upload"]
+            ]
+          },
+          {
+            title: "D4 · SQL & warehouses (20%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết 5 truy vấn SQL; chọn đúng loại view và kiểm tra lịch sử bảng.",
+            lessons: [
+              ["4.1", "4.1 · Genie Code"],
+              ["4.2", "4.2 · SQL warehouse"],
+              ["4.3", "4.3 · Federation joins"],
+              ["4.4", "4.4 · Streaming table / MV / view"],
+              ["4.5", "4.5 · Aggregates"],
+              ["4.6", "4.6 · JOIN / UNION"],
+              ["4.7", "4.7 · Filter / sort"],
+              ["4.8", "4.8 · Managed / external tables"],
+              ["4.9", "4.9 · Time travel"]
+            ]
+          },
+          {
+            title: "D5 · Query analysis (15%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Đọc profile và giải thích một truy vấn chậm.",
+            lessons: [
+              ["5.1", "5.1 · Photon"],
+              ["5.2", "5.2 · Query profile"],
+              ["5.3", "5.3 · Delta history"],
+              ["5.4", "5.4 · Query cache"],
+              ["5.5", "5.5 · Predictive optimization & clustering"],
+              ["5.6", "5.6 · Debug SQL"]
+            ]
+          },
+          {
+            title: "D6 · Dashboards (16%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Tạo dashboard có filter, refresh và alert.",
+            lessons: [
+              ["6.1", "6.1 · AI/BI dashboard"],
+              ["6.2", "6.2 · Notebook charts"],
+              ["6.3", "6.3 · Named parameters"],
+              ["6.4", "6.4 · Share permissions"],
+              ["6.5", "6.5 · Scheduled refresh"],
+              ["6.6", "6.6 · SQL alerts"],
+              ["6.7", "6.7 · Chart selection"]
+            ]
+          },
+          {
+            title: "D7 · Genie (12%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế Genie space, 5 câu hỏi mẫu và benchmark.",
+            lessons: [
+              ["7.1", "7.1 · Genie components"],
+              ["7.2", "7.2 · Space setup & trusted assets"],
+              ["7.3", "7.3 · Sharing"],
+              ["7.4", "7.4 · Benchmarks & feedback"]
+            ]
+          },
+          {
+            title: "D8 · Modeling (5%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Vẽ mô hình fact/dimension.",
+            lessons: [
+              ["8.1", "8.1 · Star / snowflake / vault"],
+              ["8.2", "8.2 · Medallion"]
+            ]
+          },
+          {
+            title: "D9 · Security (8%)",
+            link: URLS.daLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết GRANT tối thiểu và kiểm tra quyền kế thừa.",
+            lessons: [
+              ["9.1", "9.1 · UC grants"],
+              ["9.2", "9.2 · Three-level namespace"],
+              ["9.3", "9.3 · Ownership / PII"]
+            ]
+          }
+        ],
+        de: [
+          {
+            title: "D1 · Python & SQL engineering (23%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Xây pipeline CDC, test schema và triển khai bundle mẫu.",
+            lessons: [
+              ["1.1", "1.1 · Bundle project layout"],
+              ["1.2", "1.2 · Library dependencies"],
+              ["1.3", "1.3 · UDF choice"],
+              ["1.4", "1.4 · Auto Loader pipelines"],
+              ["1.5", "1.5 · Lakeflow Jobs UI/API/CLI"],
+              ["1.6", "1.6 · Streaming table / MV"],
+              ["1.7", "1.7 · AUTO CDC SCD1/2"],
+              ["1.8", "1.8 · Streaming vs declarative"],
+              ["1.9", "1.9 · If/Else and For Each"],
+              ["1.10", "1.10 · Serverless settings"],
+              ["1.11", "1.11 · PySpark tests"],
+              ["1.12", "1.12 · Watermarks / checkpoints / foreachBatch"]
+            ]
+          },
+          {
+            title: "D2 · Ingestion (12%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "So sánh CDC, federation và sharing; mô phỏng ingest tăng dần.",
+            lessons: [
+              ["2.1", "2.1 · File and message formats"],
+              ["2.2", "2.2 · CDC into Delta / Iceberg"],
+              ["2.3", "2.3 · Lakeflow Connect relational CDC"],
+              ["2.4", "2.4 · OpenSharing / Clean Rooms"],
+              ["2.5", "2.5 · Federation"]
+            ]
+          },
+          {
+            title: "D3 · Manipulation (12%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Parse JSON lồng, dedupe và tách bản ghi lỗi.",
+            lessons: [
+              ["3.1", "3.1 · Windows / joins / aggregations"],
+              ["3.2", "3.2 · VARIANT"],
+              ["3.3", "3.3 · ai_query"],
+              ["3.4", "3.4 · Expectations"]
+            ]
+          },
+          {
+            title: "D4 · Monitoring (10%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Truy vấn event logs hoặc dữ liệu log giả lập và thiết kế cảnh báo.",
+            lessons: [
+              ["4.1", "4.1 · System tables"],
+              ["4.2", "4.2 · REST / CLI / SDK"],
+              ["4.3", "4.3 · Event logs"],
+              ["4.4", "4.4 · Alerts"],
+              ["4.5", "4.5 · Job runs"]
+            ]
+          },
+          {
+            title: "D5 · Cost & performance (15%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Đọc kế hoạch thực thi; đề xuất tối ưu có lý do.",
+            lessons: [
+              ["5.1", "5.1 · Predictive Optimization"],
+              ["5.2", "5.2 · Deletion vectors / auto clustering"],
+              ["5.3", "5.3 · Disk cache"],
+              ["5.4", "5.4 · Change Data Feed"],
+              ["5.5", "5.5 · Query profile"],
+              ["5.6", "5.6 · Clustering vs partition / ZORDER"]
+            ]
+          },
+          {
+            title: "D6 · Security & compliance (8%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế chính sách PII và quy trình xóa dữ liệu an toàn.",
+            lessons: [
+              ["6.1", "6.1 · Least privilege"],
+              ["6.2", "6.2 · ABAC tags"],
+              ["6.3", "6.3 · Masking techniques"],
+              ["6.4", "6.4 · PII classification"],
+              ["6.5", "6.5 · Retention / erasure"]
+            ]
+          },
+          {
+            title: "D7 · Governance (5%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Lập ma trận quyền catalog/schema/table.",
+            lessons: [
+              ["7.1", "7.1 · Metadata tags"],
+              ["7.2", "7.2 · Privilege inheritance"]
+            ]
+          },
+          {
+            title: "D8 · Debug & deploy (10%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Mô phỏng job lỗi, repair và triển khai dev/prod.",
+            lessons: [
+              ["8.1", "8.1 · Spark UI / logs"],
+              ["8.2", "8.2 · Repair runs"],
+              ["8.3", "8.3 · Bundle targets"],
+              ["8.4", "8.4 · Git CI/CD"]
+            ]
+          },
+          {
+            title: "D9 · Data modeling (5%)",
+            link: URLS.deLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Chọn grain, clustering và metric views cho data mart.",
+            lessons: [
+              ["9.1", "9.1 · Delta / Iceberg layouts"],
+              ["9.2", "9.2 · Star schema / metric views"]
+            ]
+          }
+        ],
+        dp: [
+          {
+            title: "M1 · Fabric foundations & lakehouse",
+            link: URLS.dpM1,
+            linkText: "Mở Learning Path / Study Guide",
+            lab: "Tạo lakehouse, notebook và bảng Delta; mô phỏng nếu chưa có capacity.",
+            lessons: [
+              ["1.1", "M1.1 · Fabric workspace / OneLake"],
+              ["1.2", "M1.2 · Lakehouse and shortcuts"],
+              ["1.3", "M1.3 · Spark notebooks"],
+              ["1.4", "M1.4 · Delta tables"],
+              ["1.5", "M1.5 · Medallion design"]
+            ]
+          },
+          {
+            title: "M2 · Ingestion & orchestration",
+            link: URLS.dpM2,
+            linkText: "Mở Learning Path / Study Guide",
+            lab: "Lập pipeline có watermark, chạy lại không tạo trùng.",
+            lessons: [
+              ["2.1", "M2.1 · Dataflows Gen2"],
+              ["2.2", "M2.2 · Pipelines and parameters"],
+              ["2.3", "M2.3 · Full / incremental load"],
+              ["2.4", "M2.4 · Mirroring / shortcuts / late data"]
+            ]
+          },
+          {
+            title: "M3 · Warehouse",
+            link: URLS.dpM3,
+            linkText: "Mở Learning Path / Study Guide",
+            lab: "Tạo fact/dimension và kiểm tra quyền đọc.",
+            lessons: [
+              ["3.1", "M3.1 · Warehouse and T-SQL"],
+              ["3.2", "M3.2 · Dimensional loading"],
+              ["3.3", "M3.3 · Warehouse query / monitor / secure"]
+            ]
+          },
+          {
+            title: "M4 · Real-Time Intelligence",
+            link: URLS.dpM4,
+            linkText: "Mở Learning Path / Study Guide",
+            lab: "Mô phỏng eventstream, viết KQL window và aggregation.",
+            lessons: [
+              ["4.1", "M4.1 · Eventstream"],
+              ["4.2", "M4.2 · Eventhouse / KQL"],
+              ["4.3", "M4.3 · Windowing / Spark streaming"],
+              ["4.4", "M4.4 · RTI shortcuts and acceleration"]
+            ]
+          },
+          {
+            title: "M5 · Management & operations",
+            link: URLS.dpGuide,
+            linkText: "Mở Learning Path / Study Guide",
+            lab: "Lập ma trận quyền, deploy dev/test, phân tích lỗi và tối ưu query.",
+            lessons: [
+              ["5.1", "M5.1 · Workspace / domain / Spark / Airflow settings"],
+              ["5.2", "M5.2 · Git / database projects / deployment"],
+              ["5.3", "M5.3 · OneLake security / masking / labels / audit"],
+              ["5.4", "M5.4 · Monitor items / alerts"],
+              ["5.5", "M5.5 · Troubleshoot and optimize all workloads"]
+            ]
+          }
+        ],
+        cf: [
+          {
+            title: "D1 · Agents & workflows (17%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết flow agent có điều kiện dừng và hook kiểm tra.",
+            lessons: [
+              ["1.1", "1.1 · Architecture and runtime"],
+              ["1.2", "1.2 · SDK loops and hooks"],
+              ["1.3", "1.3 · Trace diagnosis"]
+            ]
+          },
+          {
+            title: "D2 · API integration (20%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Mô phỏng API call, streaming, lỗi 429/5xx và retry.",
+            lessons: [
+              ["2.1", "2.1 · Messages API"],
+              ["2.2", "2.2 · App boundaries and sessions"],
+              ["2.3", "2.3 · Configuration / SDLC"],
+              ["2.4", "2.4 · Integration resilience"]
+            ]
+          },
+          {
+            title: "D3 · Claude Code (8%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Tạo CLAUDE.md và skill review SQL.",
+            lessons: [
+              ["3.1", "3.1 · Instruction hierarchy / permissions"],
+              ["3.2", "3.2 · Extensions and skills"]
+            ]
+          },
+          {
+            title: "D4 · Eval & debugging (10%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết 10 test cases, ghi lỗi theo nhóm.",
+            lessons: [
+              ["4.1", "4.1 · Test set and judges"],
+              ["4.2", "4.2 · Failure diagnosis"]
+            ]
+          },
+          {
+            title: "D5 · Model & cost (12%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "So sánh chi phí, chất lượng và latency của các phương án.",
+            lessons: [
+              ["5.1", "5.1 · Generation settings"],
+              ["5.2", "5.2 · Model tier choice"],
+              ["5.3", "5.3 · Cost drivers"]
+            ]
+          },
+          {
+            title: "D6 · Prompt & context (15%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Tạo JSON schema, kiểm tra thiếu trường và nguồn.",
+            lessons: [
+              ["6.1", "6.1 · Context drift"],
+              ["6.2", "6.2 · Prompt regression"],
+              ["6.3", "6.3 · Structured output"],
+              ["6.4", "6.4 · Grounding / citations"]
+            ]
+          },
+          {
+            title: "D7 · Security (8%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Mô phỏng input không tin cậy và khóa tool theo quyền.",
+            lessons: [
+              ["7.1", "7.1 · Injection defenses"],
+              ["7.2", "7.2 · Hooks / sandbox"],
+              ["7.3", "7.3 · Credential handling"]
+            ]
+          },
+          {
+            title: "D8 · Tools & MCP (10%)",
+            link: URLS.cfLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết tool contract tra cứu metadata pipeline.",
+            lessons: [
+              ["8.1", "8.1 · Tool contracts"],
+              ["8.2", "8.2 · MCP primitives"],
+              ["8.3", "8.3 · Built-in / custom / skill / MCP"]
+            ]
+          }
+        ],
+        ch: [
+          {
+            title: "M1 · Architecture & CLI (clickhouse-client)",
+            link: URLS.chLearn,
+            linkText: "Mở ClickHouse Academy",
+            lab: "Chạy clickhouse-client kết nối cluster, thực thi file SQL, xuất FORMAT JSONEachRow/CSV và truy vấn system.parts, system.query_log.",
+            lessons: [
+              ["1.1", "1.1 · Columnar storage & ClickHouse architecture"],
+              ["1.2", "1.2 · clickhouse-client workflows & output formats"],
+              ["1.3", "1.3 · System tables (parts, query_log, mutations, tables)"]
+            ]
+          },
+          {
+            title: "M2 · Modeling Data & MergeTree",
+            link: URLS.chMergeTree,
+            linkText: "Mở MergeTree Docs",
+            lab: "Thiết kế bảng MergeTree, SummingMergeTree và AggregatingMergeTree; chọn LowCardinality, DateTime64, ORDER BY và PARTITION BY tối ưu.",
+            lessons: [
+              ["2.1", "2.1 · Optimal data types (LowCardinality, DateTime64, Array/Map)"],
+              ["2.2", "2.2 · MergeTree engine, primary key & sorting key (ORDER BY)"],
+              ["2.3", "2.3 · Partitioning strategies (PARTITION BY) & TTL"],
+              ["2.4", "2.4 · SummingMergeTree & AggregatingMergeTree"]
+            ]
+          },
+          {
+            title: "M3 · Inserting Data & Dictionaries",
+            link: URLS.chFormats,
+            linkText: "Mở Formats Docs",
+            lab: "Nạp dữ liệu CSV/Parquet/JSONEachRow từ file cục bộ & s3()/url(), biến đổi nhẹ khi INSERT SELECT, và tạo Dictionary tra cứu nhanh.",
+            lessons: [
+              ["3.1", "3.1 · Bulk inserts & batch sizing best practices"],
+              ["3.2", "3.2 · Table functions: file(), s3(), url() & formats"],
+              ["3.3", "3.3 · Inline transforms with INSERT INTO ... SELECT"],
+              ["3.4", "3.4 · Dictionaries: defining, reloading & dictGet()"]
+            ]
+          },
+          {
+            title: "M4 · Analyzing Data with ClickHouse SQL",
+            link: URLS.chDocs,
+            linkText: "Mở ClickHouse Docs",
+            lab: "Viết truy vấn phân tích cột dùng arrayMap/arrayJoin, aggregate combinators (-If/-State/-Merge), WITH FILL, window functions và ASOF JOIN.",
+            lessons: [
+              ["4.1", "4.1 · Columnar SQL & aggregate combinators (-If, -State, -Merge)"],
+              ["4.2", "4.2 · Array, string & date/time functions (arrayJoin, arrayMap)"],
+              ["4.3", "4.3 · Window functions, ORDER BY ... WITH FILL & LIMIT BY"],
+              ["4.4", "4.4 · JOIN strategies, dictGet & ASOF JOIN"]
+            ]
+          },
+          {
+            title: "M5 · Optimizing Query Performance",
+            link: URLS.chExplain,
+            linkText: "Mở EXPLAIN Docs",
+            lab: "Đọc EXPLAIN plan/indexes trên truy vấn chậm; tăng tốc bằng Materialized View, Projection và Data Skipping Index (minmax/set/bloom_filter).",
+            lessons: [
+              ["5.1", "5.1 · EXPLAIN ast / syntax / plan / indexes"],
+              ["5.2", "5.2 · Incremental Materialized Views (pre-aggregation)"],
+              ["5.3", "5.3 · Projections (add, materialize & verify in EXPLAIN)"],
+              ["5.4", "5.4 · Data Skipping Indexes (minmax, set, bloom_filter)"]
+            ]
+          },
+          {
+            title: "M6 · Deduplication & Mutations",
+            link: URLS.chReplacing,
+            linkText: "Mở ReplacingMergeTree Docs",
+            lab: "Xử lý bản ghi trùng bằng ReplacingMergeTree(ver) + FINAL vs argMax; thực hiện UPDATE/DELETE, theo dõi system.mutations và DROP PARTITION.",
+            lessons: [
+              ["6.1", "6.1 · ReplacingMergeTree, version column & background merges"],
+              ["6.2", "6.2 · Query-time deduplication: FINAL vs argMax / GROUP BY"],
+              ["6.3", "6.3 · Lightweight deletes, ALTER UPDATE/DELETE mutations & DROP PARTITION"]
+            ]
+          }
+        ],
+        cp: [
+          {
+            title: "D1 · Agent architecture (17%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Vẽ agent workflow có checkpoint, approval và resume.",
+            lessons: [
+              ["1.1", "1.1 · Supervisor / subagent"],
+              ["1.2", "1.2 · Durable sessions"],
+              ["1.3", "1.3 · Architecture trade-offs"],
+              ["1.4", "1.4 · Context policies"]
+            ]
+          },
+          {
+            title: "D2 · Production integration (20%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế retry, backpressure, versioning và grounding.",
+            lessons: [
+              ["2.1", "2.1 · API resilience"],
+              ["2.2", "2.2 · Throughput / limits"],
+              ["2.3", "2.3 · Remote MCP"],
+              ["2.4", "2.4 · Retrieval at scale"]
+            ]
+          },
+          {
+            title: "D3 · Observability (12%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế trace ID, p95 latency, error rate và alert.",
+            lessons: [
+              ["3.1", "3.1 · Telemetry"],
+              ["3.2", "3.2 · SLI / alerting"],
+              ["3.3", "3.3 · Trace sampling"]
+            ]
+          },
+          {
+            title: "D4 · Incident response (10%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Viết runbook cho lỗi tool và rollback.",
+            lessons: [
+              ["4.1", "4.1 · Complex diagnosis"],
+              ["4.2", "4.2 · Incident mitigation / learning"]
+            ]
+          },
+          {
+            title: "D5 · Evaluation (12%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Tạo golden set và release gate; kiểm tra bias.",
+            lessons: [
+              ["5.1", "5.1 · Offline evaluation"],
+              ["5.2", "5.2 · Judge calibration"],
+              ["5.3", "5.3 · Online quality"]
+            ]
+          },
+          {
+            title: "D6 · Cost & latency (8%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Tính ngân sách giả lập và so sánh latency.",
+            lessons: [
+              ["6.1", "6.1 · Tenant budgets / routing"],
+              ["6.2", "6.2 · TTFT and parallel tools"]
+            ]
+          },
+          {
+            title: "D7 · Guardrails (11%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Threat model agent có quyền ghi và xác định điểm human approval.",
+            lessons: [
+              ["7.1", "7.1 · Approval / sandbox"],
+              ["7.2", "7.2 · Threat tests"],
+              ["7.3", "7.3 · Identity / secrets / audit"]
+            ]
+          },
+          {
+            title: "D8 · Agent fleet (10%)",
+            link: URLS.cpLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế CI với agent song song, merge gate và audit.",
+            lessons: [
+              ["8.1", "8.1 · Worktree isolation"],
+              ["8.2", "8.2 · AI review gates"],
+              ["8.3", "8.3 · Unattended triggers"],
+              ["8.4", "8.4 · Org settings"]
+            ]
+          }
+        ],
+        af: [
+          {
+            title: "D1 · Agentic architecture (27%)",
+            link: URLS.afLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Thiết kế agent incident có handoff và điều kiện dừng.",
+            lessons: [
+              ["1.1", "1.1 · Agent loop"],
+              ["1.2", "1.2 · Coordinator / subagent"],
+              ["1.3", "1.3 · Agent invocation"],
+              ["1.4", "1.4 · Workflow gates"],
+              ["1.5", "1.5 · SDK hooks"],
+              ["1.6", "1.6 · Task decomposition"],
+              ["1.7", "1.7 · Session resume / fork"]
+            ]
+          },
+          {
+            title: "D2 · Tools & MCP (18%)",
+            link: URLS.afLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Mô phỏng timeout, permission denied và tool routing.",
+            lessons: [
+              ["2.1", "2.1 · Tool descriptions"],
+              ["2.2", "2.2 · Structured errors"],
+              ["2.3", "2.3 · Tool scoping"],
+              ["2.4", "2.4 · MCP integration"],
+              ["2.5", "2.5 · Built-in tools"]
+            ]
+          },
+          {
+            title: "D3 · Claude Code (20%)",
+            link: URLS.afLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Cấu hình repo SQL/Python và review tự động.",
+            lessons: [
+              ["3.1", "3.1 · CLAUDE.md"],
+              ["3.2", "3.2 · Skills"],
+              ["3.3", "3.3 · Path rules"],
+              ["3.4", "3.4 · Plan mode"],
+              ["3.5", "3.5 · Iterative refinement"],
+              ["3.6", "3.6 · Headless CI"]
+            ]
+          },
+          {
+            title: "D4 · Prompts & structured output (20%)",
+            link: URLS.afLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Extract JSON, validate và xử lý lỗi có giới hạn.",
+            lessons: [
+              ["4.1", "4.1 · Explicit criteria"],
+              ["4.2", "4.2 · Few-shot"],
+              ["4.3", "4.3 · JSON schema"],
+              ["4.4", "4.4 · Validation / retry"],
+              ["4.5", "4.5 · Batch API"],
+              ["4.6", "4.6 · Independent review"]
+            ]
+          },
+          {
+            title: "D5 · Context & reliability (15%)",
+            link: URLS.afLearn,
+            linkText: "Mở mục lục bài học",
+            lab: "Giữ nguồn, ID và dữ kiện khi tóm tắt; chuyển cấp khi thiếu bằng chứng.",
+            lessons: [
+              ["5.1", "5.1 · Critical facts"],
+              ["5.2", "5.2 · Escalation"],
+              ["5.3", "5.3 · Error propagation"],
+              ["5.4", "5.4 · Codebase context"],
+              ["5.5", "5.5 · Human review"],
+              ["5.6", "5.6 · Provenance"]
+            ]
+          }
+        ]
+      };
+
+      const DAILY_PLAN = [
+        // December 2026
+        {
+          date: "2026-12-29",
+          note: "Bắt đầu hành trình mới từ 29/12: ôn song song Databricks DE Pro (thi 20/01) và Microsoft DP-700 (thi 17/01).",
+          tasks: [
+            { id: "2026-12-29_de_0", exam: "de", hours: 2.0, text: "1.1 Bundle project layout; 1.2 Library dependencies; 1.3 UDF choice; 1.4 Auto Loader pipelines", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2026-12-29_dp_1", exam: "dp", hours: 1.0, text: "M1.1 Fabric workspace / OneLake", url: URLS.dpM1, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2026-12-30",
+          tasks: [
+            { id: "2026-12-30_de_0", exam: "de", hours: 2.0, text: "1.5 Lakeflow Jobs UI/API/CLI; 1.6 Streaming table / MV; 1.7 AUTO CDC SCD1/2; 1.8 Streaming vs declarative", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2026-12-30_dp_1", exam: "dp", hours: 1.0, text: "M1.2 Lakehouse and shortcuts", url: URLS.dpM1, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2026-12-31",
+          tasks: [
+            { id: "2026-12-31_de_0", exam: "de", hours: 2.0, text: "1.9 If/Else and For Each; 1.10 Serverless settings; 1.11 PySpark tests; 1.12 Watermarks / checkpoints / foreachBatch", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2026-12-31_dp_1", exam: "dp", hours: 1.0, text: "M1.3 Spark notebooks", url: URLS.dpM1, tip: STUDY_TIP }
+          ]
+        },
+
+        // January 2027 — Rest block
+        { date: "2027-01-01", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
+        { date: "2027-01-02", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
+        { date: "2027-01-03", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
+        { date: "2027-01-04", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
+
+        // January 2027 — Parallel DE Pro + DP-700
+        {
+          date: "2027-01-05",
+          tasks: [
+            { id: "2027-01-05_de_0", exam: "de", hours: 1.75, text: "2.1 File and message formats; 2.2 CDC into Delta / Iceberg; 2.3 Lakeflow Connect relational CDC", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-05_dp_1", exam: "dp", hours: 1.25, text: "M1.4 Delta tables; M1.5 Medallion design", url: URLS.dpM1, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-06",
+          tasks: [
+            { id: "2027-01-06_de_0", exam: "de", hours: 1.75, text: "2.4 OpenSharing / Clean Rooms; 2.5 Federation; 3.1 Windows / joins / aggregations", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-06_dp_1", exam: "dp", hours: 1.25, text: "M2.1 Dataflows Gen2; M2.2 Pipelines and parameters", url: URLS.dpM2, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-07",
+          tasks: [
+            { id: "2027-01-07_de_0", exam: "de", hours: 1.75, text: "3.2 VARIANT; 3.3 ai_query; 3.4 Expectations", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-07_dp_1", exam: "dp", hours: 1.25, text: "M2.3 Full / incremental load; M2.4 Mirroring / shortcuts / late data", url: URLS.dpM2, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-08",
+          tasks: [
+            { id: "2027-01-08_de_0", exam: "de", hours: 1.75, text: "4.1 System tables; 4.2 REST / CLI / SDK; 4.3 Event logs; 4.4 Alerts; 4.5 Job runs", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-08_dp_1", exam: "dp", hours: 1.25, text: "M3.1 Warehouse and T-SQL; M3.2 Dimensional loading", url: URLS.dpM3, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-09",
+          tasks: [
+            { id: "2027-01-09_de_0", exam: "de", hours: 3.0, text: "5.1 Predictive Optimization; 5.2 Deletion vectors / auto clustering; 5.3 Disk cache; 5.4 Change Data Feed; 5.5 Query profile; 5.6 Clustering vs partition / ZORDER", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-09_dp_1", exam: "dp", hours: 2.0, text: "M3.3 Warehouse query / monitor / secure; M4.1 Eventstream; M4.2 Eventhouse / KQL", url: URLS.dpM4, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-10",
+          tasks: [
+            { id: "2027-01-10_de_0", exam: "de", hours: 3.0, text: "6.1 Least privilege; 6.2 ABAC tags; 6.3 Masking techniques; 6.4 PII classification; 6.5 Retention / erasure; 7.1 Metadata tags; 7.2 Privilege inheritance", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-10_dp_1", exam: "dp", hours: 2.0, text: "M4.3 Windowing / Spark streaming; M4.4 RTI shortcuts and acceleration; M5.1 Workspace / domain / Spark / Airflow settings", url: URLS.dpM4, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-11",
+          tasks: [
+            { id: "2027-01-11_de_0", exam: "de", hours: 1.75, text: "8.1 Spark UI / logs; 8.2 Repair runs; 8.3 Bundle targets; 8.4 Git CI/CD", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-11_dp_1", exam: "dp", hours: 1.25, text: "M5.2 Git / database projects / deployment; M5.3 OneLake security / masking / labels / audit", url: URLS.dpGuide, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-12",
+          tasks: [
+            { id: "2027-01-12_de_0", exam: "de", hours: 1.75, text: "9.1 Delta / Iceberg layouts; 9.2 Star schema / metric views & Review D1–D5 (active recall, câu sai)", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-12_dp_1", exam: "dp", hours: 1.25, text: "M5.4 Monitor items / alerts; M5.5 Troubleshoot and optimize all workloads", url: URLS.dpGuide, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-13",
+          note: "Ngày thi DE Pro cũ — đã dời sang 20/01. Dùng ngày này làm Mock #1 để đo điểm yếu sớm.",
+          tasks: [
+            { id: "2027-01-13_de_0", exam: "de", hours: 3.0, text: "Mock #1 / Quiz tổng hợp D1–D9 có bấm giờ; ghi chú nguyên nhân từng câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
+          ]
+        },
+        {
+          date: "2027-01-14",
+          tasks: [
+            { id: "2027-01-14_dp_0", exam: "dp", hours: 3.0, text: "Review M1–M5 active recall, đối chiếu Study Guide DP-700 và làm quiz theo nhóm yếu", url: URLS.dpGuide, tip: MOCK_TIP }
+          ]
+        },
+        {
+          date: "2027-01-15",
+          note: "Làm Practice Assessment DP-700 có bấm giờ và đánh dấu câu cần xem lại ngày mai.",
+          tasks: [
+            { id: "2027-01-15_dp_0", exam: "dp", hours: 3.0, text: "Mock / Practice Assessment DP-700 có bấm giờ; phân tích câu sai", url: URLS.dpMock, tip: MOCK_TIP }
+          ]
+        },
+        {
+          date: "2027-01-16",
+          note: "Ôn câu sai từ Practice Assessment DP-700 và giữ phản xạ DE Pro nhẹ nhàng trước khi ngủ sớm.",
+          tasks: [
+            { id: "2027-01-16_dp_0", exam: "dp", hours: 2.5, text: "Ôn câu sai Practice Assessment & Study Guide DP-700; rà lại KQL, OneLake security và Git CI/CD", url: URLS.dpMock, tip: MOCK_TIP },
+            { id: "2027-01-16_de_1", exam: "de", hours: 1.0, text: "Ôn nhanh flashcards D1 (Python/SQL engineering) & D5 (Cost & performance)", url: URLS.deQuiz, tip: "Chỉ rà điểm mấu chốt ~1h để giữ nhịp, không học nặng sát ngày thi DP-700." }
+          ]
+        },
+        { date: "2027-01-17", examDay: "dp", tasks: [] },
+        {
+          date: "2027-01-18",
+          note: "Nước rút DE Pro: 1 đề full có bấm giờ và vá lỗ hổng từ Mock #1.",
+          tasks: [
+            { id: "2027-01-18_de_0", exam: "de", hours: 3.0, text: "Mock #2 DE Pro có bấm giờ & phân tích câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
+          ]
+        },
+        {
+          date: "2027-01-19",
+          tasks: [
+            { id: "2027-01-19_de_0", exam: "de", hours: 2.0, text: "Ôn nhẹ trước ngày thi DE Pro & kiểm tra email xác nhận, giấy tờ và đường đến điểm thi", url: URLS.deQuiz, tip: "Xem lại câu sai và các dấu hiệu chọn giải pháp đúng (CDC, Liquid Clustering, ABAC, Bundles). Nghỉ sớm." }
+          ]
+        },
+        { date: "2027-01-20", examDay: "de", tasks: [] },
+
+        // January 2027 — Claude Developer Foundations
+        {
+          date: "2027-01-21",
+          tasks: [
+            { id: "2027-01-21_cf_0", exam: "cf", hours: 3.0, text: "1.1 Architecture and runtime; 1.2 SDK loops and hooks; 1.3 Trace diagnosis; 2.1 Messages API", url: URLS.cfLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-22",
+          tasks: [
+            { id: "2027-01-22_cf_0", exam: "cf", hours: 3.0, text: "2.2 App boundaries and sessions; 2.3 Configuration / SDLC; 2.4 Integration resilience; 3.1 Instruction hierarchy / permissions", url: URLS.cfLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-23",
+          tasks: [
+            { id: "2027-01-23_cf_0", exam: "cf", hours: 5.0, text: "3.2 Extensions and skills; 4.1 Test set and judges; 4.2 Failure diagnosis; 5.1 Generation settings; 5.2 Model tier choice; 5.3 Cost drivers", url: URLS.cfLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-24",
+          tasks: [
+            { id: "2027-01-24_cf_0", exam: "cf", hours: 5.0, text: "6.1 Context drift; 6.2 Prompt regression; 6.3 Structured output; 6.4 Grounding / citations; 7.1 Injection defenses", url: URLS.cfLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-25",
+          tasks: [
+            { id: "2027-01-25_cf_0", exam: "cf", hours: 3.0, text: "7.2 Hooks / sandbox; 7.3 Credential handling; 8.1 Tool contracts; 8.2 MCP primitives; 8.3 Built-in / custom / skill / MCP", url: URLS.cfLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-26",
+          tasks: [
+            { id: "2027-01-26_cf_0", exam: "cf", hours: 3.0, text: "Mock / Practice Assessment Claude F có bấm giờ & ôn câu sai", url: URLS.cfQuiz, tip: MOCK_TIP }
+          ]
+        },
+        { date: "2027-01-27", examDay: "cf", tasks: [] },
+
+        // January–February 2027 — ClickHouse Certified Developer Sprint (22h)
+        {
+          date: "2027-01-28",
+          note: "Bắt đầu sprint 6 ngày (22h) cho ClickHouse Certified Developer. Thi 100% thực hành trên terminal clickhouse-client.",
+          tasks: [
+            { id: "2027-01-28_ch_0", exam: "ch", hours: 3.0, text: "1.1 Columnar storage & ClickHouse architecture; 1.2 clickhouse-client workflows & output formats; 1.3 System tables (parts, query_log, mutations, tables)", url: URLS.chLearn, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-01-29",
+          tasks: [
+            { id: "2027-01-29_ch_0", exam: "ch", hours: 3.0, text: "2.1 Optimal data types (LowCardinality, DateTime64, Array/Map); 2.2 MergeTree engine, primary key & sorting key (ORDER BY); 2.3 Partitioning strategies (PARTITION BY) & TTL; 2.4 SummingMergeTree & AggregatingMergeTree", url: URLS.chMergeTree, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-01-30",
+          tasks: [
+            { id: "2027-01-30_ch_0", exam: "ch", hours: 2.5, text: "3.1 Bulk inserts & batch sizing; 3.2 Table functions: file(), s3(), url() & formats; 3.3 Inline transforms with INSERT INTO ... SELECT; 3.4 Dictionaries: defining, reloading & dictGet()", url: URLS.chFormats, tip: CH_LAB_TIP },
+            { id: "2027-01-30_ch_1", exam: "ch", hours: 2.5, text: "4.1 Columnar SQL & aggregate combinators (-If, -State, -Merge); 4.2 Array, string & date/time functions; 4.3 Window functions, WITH FILL & LIMIT BY; 4.4 JOIN strategies, dictGet & ASOF JOIN", url: URLS.chDocs, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-01-31",
+          tasks: [
+            { id: "2027-01-31_ch_0", exam: "ch", hours: 3.0, text: "5.1 EXPLAIN ast / syntax / plan / indexes; 5.2 Incremental Materialized Views; 5.3 Projections (add, materialize & verify); 5.4 Data Skipping Indexes (minmax, set, bloom_filter)", url: URLS.chExplain, tip: CH_LAB_TIP },
+            { id: "2027-01-31_ch_1", exam: "ch", hours: 2.0, text: "6.1 ReplacingMergeTree, version column & background merges; 6.2 Query-time deduplication: FINAL vs argMax / GROUP BY; 6.3 Lightweight deletes, ALTER UPDATE/DELETE mutations & DROP PARTITION", url: URLS.chReplacing, tip: CH_LAB_TIP }
+          ]
+        },
+        {
+          date: "2027-02-01",
+          tasks: [
+            { id: "2027-02-01_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #1 có bấm giờ (2h, tự dựng 10–12 bài lab end-to-end) + rà lỗi & tối ưu lại bằng EXPLAIN (1h)", url: URLS.chCert, tip: "Chỉ mở ClickHouse Docs chính thức khi bí cú pháp, mô phỏng đúng áp lực phòng thi 2 giờ." }
+          ]
+        },
+        {
+          date: "2027-02-02",
+          tasks: [
+            { id: "2027-02-02_ch_0", exam: "ch", hours: 3.0, text: "Lab Mock #2 ngắn (1.5h) + Bookmark Docs trọng tâm & kiểm tra môi trường thi online (1.5h)", url: URLS.chDocs, tip: "Bookmark sẵn MergeTree, Formats, Array/Aggregate functions, EXPLAIN, Projections, Dictionaries; kiểm tra mạng, webcam và trình duyệt thi online." }
+          ]
+        },
+        { date: "2027-02-03", examDay: "ch", tasks: [] },
+
+        // February 2027 — Tết rest block
+        { date: "2027-02-04", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-05", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-06", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-07", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-08", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-09", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+        { date: "2027-02-10", rest: "Nghỉ Tết Nguyên đán dự kiến", tasks: [] },
+
+        // February 2027 — Claude Developer Professional (9 uninterrupted days, 31h)
+        {
+          date: "2027-02-11",
+          note: "Sau Tết quay lại trọn vẹn 9 ngày liên tục (31h) cho Claude Developer Professional.",
+          tasks: [
+            { id: "2027-02-11_cp_0", exam: "cp", hours: 3.0, text: "1.1 Supervisor / subagent; 1.2 Durable sessions; 1.3 Architecture trade-offs", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-12",
+          tasks: [
+            { id: "2027-02-12_cp_0", exam: "cp", hours: 3.0, text: "1.4 Context policies; 2.1 API resilience; 2.2 Throughput / limits", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-13",
+          tasks: [
+            { id: "2027-02-13_cp_0", exam: "cp", hours: 5.0, text: "2.3 Remote MCP; 2.4 Retrieval at scale; 3.1 Telemetry; 3.2 SLI / alerting; 3.3 Trace sampling", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-14",
+          tasks: [
+            { id: "2027-02-14_cp_0", exam: "cp", hours: 5.0, text: "4.1 Complex diagnosis; 4.2 Incident mitigation / learning; 5.1 Offline evaluation; 5.2 Judge calibration; 5.3 Online quality", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-15",
+          tasks: [
+            { id: "2027-02-15_cp_0", exam: "cp", hours: 3.0, text: "6.1 Tenant budgets / routing; 6.2 TTFT and parallel tools; 7.1 Approval / sandbox", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-16",
+          tasks: [
+            { id: "2027-02-16_cp_0", exam: "cp", hours: 3.0, text: "7.2 Threat tests; 7.3 Identity / secrets / audit; 8.1 Worktree isolation", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-17",
+          tasks: [
+            { id: "2027-02-17_cp_0", exam: "cp", hours: 3.0, text: "8.2 AI review gates; 8.3 Unattended triggers; 8.4 Org settings", url: URLS.cpLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-18",
+          tasks: [
+            { id: "2027-02-18_cp_0", exam: "cp", hours: 3.0, text: "Mock #1 Claude Dev Pro có bấm giờ & phân tích câu sai", url: URLS.cpQuiz, tip: MOCK_TIP }
+          ]
+        },
+        {
+          date: "2027-02-19",
+          tasks: [
+            { id: "2027-02-19_cp_0", exam: "cp", hours: 3.0, text: "Mock #2 / Active recall các domain trọng số cao (D1, D2, D3, D5, D7)", url: URLS.cpQuiz, tip: MOCK_TIP }
+          ]
+        },
+        { date: "2027-02-20", examDay: "cp", tasks: [] },
+
+        // February 2027 — Claude Architect Foundations (CCAR-F)
+        {
+          date: "2027-02-21",
+          tasks: [
+            { id: "2027-02-21_af_0", exam: "af", hours: 2.5, text: "1.1 Agent loop; 1.2 Coordinator / subagent; 1.3 Agent invocation; 1.4 Workflow gates", url: URLS.afLearn, tip: STUDY_TIP },
+            { id: "2027-02-21_af_1", exam: "af", hours: 2.5, text: "1.5 SDK hooks; 1.6 Task decomposition; 1.7 Session resume / fork", url: URLS.afLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-22",
+          tasks: [
+            { id: "2027-02-22_af_0", exam: "af", hours: 3.0, text: "2.1 Tool descriptions; 2.2 Structured errors; 2.3 Tool scoping; 2.4 MCP integration; 2.5 Built-in tools", url: URLS.afLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-23",
+          tasks: [
+            { id: "2027-02-23_af_0", exam: "af", hours: 3.0, text: "3.1 CLAUDE.md; 3.2 Skills; 3.3 Path rules; 3.4 Plan mode; 3.5 Iterative refinement; 3.6 Headless CI", url: URLS.afLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-24",
+          tasks: [
+            { id: "2027-02-24_af_0", exam: "af", hours: 3.0, text: "4.1 Explicit criteria; 4.2 Few-shot; 4.3 JSON schema; 4.4 Validation / retry; 4.5 Batch API; 4.6 Independent review", url: URLS.afLearn, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-02-25",
+          tasks: [
+            { id: "2027-02-25_af_0", exam: "af", hours: 2.25, text: "5.1 Critical facts; 5.2 Escalation; 5.3 Error propagation; 5.4 Codebase context; 5.5 Human review; 5.6 Provenance", url: URLS.afLearn, tip: STUDY_TIP },
+            { id: "2027-02-25_af_1", exam: "af", hours: 0.75, text: "Review active recall, câu sai và 10–15 câu theo điểm yếu trước kỳ thi CCAR-F", url: URLS.afQuiz, tip: MOCK_TIP }
+          ]
+        },
+        { date: "2027-02-26", examDay: "af", tasks: [] }
+      ];
+
+      const DAY_MAP = Object.fromEntries(DAILY_PLAN.map(d => [d.date, d]));
+      const ALL_TASKS = DAILY_PLAN.flatMap(d => d.tasks.map(t => ({ ...t, date: d.date })));
+
+      // Date helpers (local timezone safe — never parse YYYY-MM-DD as UTC)
+      function parseLocalDate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDM(iso) {
+        const [, m, d] = iso.split("-");
+        return `${d}/${m}`;
+      }
+
+      function getLocalTodayISO() {
+        return formatISO(new Date());
+      }
+
+      function diffDays(fromISO, toISO) {
+        const a = parseLocalDate(fromISO);
+        const b = parseLocalDate(toISO);
+        return Math.round((b - a) / 86400000);
+      }
+
+      function isWeekend(iso) {
+        const day = parseLocalDate(iso).getDay();
+        return day === 0 || day === 6;
+      }
+
+      function formatHours(val) {
+        const rounded = Math.round(val * 100) / 100;
+        if (Math.abs(rounded - Math.round(rounded)) < 0.005) return String(Math.round(rounded));
+        if (Math.abs(rounded * 10 - Math.round(rounded * 10)) < 0.005) return rounded.toFixed(1);
+        return rounded.toFixed(2);
+      }
+
+      function formatStatHours(val) {
+        const rounded = Math.round(val * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // State management
+      function createDefaultState() {
+        return {
+          wd: DEFAULT_WD,
+          we: DEFAULT_WE,
+          done: {},
+          results: {},
+          lessonDone: {},
+          notes: {},
+          version: 6,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function sanitizeState(raw) {
+        const base = createDefaultState();
+        if (!raw || typeof raw !== "object") return base;
+        const wd = Number(raw.wd);
+        const we = Number(raw.we);
+        base.wd = Number.isFinite(wd) && wd >= 0.5 && wd <= 8 ? wd : DEFAULT_WD;
+        base.we = Number.isFinite(we) && we >= 0.5 && we <= 12 ? we : DEFAULT_WE;
+        if (raw.done && typeof raw.done === "object") {
+          for (const [k, v] of Object.entries(raw.done)) {
+            if (v) base.done[k] = true;
+          }
+        }
+        if (raw.results && typeof raw.results === "object") {
+          for (const [k, v] of Object.entries(raw.results)) {
+            if (EXAM_MAP[k] && (v === "pass" || v === "fail" || v === "")) {
+              if (v) base.results[k] = v;
+            }
+          }
+        }
+        if (raw.lessonDone && typeof raw.lessonDone === "object") {
+          for (const [k, v] of Object.entries(raw.lessonDone)) {
+            if (v) base.lessonDone[k] = true;
+          }
+        }
+        if (raw.notes && typeof raw.notes === "object") {
+          for (const [k, v] of Object.entries(raw.notes)) {
+            if (typeof v === "string" && v.length > 0) base.notes[k] = v.slice(0, 12000);
+          }
+        }
+        base.updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : new Date().toISOString();
+        return base;
+      }
+
+      function loadState() {
+        try {
+          const text = localStorage.getItem(STORAGE_KEY);
+          if (!text) return createDefaultState();
+          return sanitizeState(JSON.parse(text));
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let saveStatusTimer = null;
+
+      function setStatus(message, isError = false) {
+        const el = document.getElementById("syncStatus");
+        if (!el) return;
+        el.textContent = message;
+        el.style.color = isError ? "var(--danger)" : "";
+      }
+
+      function saveState(customMessage) {
+        state.version = 6;
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (customMessage) {
+            setStatus(customMessage);
+          } else {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            setStatus(`Đã lưu cục bộ lúc ${hh}:${mm} (trong trình duyệt này). Xuất JSON để sao lưu hoặc chuyển thiết bị.`);
+          }
+        } catch (e) {
+          setStatus("Không thể ghi vào localStorage (có thể trình duyệt đang chặn lưu trữ). Hãy xuất JSON để sao lưu.", true);
+        }
+      }
+
+      function getScaledHours(task, dateISO = task.date) {
+        const ratio = isWeekend(dateISO) ? state.we / DEFAULT_WE : state.wd / DEFAULT_WD;
+        return Math.round(task.hours * ratio * 100) / 100;
+      }
+
+      // Theme toggle (two-state system-aware per modern-web-guidance)
+      const themeBtn = document.getElementById("theme");
+      const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+      const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getStoredTheme() {
+        try {
+          const v = localStorage.getItem(THEME_KEY);
+          return v === "light" || v === "dark" ? v : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getRenderedTheme() {
+        const stored = getStoredTheme();
+        if (stored) return stored;
+        return darkMedia.matches ? "dark" : "light";
+      }
+
+      function applyThemeUI() {
+        const stored = getStoredTheme();
+        if (stored) {
+          metaColorScheme.content = stored;
+          document.documentElement.dataset.theme = stored;
+        } else {
+          metaColorScheme.content = "light dark";
+          delete document.documentElement.dataset.theme;
+        }
+        const isDark = getRenderedTheme() === "dark";
+        themeBtn.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+        themeBtn.setAttribute("aria-pressed", String(isDark));
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const target = getRenderedTheme() === "dark" ? "light" : "dark";
+        const system = darkMedia.matches ? "dark" : "light";
+        try {
+          if (target === system) {
+            localStorage.removeItem(THEME_KEY);
+          } else {
+            localStorage.setItem(THEME_KEY, target);
+          }
+        } catch (e) {
+          // Still reflect visually even if storage is unavailable
+          metaColorScheme.content = target;
+          document.documentElement.dataset.theme = target;
+        }
+        applyThemeUI();
+      });
+
+      darkMedia.addEventListener("change", applyThemeUI);
+      window.addEventListener("storage", e => {
+        if (e.key === THEME_KEY) applyThemeUI();
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          syncAllUI();
+        }
+      });
+
+      // Render Exam Cards
+      function getCountdownInfo(examDate) {
+        const today = getLocalTodayISO();
+        const delta = diffDays(today, examDate);
+        if (delta < 0) return { text: "Đã qua", cls: "passed" };
+        if (delta === 0) return { text: "Hôm nay", cls: "soon" };
+        if (delta <= 7) return { text: `Còn ${delta} ngày`, cls: "soon" };
+        return { text: `Còn ${delta} ngày`, cls: "" };
+      }
+
+      function renderExams() {
+        const container = document.getElementById("exams");
+        container.innerHTML = EXAMS.map(exam => {
+          const cd = getCountdownInfo(exam.date);
+          const resultVal = state.results[exam.id] || "";
+          return `
+            <article class="exam" data-exam-card="${exam.id}" style="--color: ${exam.color}">
+              <div class="exam-head">
+                <div class="date">${exam.displayDate}</div>
+                <span class="countdown ${cd.cls}">${cd.text}</span>
+              </div>
+              <h3>${escapeHtml(exam.name)}</h3>
+              <p class="exam-meta">${escapeHtml(exam.meta || "")}</p>
+              <div class="exam-footer">
+                <div class="bar"><span data-exam-bar="${exam.id}" style="width: 0%"></span></div>
+                <small data-exam-pct="${exam.id}">0% nhiệm vụ hoàn thành</small>
+                <select aria-label="Kết quả ${escapeHtml(exam.name)}" data-result="${exam.id}">
+                  <option value="" ${resultVal === "" ? "selected" : ""}>Chưa thi</option>
+                  <option value="pass" ${resultVal === "pass" ? "selected" : ""}>Đạt</option>
+                  <option value="fail" ${resultVal === "fail" ? "selected" : ""}>Chưa đạt</option>
+                </select>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Render Calendar
+      const CALENDAR_MONTHS = [
+        { year: 2026, month: 11, label: "Tháng 12/2026" },
+        { year: 2027, month: 0, label: "Tháng 1/2027" },
+        { year: 2027, month: 1, label: "Tháng 2/2027" }
+      ];
+
+      function getDayLabel(dayObj) {
+        if (dayObj.examDay) return `Thi ${EXAM_MAP[dayObj.examDay].shortTag}`;
+        if (dayObj.rest) return "Nghỉ";
+        const tags = [];
+        for (const t of dayObj.tasks) {
+          const tag = EXAM_MAP[t.exam].shortTag;
+          if (!tags.includes(tag)) tags.push(tag);
+        }
+        return tags.join(" + ");
+      }
+
+      function renderCalendar() {
+        const container = document.getElementById("months");
+        const today = getLocalTodayISO();
+        const headerDow = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+          .map(d => `<div class="dow">${d}</div>`)
+          .join("");
+
+        container.innerHTML = CALENDAR_MONTHS.map(mInfo => {
+          const first = new Date(mInfo.year, mInfo.month, 1);
+          const daysInMonth = new Date(mInfo.year, mInfo.month + 1, 0).getDate();
+          const leadingBlanks = (first.getDay() + 6) % 7; // Monday first
+
+          let cells = "";
+          for (let i = 0; i < leadingBlanks; i++) {
+            cells += `<div aria-hidden="true"></div>`;
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = formatISO(new Date(mInfo.year, mInfo.month, d));
+            const dayObj = DAY_MAP[iso];
+            const isToday = iso === today;
+
+            if (iso === "2026-12-28") {
+              cells += `<div class="cell muted examday${isToday ? " today" : ""}" style="--exam-color: ${EXAM_MAP.da.color}" title="28/12 — Đã thi Databricks Data Analyst Associate"><strong>${d}</strong><small>Thi DA</small></div>`;
+            } else if (iso === CH_DEADLINE) {
+              cells += `<div class="cell muted deadline${isToday ? " today" : ""}" title="28/02/2027 — Hạn chót thi ClickHouse Certified Developer"><strong>${d}</strong><small>Hạn CH</small></div>`;
+            } else if (!dayObj) {
+              cells += `<div class="cell muted${isToday ? " today" : ""}"><span>${d}</span></div>`;
+            } else {
+              const classes = ["cell"];
+              let styleAttr = "";
+              if (dayObj.examDay) {
+                classes.push("examday");
+                styleAttr = ` style="--exam-color: ${EXAM_MAP[dayObj.examDay].color}"`;
+              }
+              if (dayObj.rest) classes.push("restday");
+              if (isToday) classes.push("today");
+              const label = getDayLabel(dayObj);
+              const fullTitle = dayObj.examDay
+                ? `Thi ${EXAM_MAP[dayObj.examDay].name}`
+                : dayObj.rest || label;
+              cells += `<button type="button" class="${classes.join(" ")}" data-date="${iso}"${styleAttr} title="${formatDM(iso)}: ${escapeHtml(fullTitle)}" aria-label="${formatDM(iso)}: ${escapeHtml(fullTitle)}"><strong>${d}</strong><small>${escapeHtml(label)}</small></button>`;
+            }
+          }
+
+          return `
+            <div class="month">
+              <h3>${mInfo.label}</h3>
+              <div class="calendar">${headerDow}${cells}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Daily Plan
+      function renderDailyPlan() {
+        const container = document.getElementById("days");
+        const examFilter = document.getElementById("filter").value;
+        const monthFilter = document.getElementById("month").value;
+        const pendingOnly = document.getElementById("pending").checked;
+        const today = getLocalTodayISO();
+
+        const htmlParts = [];
+
+        for (const dayObj of DAILY_PLAN) {
+          if (monthFilter !== "all" && !dayObj.date.startsWith(monthFilter)) continue;
+
+          const dow = DOW_LABELS[parseLocalDate(dayObj.date).getDay()];
+          const isToday = dayObj.date === today;
+
+          if (dayObj.examDay) {
+            if (examFilter !== "all" && examFilter !== dayObj.examDay) continue;
+            if (pendingOnly) continue;
+            const ex = EXAM_MAP[dayObj.examDay];
+            htmlParts.push(`
+              <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+                <div class="date">${formatDM(dayObj.date)}<small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small></div>
+                <div>
+                  <div class="exam-banner" style="--exam-color: ${ex.color}">
+                    <span class="tag" style="--tag-color: ${ex.color}">${escapeHtml(ex.tag)}</span>
+                    <span>Ngày thi: ${escapeHtml(ex.name)}</span>
+                  </div>
+                  <div class="muted" style="font-size: 13px;">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</div>
+                </div>
+              </div>
+            `);
+            continue;
+          }
+
+          if (dayObj.rest) {
+            if (examFilter !== "all" || pendingOnly) continue;
+            htmlParts.push(`
+              <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+                <div class="date">${formatDM(dayObj.date)}<small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small></div>
+                <div class="rest">Nghỉ · ${escapeHtml(dayObj.rest)}</div>
+              </div>
+            `);
+            continue;
+          }
+
+          const visibleTasks = dayObj.tasks.filter(t => {
+            if (examFilter !== "all" && t.exam !== examFilter) return false;
+            if (pendingOnly && state.done[t.id]) return false;
+            return true;
+          });
+
+          if (visibleTasks.length === 0) continue;
+
+          const dayTotalHours = visibleTasks.reduce((sum, t) => sum + getScaledHours(t, dayObj.date), 0);
+          const tasksHtml = visibleTasks.map(t => {
+            const ex = EXAM_MAP[t.exam];
+            const checked = Boolean(state.done[t.id]);
+            const scaledH = getScaledHours(t, dayObj.date);
+            return `
+              <label class="task${checked ? " done" : ""}">
+                <input type="checkbox" data-task="${t.id}" ${checked ? "checked" : ""}>
+                <span>
+                  <b class="tag" style="--tag-color: ${ex.color}">${escapeHtml(ex.tag)}</b>
+                  ${escapeHtml(t.text)}
+                  <small data-task-hours="${t.id}">· ${formatHours(scaledH)}h</small>
+                </span>
+              </label>
+              <div class="studyextra">
+                <a href="${t.url}" target="_blank" rel="noopener noreferrer">Mở bài học</a> · ${escapeHtml(t.tip)}
+              </div>
+            `;
+          }).join("");
+
+          const noteHtml = dayObj.note ? `<div class="note" style="margin: 0 0 8px;">${escapeHtml(dayObj.note)}</div>` : "";
+
+          htmlParts.push(`
+            <div class="day${isToday ? " is-today" : ""}" id="day-${dayObj.date}">
+              <div class="date">
+                ${formatDM(dayObj.date)}
+                <small style="display:block;font-weight:500">${dow}${isToday ? " · Hôm nay" : ""}</small>
+                <span class="day-hours" data-day-hours="${dayObj.date}">${formatHours(dayTotalHours)}h</span>
+              </div>
+              <div>
+                ${noteHtml}
+                ${tasksHtml}
+              </div>
+            </div>
+          `);
+        }
+
+        container.innerHTML = htmlParts.length
+          ? htmlParts.join("")
+          : `<div class="empty-state">Không có nhiệm vụ nào khớp bộ lọc hiện tại.</div>`;
+      }
+
+      // Render Curriculum (preserving open <details> state per course)
+      const openDomains = new Set();
+
+      function renderCurriculum() {
+        const container = document.getElementById("syllContent");
+        const filterVal = document.getElementById("syllFilter").value;
+        const order = ["dp", "de", "cf", "ch", "cp", "af", "da"];
+        const visibleIds = filterVal === "all" ? order : order.filter(id => id === filterVal);
+
+        container.innerHTML = visibleIds.map(id => {
+          const exam = EXAM_MAP[id];
+          const domains = CURRICULUM[id] || [];
+          const totalLessons = domains.reduce((s, d) => s + d.lessons.length, 0);
+          const linksHtml = exam.links
+            .map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+            .join("");
+          const blueprintHtml = exam.blueprintNote
+            ? `<div class="note" style="margin: 8px 0;">${escapeHtml(exam.blueprintNote)}</div>`
+            : "";
+
+          const domainsHtml = domains.map((dom, idx) => {
+            const key = `${id}:${idx}`;
+            const isOpen = openDomains.has(key);
+            const lessonsHtml = dom.lessons.map(([lid, label]) => {
+              const fullKey = `${id}:${lid}`;
+              const checked = Boolean(state.lessonDone[fullKey]);
+              return `
+                <label class="lesson-item${checked ? " done" : ""}">
+                  <input type="checkbox" data-lesson="${fullKey}" ${checked ? "checked" : ""}>
+                  <span>${escapeHtml(label)}</span>
+                </label>
+              `;
+            }).join("");
+
+            return `
+              <details data-domain-key="${key}" ${isOpen ? "open" : ""}>
+                <summary>
+                  <span>${escapeHtml(dom.title)}</span>
+                  <span class="summary-count" data-domain-count="${key}">0/${dom.lessons.length}</span>
+                </summary>
+                <div class="domain-meta">
+                  <a href="${dom.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(dom.linkText)}</a>
+                </div>
+                <div class="lesson-list">${lessonsHtml}</div>
+                <div class="lab-box"><strong>Lab / bài tập:</strong> ${escapeHtml(dom.lab)}</div>
+                <label class="note-label" for="note-${id}-${idx}">Ghi chú cá nhân</label>
+                <textarea id="note-${id}-${idx}" data-note="${key}" rows="2" maxlength="12000" placeholder="Điều cần nhớ, nguyên nhân sai..."></textarea>
+              </details>
+            `;
+          }).join("");
+
+          return `
+            <article class="course" id="course-${id}" style="--color: ${exam.color}">
+              <div class="coursehead">
+                <div>
+                  <h3>${escapeHtml(exam.name)}</h3>
+                  <small>${totalLessons} ${escapeHtml(exam.lessonLabel)} · ${formatStatHours(exam.estHours)} giờ dự kiến · thi ${exam.displayFullDate}${exam.past ? " (đã thi)" : ""}</small>
+                </div>
+                <div class="course-actions">
+                  <span class="tag" style="--tag-color: ${exam.color}" data-course-count="${id}">0/${totalLessons}</span>
+                  <button type="button" data-toggle-all="${id}" aria-expanded="false">
+                    <span class="label-expand">Mở rộng tất cả</span>
+                    <span class="label-collapse">Thu gọn tất cả</span>
+                  </button>
+                </div>
+              </div>
+              <div class="bar"><span data-course-bar="${id}" style="width: 0%"></span></div>
+              <div class="course-links">${linksHtml}</div>
+              ${blueprintHtml}
+              <div class="course-domains" data-course-domains="${id}">${domainsHtml}</div>
+            </article>
+          `;
+        }).join("");
+
+        // Safely populate textarea values without innerHTML interpolation
+        for (const textarea of container.querySelectorAll("textarea[data-note]")) {
+          const key = textarea.dataset.note;
+          textarea.value = state.notes[key] || "";
+        }
+
+        // Sync expand/collapse-all button aria-expanded
+        for (const id of visibleIds) {
+          syncCourseToggleAll(id);
+        }
+
+        updateCurriculumProgress();
+      }
+
+      function syncCourseToggleAll(courseId) {
+        const btn = document.querySelector(`button[data-toggle-all="${courseId}"]`);
+        const wrap = document.querySelector(`[data-course-domains="${courseId}"]`);
+        if (!btn || !wrap) return;
+        const detailsList = wrap.querySelectorAll(":scope > details");
+        const allOpen = detailsList.length > 0 && Array.prototype.every.call(detailsList, d => d.open);
+        btn.setAttribute("aria-expanded", String(allOpen));
+      }
+
+      // Dynamic updates (KPIs, exam bars, calendar .finished, task hours, curriculum bars)
+      function updateMetrics() {
+        const passedCount = EXAMS.filter(e => state.results[e.id] === "pass").length;
+        document.getElementById("statCerts").textContent = `${BASELINE_CERTS + passedCount}/${TARGET_CERTS}`;
+
+        const totalTasks = ALL_TASKS.length;
+        let doneTasks = 0;
+        let totalHours = 0;
+        let doneHours = 0;
+
+        const examStats = {};
+        for (const ex of EXAMS) {
+          examStats[ex.id] = { total: 0, done: 0, totalHours: 0, doneHours: 0 };
+        }
+
+        for (const t of ALL_TASKS) {
+          const h = getScaledHours(t);
+          totalHours += h;
+          examStats[t.exam].total += 1;
+          examStats[t.exam].totalHours += h;
+          if (state.done[t.id]) {
+            doneTasks += 1;
+            doneHours += h;
+            examStats[t.exam].done += 1;
+            examStats[t.exam].doneHours += h;
+          }
+        }
+
+        const pct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
+
+        document.getElementById("statTasks").textContent = `${doneTasks}/${totalTasks}`;
+        document.getElementById("statHours").textContent = `${formatStatHours(doneHours)}/${formatStatHours(totalHours)}`;
+        document.getElementById("statPct").textContent = `${pct}%`;
+
+        const heroBar = document.getElementById("heroBar");
+        heroBar.style.width = `${pct}%`;
+        document.getElementById("heroBarWrap").setAttribute("aria-valuenow", String(pct));
+
+        // Update exam cards
+        for (const ex of EXAMS) {
+          const barEl = document.querySelector(`[data-exam-bar="${ex.id}"]`);
+          const pctEl = document.querySelector(`[data-exam-pct="${ex.id}"]`);
+          if (!barEl || !pctEl) continue;
+
+          if (ex.past) {
+            const domains = CURRICULUM[ex.id] || [];
+            const lTotal = domains.reduce((s, d) => s + d.lessons.length, 0);
+            let lDone = 0;
+            for (const d of domains) {
+              for (const [lid] of d.lessons) {
+                if (state.lessonDone[`${ex.id}:${lid}`]) lDone += 1;
+              }
+            }
+            const lPct = lTotal > 0 ? Math.round((lDone / lTotal) * 100) : 0;
+            barEl.style.width = `${lPct}%`;
+            pctEl.textContent = lDone > 0
+              ? `${lPct}% giáo án (${lDone}/${lTotal} bài)`
+              : "Đã thi 28/12 · Chọn kết quả bên dưới";
+          } else {
+            const st = examStats[ex.id];
+            const ePct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+            barEl.style.width = `${ePct}%`;
+            pctEl.textContent = `${ePct}% nhiệm vụ hoàn thành (${formatStatHours(st.doneHours)}/${formatStatHours(st.totalHours)}h)`;
+          }
+        }
+
+        // Update calendar .finished class
+        for (const dayObj of DAILY_PLAN) {
+          const cell = document.querySelector(`button.cell[data-date="${dayObj.date}"]`);
+          if (!cell) continue;
+          const isFinished = dayObj.tasks.length > 0 && dayObj.tasks.every(t => Boolean(state.done[t.id]));
+          cell.classList.toggle("finished", isFinished);
+        }
+
+        // Update task hours inline without destroying DOM
+        for (const t of ALL_TASKS) {
+          const hEl = document.querySelector(`[data-task-hours="${t.id}"]`);
+          if (hEl) hEl.textContent = `· ${formatHours(getScaledHours(t))}h`;
+        }
+        // Update visible day hour sums
+        for (const dayEl of document.querySelectorAll("[data-day-hours]")) {
+          const date = dayEl.dataset.dayHours;
+          const visibleInputs = dayEl.closest(".day")?.querySelectorAll("input[data-task]") || [];
+          let sum = 0;
+          for (const inp of visibleInputs) {
+            const task = ALL_TASKS.find(x => x.id === inp.dataset.task);
+            if (task) sum += getScaledHours(task);
+          }
+          dayEl.textContent = `${formatHours(sum)}h`;
+        }
+      }
+
+      function updateCurriculumProgress() {
+        for (const [courseId, domains] of Object.entries(CURRICULUM)) {
+          let total = 0;
+          let done = 0;
+          domains.forEach((dom, idx) => {
+            let dDone = 0;
+            for (const [lid] of dom.lessons) {
+              if (state.lessonDone[`${courseId}:${lid}`]) dDone += 1;
+            }
+            total += dom.lessons.length;
+            done += dDone;
+            const dEl = document.querySelector(`[data-domain-count="${courseId}:${idx}"]`);
+            if (dEl) dEl.textContent = `${dDone}/${dom.lessons.length}`;
+          });
+          const cCount = document.querySelector(`[data-course-count="${courseId}"]`);
+          const cBar = document.querySelector(`[data-course-bar="${courseId}"]`);
+          if (cCount) cCount.textContent = `${done}/${total}`;
+          if (cBar) cBar.style.width = `${total > 0 ? Math.round((done / total) * 100) : 0}%`;
+        }
+      }
+
+      function syncAllUI() {
+        document.getElementById("wd").value = state.wd;
+        document.getElementById("we").value = state.we;
+        renderExams();
+        renderCalendar();
+        renderDailyPlan();
+        renderCurriculum();
+        updateMetrics();
+      }
+
+      function jumpToDate(iso) {
+        const dayObj = DAY_MAP[iso];
+        if (!dayObj) return;
+
+        let targetEl = document.getElementById(`day-${iso}`);
+        if (!targetEl) {
+          document.getElementById("filter").value = "all";
+          document.getElementById("month").value = "all";
+          document.getElementById("pending").checked = false;
+          renderDailyPlan();
+          updateMetrics();
+          targetEl = document.getElementById(`day-${iso}`);
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetEl.classList.remove("pulse");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("pulse");
+        }
+      }
+
+      // Event delegation
+      document.getElementById("exams").addEventListener("change", e => {
+        const sel = e.target.closest("select[data-result]");
+        if (!sel) return;
+        const id = sel.dataset.result;
+        if (sel.value === "pass" || sel.value === "fail") {
+          state.results[id] = sel.value;
+        } else {
+          delete state.results[id];
+        }
+        saveState();
+        updateMetrics();
+      });
+
+      document.getElementById("months").addEventListener("click", e => {
+        const btn = e.target.closest("button.cell[data-date]");
+        if (!btn) return;
+        jumpToDate(btn.dataset.date);
+      });
+
+      document.getElementById("days").addEventListener("change", e => {
+        const cb = e.target.closest("input[data-task]");
+        if (!cb) return;
+        const id = cb.dataset.task;
+        if (cb.checked) state.done[id] = true;
+        else delete state.done[id];
+        cb.closest(".task")?.classList.toggle("done", cb.checked);
+        saveState();
+        updateMetrics();
+        if (document.getElementById("pending").checked && cb.checked) {
+          renderDailyPlan();
+          updateMetrics();
+        }
+      });
+
+      document.getElementById("filter").addEventListener("change", () => {
+        renderDailyPlan();
+        updateMetrics();
+      });
+
+      document.getElementById("month").addEventListener("change", () => {
+        renderDailyPlan();
+        updateMetrics();
+      });
+
+      document.getElementById("pending").addEventListener("change", () => {
+        renderDailyPlan();
+        updateMetrics();
+      });
+
+      document.getElementById("today").addEventListener("click", () => {
+        const today = getLocalTodayISO();
+        if (DAY_MAP[today]) {
+          jumpToDate(today);
+        } else if (today < PLAN_START) {
+          jumpToDate(PLAN_START);
+        } else {
+          jumpToDate(PLAN_END);
+        }
+      });
+
+      document.getElementById("wd").addEventListener("input", e => {
+        const v = Number(e.target.value);
+        if (Number.isFinite(v) && v >= 0.5 && v <= 8) {
+          state.wd = v;
+          saveState();
+          updateMetrics();
+        }
+      });
+
+      document.getElementById("we").addEventListener("input", e => {
+        const v = Number(e.target.value);
+        if (Number.isFinite(v) && v >= 0.5 && v <= 12) {
+          state.we = v;
+          saveState();
+          updateMetrics();
+        }
+      });
+
+      document.getElementById("syllFilter").addEventListener("change", renderCurriculum);
+
+      const syllContent = document.getElementById("syllContent");
+
+      syllContent.addEventListener("toggle", e => {
+        const det = e.target;
+        if (!(det instanceof HTMLDetailsElement) || !det.dataset.domainKey) return;
+        if (det.open) openDomains.add(det.dataset.domainKey);
+        else openDomains.delete(det.dataset.domainKey);
+        const courseId = det.dataset.domainKey.split(":")[0];
+        syncCourseToggleAll(courseId);
+      }, { capture: true });
+
+      syllContent.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-toggle-all]");
+        if (!btn) return;
+        const courseId = btn.dataset.toggleAll;
+        const wrap = document.querySelector(`[data-course-domains="${courseId}"]`);
+        if (!wrap) return;
+        const expand = btn.getAttribute("aria-expanded") !== "true";
+        for (const det of wrap.querySelectorAll(":scope > details")) {
+          det.open = expand;
+          if (expand) openDomains.add(det.dataset.domainKey);
+          else openDomains.delete(det.dataset.domainKey);
+        }
+        syncCourseToggleAll(courseId);
+      });
+
+      syllContent.addEventListener("change", e => {
+        const cb = e.target.closest("input[data-lesson]");
+        if (!cb) return;
+        const key = cb.dataset.lesson;
+        if (cb.checked) state.lessonDone[key] = true;
+        else delete state.lessonDone[key];
+        cb.closest(".lesson-item")?.classList.toggle("done", cb.checked);
+        saveState();
+        updateCurriculumProgress();
+        updateMetrics();
+      });
+
+      syllContent.addEventListener("input", e => {
+        const ta = e.target.closest("textarea[data-note]");
+        if (!ta) return;
+        const key = ta.dataset.note;
+        if (ta.value.length > 0) state.notes[key] = ta.value.slice(0, 12000);
+        else delete state.notes[key];
+        clearTimeout(saveStatusTimer);
+        saveStatusTimer = setTimeout(() => saveState(), 250);
+      });
+
+      // Export / Import / Print / Reset
+      document.getElementById("export").addEventListener("click", () => {
+        const payload = {
+          wd: state.wd,
+          we: state.we,
+          done: state.done,
+          results: state.results,
+          lessonDone: state.lessonDone,
+          notes: state.notes,
+          version: 6,
+          updatedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "duys-study-hub-progress.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus("Đã xuất file duys-study-hub-progress.json.");
+      });
+
+      const importFile = document.getElementById("importFile");
+      document.getElementById("import").addEventListener("click", () => {
+        importFile.value = "";
+        importFile.click();
+      });
+
+      importFile.addEventListener("change", async () => {
+        const file = importFile.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== "object") {
+            throw new Error("Cấu trúc JSON không hợp lệ.");
+          }
+          const incoming = sanitizeState(parsed);
+          const merged = {
+            wd: incoming.wd,
+            we: incoming.we,
+            done: { ...state.done, ...incoming.done },
+            results: { ...state.results, ...incoming.results },
+            lessonDone: { ...state.lessonDone, ...incoming.lessonDone },
+            notes: { ...state.notes, ...incoming.notes },
+            version: 6,
+            updatedAt: new Date().toISOString()
+          };
+          state = merged;
+          syncAllUI();
+          const fromVersion = parsed.version ? `v${parsed.version}` : "JSON";
+          saveState(`Đã nhập tiến độ từ ${fromVersion} (${file.name}) thành công.`);
+        } catch (err) {
+          setStatus(`Lỗi khi nhập file JSON: ${err.message || "Không đọc được dữ liệu."}`, true);
+        }
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      document.getElementById("reset").addEventListener("click", () => {
+        const ok = window.confirm("Bạn có chắc muốn xóa toàn bộ tiến độ học, kết quả thi và ghi chú trong trình duyệt này? (Nên Xuất JSON trước khi xóa.)");
+        if (!ok) return;
+        state = createDefaultState();
+        openDomains.clear();
+        syncAllUI();
+        saveState("Đã xóa toàn bộ tiến độ và đặt lại về mặc định.");
+      });
+
+      // Boot
+      applyThemeUI();
+      syncAllUI();
+    })();
+  </script>
+</body>
+</html>
