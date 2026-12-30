@@ -9,8 +9,8 @@ Trang web lộ trình ôn thi chứng chỉ độc lập (V6 Standalone) — mi�
 | Ngày thi | Chứng chỉ | Hình thức | Thời lượng |
 |---|---|---|---|
 | `28/12/2026` | Databricks Data Analyst Associate (`DA`) | Tại trung tâm (đã thi) | Giáo án 39 bài |
-| `17/01/2027` | Microsoft DP-700 (`DP`) | Online | 23.0h (21 mục) |
-| `20/01/2027` | Databricks Data Engineer Professional (`DE`) | Tại trung tâm (dời từ 13/01) | 31.5h (45 bài) |
+| `17/01/2027` | Microsoft DP-700 (`DP`) | Online | 31.5h (21 mục) |
+| `20/01/2027` | Databricks Data Engineer Professional (`DE`) | Tại trung tâm (dời từ 13/01) | 39.0h (45 bài) |
 | `27/01/2027` | Claude Developer Foundations (`CF`) | Online | 22.0h (24 bài) |
 | `03/02/2027` | ClickHouse Certified Developer (`CH`) | Online · Lab CLI (đề xuất trước hạn 28/02) | 22.0h (22 bài lab) |
 | `20/02/2027` | Claude Developer Professional (`CP`) | Online | 31.0h (25 bài) |

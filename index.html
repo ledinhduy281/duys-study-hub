@@ -1728,7 +1728,7 @@
               <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
           </div>
-          <div class="kpi-value" id="statTasks">0<span class="denom">/59</span></div>
+          <div class="kpi-value" id="statTasks">0<span class="denom">/66</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top">
@@ -1737,7 +1737,7 @@
               <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
           </div>
-          <div class="kpi-value" id="statHours">0<span class="denom">/146.5h</span></div>
+          <div class="kpi-value" id="statHours">0<span class="denom">/162.5h</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top">
@@ -1769,7 +1769,7 @@
             <li>Thi xong ngay trước kỳ nghỉ Tết Nguyên đán (04–10/02) nên không lo quên cú pháp SQL/CLI qua Tết và cả tuần nghỉ hoàn toàn nhẹ đầu.</li>
             <li>Dành nguyên <strong>9 ngày liên tục / 31h</strong> sau Tết (11–19/02) cho Claude Developer Professional (20/02) và giữ nguyên 17h cho CCAR-F (26/02).</li>
           </ul>
-          <p style="margin-bottom: 0;"><strong>Nhịp học tổng thể:</strong> 29/12–13/01 học song song toàn bộ 45 bài DE Pro và 21 mục DP-700. 14–16/01 dồn 100% cho DP-700 (thi 17/01), 18–19/01 nước rút mock DE Pro (thi 20/01). 21–26/01 học Claude F (thi 27/01). 28/01–02/02 tập trung ClickHouse (thi 03/02). 11–19/02 học Claude Dev Pro (thi 20/02), 21–25/02 học CCAR-F (thi 26/02). Nghỉ kế hoạch: 01–04/01 và 04–10/02.</p>
+          <p style="margin-bottom: 0;"><strong>Nhịp học tổng thể:</strong> 29/12–09/01 học liên tục (không nghỉ 01–04/01) hoàn tất toàn bộ 45 bài DE Pro và 21 mục DP-700 sớm hơn 3 ngày; 10–13/01 luyện Mock #1–#2 DE Pro &amp; Practice Assessment #1 DP-700; 14–16/01 nước rút DP-700 (thi 17/01); 18–19/01 tổng duyệt Mock #3 DE Pro (thi 20/01). 21–26/01 học Claude F (thi 27/01). 28/01–02/02 tập trung ClickHouse (thi 03/02). 11–19/02 học Claude Dev Pro (thi 20/02), 21–25/02 học CCAR-F (thi 26/02). Nghỉ kế hoạch: 04–10/02 (Tết Nguyên đán).</p>
         </div>
       </details>
     </section>
@@ -1795,7 +1795,7 @@
       <section aria-labelledby="dailyHeading">
         <div class="section-head">
           <h2 id="dailyHeading">Kế hoạch theo ngày</h2>
-          <p class="section-sub" id="dailySummary">60 ngày · 59 nhiệm vụ</p>
+          <p class="section-sub" id="dailySummary">60 ngày · 66 nhiệm vụ</p>
         </div>
         <div class="filter-bar">
           <div class="pill-row" id="schedulePills" role="group" aria-label="Lọc lịch theo chứng chỉ"></div>
@@ -1932,7 +1932,7 @@
           displayFullDate: "17/01/2027",
           meta: "Online",
           color: "#4b8cf5",
-          estHours: 23.0,
+          estHours: 31.5,
           lessonLabel: "mục học tự soạn",
           blueprintNote: "Exam blueprint 19/10/2026: implement/manage, ingest/transform, monitor/optimize — mỗi nhóm 30–35%. Các block bên dưới gom nội dung học và bổ sung mục tiêu exam guide.",
           links: [
@@ -1950,7 +1950,7 @@
           displayFullDate: "20/01/2027",
           meta: "Tại trung tâm · Dời từ 13/01",
           color: "#e66b50",
-          estHours: 31.5,
+          estHours: 39.0,
           lessonLabel: "lesson",
           links: [
             { label: "CertSafari Lessons", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9/learn" },
@@ -2706,103 +2706,129 @@
           ]
         },
 
-        // January 2027 — Rest block
-        { date: "2027-01-01", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
-        { date: "2027-01-02", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
-        { date: "2027-01-03", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
-        { date: "2027-01-04", rest: "Về quê / nghỉ Tết Dương lịch", tasks: [] },
-
-        // January 2027 — Parallel DE Pro + DP-700
+        // January 2027 — Continuous DE Pro + DP-700 (no rest Jan 1–4, +16h)
+        {
+          date: "2027-01-01",
+          note: "Không nghỉ Tết Dương lịch — tận dụng trọn 4 ngày 01–04/01 (+16h) để học kỹ lý thuyết và tăng thêm lượt làm đề cho DE Pro & DP-700.",
+          tasks: [
+            { id: "2027-01-01_de_0", exam: "de", hours: 1.75, text: "2.1 File and message formats; 2.2 CDC into Delta / Iceberg; 2.3 Lakeflow Connect relational CDC", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-01_dp_1", exam: "dp", hours: 1.25, text: "M1.4 Delta tables; M1.5 Medallion design", url: URLS.dpM1, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-02",
+          tasks: [
+            { id: "2027-01-02_de_0", exam: "de", hours: 3.0, text: "2.4 OpenSharing / Clean Rooms; 2.5 Federation; 3.1 Windows / joins / aggregations; 3.2 VARIANT", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-02_dp_1", exam: "dp", hours: 2.0, text: "M2.1 Dataflows Gen2; M2.2 Pipelines and parameters", url: URLS.dpM2, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-03",
+          tasks: [
+            { id: "2027-01-03_de_0", exam: "de", hours: 3.0, text: "3.3 ai_query; 3.4 Expectations; 4.1 System tables; 4.2 REST / CLI / SDK", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-03_dp_1", exam: "dp", hours: 2.0, text: "M2.3 Full / incremental load; M2.4 Mirroring / shortcuts / late data", url: URLS.dpM2, tip: STUDY_TIP }
+          ]
+        },
+        {
+          date: "2027-01-04",
+          tasks: [
+            { id: "2027-01-04_de_0", exam: "de", hours: 1.75, text: "4.3 Event logs; 4.4 Alerts; 4.5 Job runs", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-04_dp_1", exam: "dp", hours: 1.25, text: "M3.1 Warehouse and T-SQL; M3.2 Dimensional loading", url: URLS.dpM3, tip: STUDY_TIP }
+          ]
+        },
         {
           date: "2027-01-05",
           tasks: [
-            { id: "2027-01-05_de_0", exam: "de", hours: 1.75, text: "2.1 File and message formats; 2.2 CDC into Delta / Iceberg; 2.3 Lakeflow Connect relational CDC", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-05_dp_1", exam: "dp", hours: 1.25, text: "M1.4 Delta tables; M1.5 Medallion design", url: URLS.dpM1, tip: STUDY_TIP }
+            { id: "2027-01-05_de_0", exam: "de", hours: 1.75, text: "5.1 Predictive Optimization; 5.2 Deletion vectors / auto clustering; 5.3 Disk cache", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-05_dp_1", exam: "dp", hours: 1.25, text: "M3.3 Warehouse query / monitor / secure", url: URLS.dpM3, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-06",
           tasks: [
-            { id: "2027-01-06_de_0", exam: "de", hours: 1.75, text: "2.4 OpenSharing / Clean Rooms; 2.5 Federation; 3.1 Windows / joins / aggregations", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-06_dp_1", exam: "dp", hours: 1.25, text: "M2.1 Dataflows Gen2; M2.2 Pipelines and parameters", url: URLS.dpM2, tip: STUDY_TIP }
+            { id: "2027-01-06_de_0", exam: "de", hours: 1.75, text: "5.4 Change Data Feed; 5.5 Query profile; 5.6 Clustering vs partition / ZORDER", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-06_dp_1", exam: "dp", hours: 1.25, text: "M4.1 Eventstream; M4.2 Eventhouse / KQL", url: URLS.dpM4, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-07",
           tasks: [
-            { id: "2027-01-07_de_0", exam: "de", hours: 1.75, text: "3.2 VARIANT; 3.3 ai_query; 3.4 Expectations", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-07_dp_1", exam: "dp", hours: 1.25, text: "M2.3 Full / incremental load; M2.4 Mirroring / shortcuts / late data", url: URLS.dpM2, tip: STUDY_TIP }
+            { id: "2027-01-07_de_0", exam: "de", hours: 1.75, text: "6.1 Least privilege; 6.2 ABAC tags; 6.3 Masking techniques", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-07_dp_1", exam: "dp", hours: 1.25, text: "M4.3 Windowing / Spark streaming; M4.4 RTI shortcuts and acceleration", url: URLS.dpM4, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-08",
           tasks: [
-            { id: "2027-01-08_de_0", exam: "de", hours: 1.75, text: "4.1 System tables; 4.2 REST / CLI / SDK; 4.3 Event logs; 4.4 Alerts; 4.5 Job runs", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-08_dp_1", exam: "dp", hours: 1.25, text: "M3.1 Warehouse and T-SQL; M3.2 Dimensional loading", url: URLS.dpM3, tip: STUDY_TIP }
+            { id: "2027-01-08_de_0", exam: "de", hours: 1.75, text: "6.4 PII classification; 6.5 Retention / erasure; 7.1 Metadata tags; 7.2 Privilege inheritance", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-08_dp_1", exam: "dp", hours: 1.25, text: "M5.1 Workspace / domain / Spark / Airflow settings; M5.2 Git / database projects / deployment", url: URLS.dpGuide, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-09",
+          note: "Hoàn tất toàn bộ 45 bài DE Pro và 21 mục DP-700 sớm hơn 3 ngày — dành cả tuần sau để ôn sâu và luyện đề có bấm giờ.",
           tasks: [
-            { id: "2027-01-09_de_0", exam: "de", hours: 3.0, text: "5.1 Predictive Optimization; 5.2 Deletion vectors / auto clustering; 5.3 Disk cache; 5.4 Change Data Feed; 5.5 Query profile; 5.6 Clustering vs partition / ZORDER", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-09_dp_1", exam: "dp", hours: 2.0, text: "M3.3 Warehouse query / monitor / secure; M4.1 Eventstream; M4.2 Eventhouse / KQL", url: URLS.dpM4, tip: STUDY_TIP }
+            { id: "2027-01-09_de_0", exam: "de", hours: 3.0, text: "8.1 Spark UI / logs; 8.2 Repair runs; 8.3 Bundle targets; 8.4 Git CI/CD; 9.1 Delta / Iceberg layouts; 9.2 Star schema / metric views", url: URLS.deLearn, tip: STUDY_TIP },
+            { id: "2027-01-09_dp_1", exam: "dp", hours: 2.0, text: "M5.3 OneLake security / masking / labels / audit; M5.4 Monitor items / alerts; M5.5 Troubleshoot and optimize all workloads", url: URLS.dpGuide, tip: STUDY_TIP }
           ]
         },
         {
           date: "2027-01-10",
+          note: "Bắt đầu luyện đề sớm: làm Mock #1 DE Pro và tổng ôn M1–M3 DP-700.",
           tasks: [
-            { id: "2027-01-10_de_0", exam: "de", hours: 3.0, text: "6.1 Least privilege; 6.2 ABAC tags; 6.3 Masking techniques; 6.4 PII classification; 6.5 Retention / erasure; 7.1 Metadata tags; 7.2 Privilege inheritance", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-10_dp_1", exam: "dp", hours: 2.0, text: "M4.3 Windowing / Spark streaming; M4.4 RTI shortcuts and acceleration; M5.1 Workspace / domain / Spark / Airflow settings", url: URLS.dpM4, tip: STUDY_TIP }
+            { id: "2027-01-10_de_0", exam: "de", hours: 3.0, text: "Mock #1 DE Pro có bấm giờ (D1–D9); chấm điểm & ghi lại 3 domain yếu nhất", url: URLS.deQuiz, tip: MOCK_TIP },
+            { id: "2027-01-10_dp_1", exam: "dp", hours: 2.0, text: "Review M1–M3 DP-700: OneLake/Lakehouse, Pipelines/Dataflows Gen2, Warehouse & T-SQL", url: URLS.dpGuide, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-11",
           tasks: [
-            { id: "2027-01-11_de_0", exam: "de", hours: 1.75, text: "8.1 Spark UI / logs; 8.2 Repair runs; 8.3 Bundle targets; 8.4 Git CI/CD", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-11_dp_1", exam: "dp", hours: 1.25, text: "M5.2 Git / database projects / deployment; M5.3 OneLake security / masking / labels / audit", url: URLS.dpGuide, tip: STUDY_TIP }
+            { id: "2027-01-11_de_0", exam: "de", hours: 1.5, text: "Vá lỗ hổng DE Pro theo Mock #1: ôn sâu D1 (Lakeflow/CDC), D5 (Performance) & D8 (Bundles/CI/CD)", url: URLS.deLearn, tip: MOCK_TIP },
+            { id: "2027-01-11_dp_1", exam: "dp", hours: 1.5, text: "Review M4–M5 DP-700: Eventstream/KQL, OneLake security, Git CI/CD & monitoring", url: URLS.dpGuide, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-12",
+          note: "Làm Practice Assessment #1 DP-700 sớm 5 ngày trước kỳ thi để xác định chính xác nhóm yếu.",
           tasks: [
-            { id: "2027-01-12_de_0", exam: "de", hours: 1.75, text: "9.1 Delta / Iceberg layouts; 9.2 Star schema / metric views & Review D1–D5 (active recall, câu sai)", url: URLS.deLearn, tip: STUDY_TIP },
-            { id: "2027-01-12_dp_1", exam: "dp", hours: 1.25, text: "M5.4 Monitor items / alerts; M5.5 Troubleshoot and optimize all workloads", url: URLS.dpGuide, tip: STUDY_TIP }
+            { id: "2027-01-12_dp_0", exam: "dp", hours: 3.0, text: "Mock / Practice Assessment #1 DP-700 có bấm giờ; phân tích câu sai theo 3 nhóm blueprint", url: URLS.dpMock, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-13",
-          note: "Ngày thi DE Pro cũ — đã dời sang 20/01. Dùng ngày này làm Mock #1 để đo điểm yếu sớm.",
+          note: "Ngày thi DE Pro cũ (đã dời sang 20/01) — làm Mock #2 DE Pro kiểm tra tiến bộ trước khi chuyển toàn lực sang DP-700.",
           tasks: [
-            { id: "2027-01-13_de_0", exam: "de", hours: 3.0, text: "Mock #1 / Quiz tổng hợp D1–D9 có bấm giờ; ghi chú nguyên nhân từng câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
+            { id: "2027-01-13_de_0", exam: "de", hours: 3.0, text: "Mock #2 DE Pro có bấm giờ; so sánh điểm với Mock #1 & ghi chú câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-14",
+          note: "Từ 14–16/01 dồn 100% tập trung nước rút Microsoft DP-700.",
           tasks: [
-            { id: "2027-01-14_dp_0", exam: "dp", hours: 3.0, text: "Review M1–M5 active recall, đối chiếu Study Guide DP-700 và làm quiz theo nhóm yếu", url: URLS.dpGuide, tip: MOCK_TIP }
+            { id: "2027-01-14_dp_0", exam: "dp", hours: 3.0, text: "Vá lỗ hổng DP-700 từ Practice Assessment #1: thực hành KQL, OneLake security, incremental load & tối ưu truy vấn", url: URLS.dpGuide, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-15",
-          note: "Làm Practice Assessment DP-700 có bấm giờ và đánh dấu câu cần xem lại ngày mai.",
+          note: "Làm Practice Assessment #2 DP-700 có bấm giờ để chốt độ chắc trước ngày thi.",
           tasks: [
-            { id: "2027-01-15_dp_0", exam: "dp", hours: 3.0, text: "Mock / Practice Assessment DP-700 có bấm giờ; phân tích câu sai", url: URLS.dpMock, tip: MOCK_TIP }
+            { id: "2027-01-15_dp_0", exam: "dp", hours: 3.0, text: "Mock / Practice Assessment #2 DP-700 có bấm giờ; phân tích câu sai", url: URLS.dpMock, tip: MOCK_TIP }
           ]
         },
         {
           date: "2027-01-16",
-          note: "Ôn câu sai từ Practice Assessment DP-700 và giữ phản xạ DE Pro nhẹ nhàng trước khi ngủ sớm.",
+          note: "Ôn nhẹ trước ngày thi DP-700, kiểm tra môi trường thi online và ngủ sớm.",
           tasks: [
-            { id: "2027-01-16_dp_0", exam: "dp", hours: 2.5, text: "Ôn câu sai Practice Assessment & Study Guide DP-700; rà lại KQL, OneLake security và Git CI/CD", url: URLS.dpMock, tip: MOCK_TIP },
+            { id: "2027-01-16_dp_0", exam: "dp", hours: 2.5, text: "Ôn câu sai Practice Assessment & rà Study Guide DP-700; kiểm tra môi trường thi online", url: URLS.dpMock, tip: MOCK_TIP },
             { id: "2027-01-16_de_1", exam: "de", hours: 1.0, text: "Ôn nhanh flashcards D1 (Python/SQL engineering) & D5 (Cost & performance)", url: URLS.deQuiz, tip: "Chỉ rà điểm mấu chốt ~1h để giữ nhịp, không học nặng sát ngày thi DP-700." }
           ]
         },
         { date: "2027-01-17", examDay: "dp", tasks: [] },
         {
           date: "2027-01-18",
-          note: "Nước rút DE Pro: 1 đề full có bấm giờ và vá lỗ hổng từ Mock #1.",
+          note: "Nước rút DE Pro: làm Mock #3 tổng duyệt và vá nốt lỗ hổng trước khi thi trung tâm 20/01.",
           tasks: [
-            { id: "2027-01-18_de_0", exam: "de", hours: 3.0, text: "Mock #2 DE Pro có bấm giờ & phân tích câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
+            { id: "2027-01-18_de_0", exam: "de", hours: 3.0, text: "Mock #3 DE Pro (tổng duyệt) có bấm giờ & phân tích câu sai", url: URLS.deQuiz, tip: MOCK_TIP }
           ]
         },
         {
