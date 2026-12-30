@@ -1203,6 +1203,20 @@
       margin-bottom: 6px;
     }
 
+    .exam-location {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .exam-location a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
     /* Curriculum Courses */
     .courses-list {
       display: flex;
@@ -1808,7 +1822,7 @@
       <details class="info-disclosure">
         <summary>Chiến lược ôn tập &amp; lộ trình 29/12/2026 → 14/03/2027</summary>
         <div class="disclosure-body">
-          <p><strong>Cập nhật lịch thi:</strong> DE Pro thi tại trung tâm ngày <strong>20/01</strong> (dời từ 13/01, không nghỉ 01–04/01). Kỳ thi <strong>ClickHouse Certified Developer</strong> trên HackerRank có hạn link đến <strong>10:32 sáng 30/12/2027 (giờ VN)</strong> nên được dời sang <strong>Chủ Nhật 14/03/2027</strong> để giữ trọn mạch cụm Claude và giảm tải tháng 1–2:</p>
+          <p><strong>Cập nhật lịch thi:</strong> DE Pro thi lúc <strong>09:00 sáng ngày 20/01</strong> tại <strong>Tan Duc IT School JSC (103 Pasteur, Q.1)</strong> (dời từ 13/01, không nghỉ 01–04/01). Kỳ thi <strong>ClickHouse Certified Developer</strong> trên HackerRank có hạn link đến <strong>10:32 sáng 30/12/2027 (giờ VN)</strong> nên được dời sang <strong>Chủ Nhật 14/03/2027</strong> để giữ trọn mạch cụm Claude và giảm tải tháng 1–2:</p>
           <ul>
             <li><strong>Cụm Databricks &amp; Fabric (29/12–20/01):</strong> Học liên tục không nghỉ 01–04/01 — <strong>DP-700</strong> (31.5h, thi 17/01) và <strong>DE Pro</strong> (39.0h, thi 20/01).</li>
             <li><strong>Cụm Claude liền mạch (21/01–26/02):</strong> <strong>Claude F</strong> (22h, thi 27/01) → <strong>Claude Dev Pro</strong> (56h: 25h trước Tết + 31h sau Tết, thi 20/02) → <strong>CCAR-F</strong> (17h, thi 26/02).</li>
@@ -1961,6 +1975,7 @@
       const CH_LAB_TIP = "Gõ trực tiếp mọi câu lệnh trong clickhouse-client (không copy-paste); tra nhanh Docs chính thức để quen vị trí cú pháp khi thi.";
 
       const EXTERNAL_ICON = `<svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>`;
+      const MAP_PIN_ICON = `<svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
 
       const EXAMS = [
         {
@@ -2008,13 +2023,17 @@
           date: "2027-01-20",
           displayDate: "20/01",
           displayFullDate: "20/01/2027",
-          meta: "Tại trung tâm · Dời từ 13/01",
+          meta: "09:00 sáng · Tại trung tâm (dời từ 13/01)",
+          examTime: "09:00 sáng",
+          locationName: "Tan Duc IT School JSC · 103 Pasteur, Q.1",
+          mapUrl: "https://maps.app.goo.gl/baKCsAheUApT9Biq9",
           color: "#e66b50",
           estHours: 39.0,
           lessonLabel: "lesson",
           links: [
             { label: "CertSafari Lessons", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9/learn" },
-            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9" }
+            { label: "Quiz / Mock / Exam Guide", url: "https://www.certsafari.com/databricks/data-engineer-professional-after-october-9" },
+            { label: "Bản đồ điểm thi (Tan Duc IT School)", url: "https://maps.app.goo.gl/baKCsAheUApT9Biq9" }
           ]
         },
         {
@@ -3550,6 +3569,12 @@
         return { day: DAY_MAP[PLAN_END], isActualToday: false };
       }
 
+      function renderExamLocation(exam) {
+        if (!exam || !exam.mapUrl) return "";
+        const label = exam.locationName || "Xem bản đồ điểm thi";
+        return `<p class="exam-location"><a href="${exam.mapUrl}" target="_blank" rel="noopener noreferrer">${MAP_PIN_ICON}<span>${escapeHtml(label)}</span>${EXTERNAL_ICON}</a></p>`;
+      }
+
       function renderTodayFocus() {
         const container = document.getElementById("todayFocus");
         const { day, isActualToday } = getFocusDay();
@@ -3563,8 +3588,9 @@
           bodyHtml = `
             <div class="exam-banner" style="--exam-color: ${ex.color}">
               <span class="tag-pill" style="--tag-color: ${ex.color}"><span class="tag-dot"></span>${escapeHtml(ex.tag)}</span>
-              <span>Ngày thi: ${escapeHtml(ex.name)}</span>
+              <span>Ngày thi: ${escapeHtml(ex.name)}${ex.examTime ? ` · ${escapeHtml(ex.examTime)}` : ""}</span>
             </div>
+            ${renderExamLocation(ex)}
             <p class="section-sub">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</p>
           `;
         } else if (day.rest) {
@@ -3622,6 +3648,7 @@
               </div>
               <h3 class="exam-title">${escapeHtml(exam.name)}</h3>
               <p class="exam-meta">${escapeHtml(exam.meta || "")}</p>
+              ${renderExamLocation(exam)}
               <div class="exam-progress-block">
                 <div class="progress-track slim">
                   <span class="progress-fill" data-exam-bar="${exam.id}" style="width: 0%; --bar-color: ${exam.color}"></span>
@@ -3734,8 +3761,9 @@
               if (dayObj.rest) classes.push("is-rest");
               if (isToday) classes.push("is-today");
               const label = getDayLabel(dayObj);
-              const fullTitle = dayObj.examDay
-                ? `Thi ${EXAM_MAP[dayObj.examDay].name}`
+              const exInfo = dayObj.examDay ? EXAM_MAP[dayObj.examDay] : null;
+              const fullTitle = exInfo
+                ? `Thi ${exInfo.name}${exInfo.examTime ? ` (${exInfo.examTime})` : ""}`
                 : dayObj.rest || label;
               cells += `<button type="button" class="${classes.join(" ")}" data-date="${iso}"${styleAttr} title="${formatDM(iso)}: ${escapeHtml(fullTitle)}" aria-label="${formatDM(iso)}: ${escapeHtml(fullTitle)}"><strong>${d}</strong><small>${escapeHtml(label)}</small></button>`;
             }
@@ -3781,8 +3809,9 @@
                 <div>
                   <div class="exam-banner" style="--exam-color: ${ex.color}">
                     <span class="tag-pill" style="--tag-color: ${ex.color}"><span class="tag-dot"></span>${escapeHtml(ex.tag)}</span>
-                    <span>Ngày thi: ${escapeHtml(ex.name)}</span>
+                    <span>Ngày thi: ${escapeHtml(ex.name)}${ex.examTime ? ` · ${escapeHtml(ex.examTime)}` : ""}</span>
                   </div>
+                  ${renderExamLocation(ex)}
                   <p class="section-sub">${escapeHtml(ex.meta || "")}. Giữ tinh thần thoải mái, kiểm tra xác nhận thi và vào sớm trước giờ thi.</p>
                 </div>
               </div>
